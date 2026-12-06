@@ -1,7 +1,7 @@
 /* ==========================================================================
-   MR Export — B2B Journey Section interactions
+   MR EXPORT — B2B Cooperation Journey interactions
    Scoped to .mr-export. No dependencies. Safe to include more than once:
-   each section instance is initialised only once.
+   every section instance is initialised only once.
    ========================================================================== */
 
 (function () {
@@ -27,36 +27,32 @@
       return null;
     }
 
-    /* Bring the freshly opened journey into view, but never jump the page
-       when the path is already visible. */
+    /* Bring a freshly opened journey into view, but never jump the page when
+       it is already visible. */
     function scrollToPath(path) {
-      var top = path.getBoundingClientRect().top;
-      var card = path.parentNode ? path.parentNode.querySelector(".mr-card") : null;
-      if (top < window.innerHeight - 140) return;
-
-      var target = card || path;
+      if (path.getBoundingClientRect().top < window.innerHeight - 140) return;
+      var card = root.querySelector('.mr-card[data-role="' + path.getAttribute("data-role") + '"]');
       try {
-        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        (card || path).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       } catch (err) {
-        target.scrollIntoView();
+        (card || path).scrollIntoView();
       }
     }
 
+    /* role === null closes every journey. */
     function select(role) {
       var i;
       for (i = 0; i < cards.length; i++) {
-        var cardActive = cards[i].getAttribute("data-role") === role;
+        var cardActive = role !== null && cards[i].getAttribute("data-role") === role;
         cards[i].setAttribute("aria-expanded", cardActive ? "true" : "false");
-        var col = cards[i].parentNode;
-        if (col && col.classList) col.classList.toggle("is-active", cardActive);
       }
       for (i = 0; i < paths.length; i++) {
-        var pathActive = paths[i].getAttribute("data-role") === role;
+        var pathActive = role !== null && paths[i].getAttribute("data-role") === role;
         paths[i].classList.toggle("is-open", pathActive);
         paths[i].setAttribute("aria-hidden", pathActive ? "false" : "true");
       }
 
-      var activePath = findPath(role);
+      var activePath = role === null ? null : findPath(role);
       if (activePath) scrollToPath(activePath);
     }
 
@@ -69,8 +65,9 @@
       var role = card.getAttribute("data-role");
       if (!role) return;
 
+      /* Clicking the active card again closes its journey. */
       card.addEventListener("click", function () {
-        select(role);
+        select(card.getAttribute("aria-expanded") === "true" ? null : role);
       });
 
       if (!finePointer || reduceMotion) return;
@@ -88,8 +85,8 @@
           if (!rect.width || !rect.height) return;
           var x = (pending.clientX - rect.left) / rect.width;
           var y = (pending.clientY - rect.top) / rect.height;
-          card.style.setProperty("--mr-ry", ((x - 0.5) * 7).toFixed(2) + "deg");
-          card.style.setProperty("--mr-rx", ((0.5 - y) * 6).toFixed(2) + "deg");
+          card.style.setProperty("--mr-ry", ((x - 0.5) * 6).toFixed(2) + "deg");
+          card.style.setProperty("--mr-rx", ((0.5 - y) * 5).toFixed(2) + "deg");
           card.style.setProperty("--mr-mx", (x * 100).toFixed(1) + "%");
           card.style.setProperty("--mr-my", (y * 100).toFixed(1) + "%");
         });
@@ -119,6 +116,6 @@
     initAll();
   }
 
-  /* Elementor re-renders widgets in the editor and in some AJAX page loads. */
+  /* Elementor re-renders widgets in the editor and on some AJAX page loads. */
   window.MRExportSection = { init: initAll };
 })();

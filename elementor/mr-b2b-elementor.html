@@ -1,47 +1,45 @@
 <!-- ==========================================================================
-     MR EXPORT — B2B JOURNEY SECTION  (self-contained Elementor snippet)
-     Paste this whole block into a single Elementor "HTML" widget.
+     MR EXPORT — B2B COOPERATION JOURNEY  (self-contained Elementor snippet)
+     RTL / Persian. Paste this whole block into ONE Elementor "HTML" widget.
      Everything is scoped inside .mr-export — no global styles are touched.
-     Fonts load from Google Fonts; remove the <link> to use theme fonts.
+     The section has NO background: it sits on your own section background.
+     Fonts (Vazirmatn) load from Google Fonts; delete the <link> lines to use
+     the theme font instead.
      ========================================================================== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   MR Export — B2B Journey Section
-   Every rule is scoped inside .mr-export so the section can be dropped into
-   Elementor / WordPress without touching global styles.
+   MR EXPORT — B2B Cooperation Journey Section
+   RTL / Persian. Every selector is scoped inside .mr-export, so the component
+   can be dropped into WordPress + Elementor without touching global styles.
+   The section itself has NO background — it sits on the site's own surface.
    ========================================================================== */
 
 .mr-export {
-  /* --- Brand tokens (scoped, never global) ------------------------------ */
-  --mr-emerald: #063b2e;
-  --mr-forest: #031f19;
-  --mr-emerald-lift: #0b4c3a;
+  /* --- Brand tokens (scoped) -------------------------------------------- */
+  --mr-forest: #063b2e;
+  --mr-emerald: #0b4c3a;
+  --mr-deep: #04291f;
   --mr-gold: #c6a45b;
   --mr-gold-deep: #a88b4a;
-  --mr-gold-light: #e0c88f;
+  --mr-gold-light: #e6cf9c;
   --mr-ivory: #f4f0e7;
-  --mr-white: #ffffff;
-  --mr-ink: #04291f;
-  --mr-serif: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --mr-sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
   --mr-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --mr-hairline: rgba(198, 164, 91, 0.26);
+  --mr-gap: clamp(22px, 3.6vw, 52px);
+  --mr-shift: clamp(26px, 3.2vw, 42px);
+  --mr-node-y: 40px;
 
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: clamp(56px, 7vw, 104px) clamp(16px, 4vw, 40px) clamp(64px, 8vw, 116px);
+  padding: clamp(18px, 2.4vw, 32px) clamp(14px, 3vw, 28px);
+  background: transparent;
   color: var(--mr-ivory);
-  font-family: var(--mr-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
   text-align: center;
-  background:
-    radial-gradient(120% 70% at 50% -12%, rgba(11, 76, 58, 0.95) 0%, rgba(6, 59, 46, 0.55) 46%, rgba(3, 31, 25, 0) 78%),
-    linear-gradient(180deg, #063b2e 0%, #042a21 56%, #031f19 100%);
+  -webkit-font-smoothing: antialiased;
 }
 
 .mr-export *,
@@ -50,37 +48,27 @@
   box-sizing: border-box;
 }
 
-/* Faint dot texture, masked so it fades out toward the edges. */
-.mr-export::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(244, 240, 231, 0.05) 1px, transparent 1px);
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(70% 55% at 50% 18%, #000 0%, transparent 100%);
-  mask-image: radial-gradient(70% 55% at 50% 18%, #000 0%, transparent 100%);
-  opacity: 0.55;
+.mr-export .mr-inner {
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
 /* --------------------------------------------------------------------------
-   Header
+   Compact header
    -------------------------------------------------------------------------- */
 
 .mr-export .mr-head {
-  max-width: 760px;
-  margin: 0 auto;
+  margin: 0 auto clamp(12px, 1.6vw, 18px);
 }
 
 .mr-export .mr-head__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--mr-gold);
 }
@@ -88,84 +76,68 @@
 .mr-export .mr-head__eyebrow::before,
 .mr-export .mr-head__eyebrow::after {
   content: "";
-  display: block;
-  width: clamp(18px, 4vw, 38px);
+  width: clamp(16px, 3vw, 30px);
   height: 1px;
-  background: linear-gradient(90deg, rgba(198, 164, 91, 0), rgba(198, 164, 91, 0.65));
+  background: linear-gradient(90deg, rgba(198, 164, 91, 0), rgba(198, 164, 91, 0.7));
 }
 
 .mr-export .mr-head__eyebrow::after {
-  background: linear-gradient(90deg, rgba(198, 164, 91, 0.65), rgba(198, 164, 91, 0));
+  background: linear-gradient(90deg, rgba(198, 164, 91, 0.7), rgba(198, 164, 91, 0));
 }
 
 .mr-export .mr-head__title {
-  margin: clamp(16px, 2vw, 22px) 0 0;
-  font-family: var(--mr-serif);
-  font-weight: 500;
-  font-size: clamp(27px, 4.2vw, 46px);
-  line-height: 1.16;
-  letter-spacing: -0.01em;
+  margin: 6px 0 0;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 700;
+  line-height: 1.5;
   color: var(--mr-ivory);
-  text-wrap: balance;
 }
 
 .mr-export .mr-head__sub {
-  max-width: 58ch;
-  margin: clamp(14px, 1.6vw, 18px) auto 0;
-  font-size: clamp(14px, 1.15vw, 16px);
-  line-height: 1.7;
-  color: rgba(244, 240, 231, 0.66);
+  margin: 4px 0 0;
+  font-size: clamp(11px, 1.05vw, 12.5px);
+  line-height: 1.8;
+  color: rgba(244, 240, 231, 0.6);
 }
 
 /* --------------------------------------------------------------------------
-   Gateway grid — the two selection cards
+   Two equal selection cards
    -------------------------------------------------------------------------- */
 
 .mr-export .mr-gateway {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(16px, 2.6vw, 34px);
-  max-width: 1200px;
-  margin: clamp(34px, 4.4vw, 58px) auto 0;
+  align-items: stretch;
+  gap: clamp(12px, 1.8vw, 20px);
+  margin: 0 auto;
 }
-
-.mr-export .mr-col {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  perspective: 1400px;
-}
-
-/* --------------------------------------------------------------------------
-   Selection card
-   -------------------------------------------------------------------------- */
 
 .mr-export .mr-card {
   position: relative;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 16px);
   width: 100%;
+  height: 100%;
+  min-height: 96px;
   margin: 0;
-  padding: clamp(20px, 2.5vw, 30px);
-  text-align: left;
+  padding: clamp(12px, 1.5vw, 18px) clamp(14px, 1.7vw, 20px);
+  text-align: right;
   font: inherit;
   color: inherit;
   cursor: pointer;
   appearance: none;
   -webkit-tap-highlight-color: transparent;
-  scroll-margin-top: clamp(16px, 4vw, 40px);
+  scroll-margin-top: 16px;
   border: 1px solid rgba(198, 164, 91, 0.32);
-  border-radius: 24px;
+  border-radius: 18px;
   background:
-    radial-gradient(130% 100% at 50% -30%, rgba(198, 164, 91, 0.2) 0%, rgba(198, 164, 91, 0) 56%),
-    linear-gradient(165deg, #0b4c3a 0%, #063b2e 48%, #042a21 100%);
+    radial-gradient(120% 90% at 80% -20%, rgba(198, 164, 91, 0.18) 0%, rgba(198, 164, 91, 0) 58%),
+    linear-gradient(165deg, #0b4c3a 0%, #063b2e 52%, #04291f 100%);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.08) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.4) inset,
-    0 28px 60px -34px rgba(0, 0, 0, 0.9);
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.35) inset,
+    0 18px 34px -24px rgba(0, 0, 0, 0.9);
   transform:
     translateY(var(--mr-lift, 0px))
     rotateX(var(--mr-rx, 0deg))
@@ -173,12 +145,11 @@
   transform-style: preserve-3d;
   transition:
     transform 0.5s var(--mr-ease),
-    box-shadow 0.5s var(--mr-ease),
-    border-color 0.4s ease,
-    background 0.5s ease;
+    box-shadow 0.45s var(--mr-ease),
+    border-color 0.35s ease;
 }
 
-/* Gold hairline drawn as a gradient border. */
+/* Gold hairline over the card edge. */
 .mr-export .mr-card::before {
   content: "";
   position: absolute;
@@ -188,16 +159,16 @@
   pointer-events: none;
   background: linear-gradient(
     150deg,
-    rgba(198, 164, 91, 0.85) 0%,
-    rgba(168, 139, 74, 0.12) 42%,
-    rgba(198, 164, 91, 0.55) 100%
+    rgba(198, 164, 91, 0.8) 0%,
+    rgba(168, 139, 74, 0.1) 45%,
+    rgba(198, 164, 91, 0.5) 100%
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  opacity: 0.75;
-  transition: opacity 0.4s ease;
+  opacity: 0.7;
+  transition: opacity 0.35s ease;
 }
 
 .mr-export .mr-card:hover::before,
@@ -206,44 +177,42 @@
 }
 
 .mr-export .mr-card:hover {
-  --mr-lift: -3px;
+  --mr-lift: -2px;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.09) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.42) inset,
-    0 32px 66px -32px rgba(0, 0, 0, 0.92),
-    0 20px 50px -34px rgba(198, 164, 91, 0.4);
+    0 -1px 0 rgba(0, 0, 0, 0.38) inset,
+    0 22px 40px -26px rgba(0, 0, 0, 0.95),
+    0 16px 34px -28px rgba(198, 164, 91, 0.45);
 }
 
 .mr-export .mr-card[aria-expanded="true"] {
-  --mr-lift: -3px;
-  border-color: rgba(198, 164, 91, 0.78);
+  --mr-lift: -2px;
+  border-color: rgba(198, 164, 91, 0.75);
   background:
-    radial-gradient(130% 100% at 50% -30%, rgba(198, 164, 91, 0.3) 0%, rgba(198, 164, 91, 0) 58%),
-    linear-gradient(165deg, #0d5540 0%, #073f31 48%, #042a21 100%);
+    radial-gradient(120% 90% at 80% -20%, rgba(198, 164, 91, 0.28) 0%, rgba(198, 164, 91, 0) 60%),
+    linear-gradient(165deg, #0d5540 0%, #073f31 52%, #04291f 100%);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.1) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.45) inset,
-    0 0 0 1px rgba(198, 164, 91, 0.26),
-    0 34px 70px -34px rgba(0, 0, 0, 0.95),
-    0 24px 60px -34px rgba(198, 164, 91, 0.55);
+    0 0 0 1px rgba(198, 164, 91, 0.22),
+    0 24px 44px -26px rgba(0, 0, 0, 0.95),
+    0 18px 40px -28px rgba(198, 164, 91, 0.6);
 }
 
 .mr-export .mr-card:focus-visible {
   outline: 3px solid var(--mr-gold);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
-/* Pointer-tracked sheen. */
 .mr-export .mr-card__shine {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.45s ease;
   background: radial-gradient(
-    220px circle at var(--mr-mx, 50%) var(--mr-my, 0%),
-    rgba(255, 255, 255, 0.13),
+    190px circle at var(--mr-mx, 50%) var(--mr-my, 0%),
+    rgba(255, 255, 255, 0.12),
     rgba(255, 255, 255, 0) 62%
   );
 }
@@ -254,58 +223,71 @@
   opacity: 1;
 }
 
-.mr-export .mr-card__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.mr-export .mr-card__medallion {
-  position: relative;
+.mr-export .mr-card__art {
+  flex: none;
   display: grid;
   place-items: center;
-  width: clamp(54px, 5.6vw, 66px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid rgba(198, 164, 91, 0.5);
-  background: radial-gradient(80% 80% at 34% 24%, #0e5c46 0%, #063b2e 58%, #03251d 100%);
-  box-shadow:
-    0 12px 26px -14px rgba(0, 0, 0, 0.95),
-    0 1px 0 rgba(255, 255, 255, 0.16) inset;
-  color: var(--mr-gold);
+  width: clamp(44px, 5vw, 56px);
+  height: clamp(44px, 5vw, 56px);
+  position: relative;
 }
 
-.mr-export .mr-card__medallion::after {
+.mr-export .mr-card__art::before {
   content: "";
   position: absolute;
-  inset: 5px;
+  inset: -8px;
   border-radius: 50%;
-  border: 1px solid rgba(198, 164, 91, 0.18);
+  background: radial-gradient(circle, rgba(198, 164, 91, 0.2) 0%, rgba(198, 164, 91, 0) 70%);
 }
 
-.mr-export .mr-card__medallion svg {
-  width: 52%;
-  height: 52%;
+.mr-export .mr-card__art svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.mr-export .mr-card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mr-export .mr-card__label {
+  display: block;
+  font-size: clamp(14px, 1.5vw, 17px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--mr-ivory);
+}
+
+.mr-export .mr-card__hint {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(10.5px, 1vw, 12px);
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(244, 240, 231, 0.62);
 }
 
 .mr-export .mr-card__check {
+  flex: none;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  color: var(--mr-ink);
-  background: linear-gradient(160deg, #e6cf9c 0%, #c6a45b 52%, #a88b4a 100%);
-  box-shadow: 0 8px 18px -8px rgba(198, 164, 91, 0.85);
+  color: var(--mr-deep);
+  background: linear-gradient(160deg, #f0dfb2 0%, var(--mr-gold) 55%, var(--mr-gold-deep) 100%);
+  box-shadow: 0 6px 14px -6px rgba(198, 164, 91, 0.9);
   opacity: 0;
-  transform: scale(0.7);
-  transition: opacity 0.35s ease, transform 0.5s var(--mr-ease);
+  transform: scale(0.65);
+  transition: opacity 0.3s ease, transform 0.45s var(--mr-ease);
 }
 
 .mr-export .mr-card__check svg {
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
 }
 
 .mr-export .mr-card[aria-expanded="true"] .mr-card__check {
@@ -313,60 +295,20 @@
   transform: scale(1);
 }
 
-.mr-export .mr-card__label {
-  display: block;
-  margin-top: clamp(18px, 2.2vw, 26px);
-  font-family: var(--mr-serif);
-  font-weight: 500;
-  font-size: clamp(19px, 2.1vw, 27px);
-  line-height: 1.22;
-  letter-spacing: 0.005em;
-  color: var(--mr-ivory);
-}
-
-.mr-export .mr-card__hint {
-  display: block;
-  margin-top: 8px;
-  font-size: clamp(12.5px, 1.05vw, 14px);
-  line-height: 1.55;
-  color: rgba(244, 240, 231, 0.62);
-}
-
-.mr-export .mr-card__foot {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: clamp(18px, 2.2vw, 26px);
-  padding-top: 14px;
-  border-top: 1px solid rgba(198, 164, 91, 0.18);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--mr-gold);
-}
-
-.mr-export .mr-card__foot svg {
-  width: 14px;
-  height: 14px;
-  transition: transform 0.45s var(--mr-ease);
-}
-
-.mr-export .mr-card:hover .mr-card__foot svg,
-.mr-export .mr-card[aria-expanded="true"] .mr-card__foot svg {
-  transform: translateX(4px);
-}
-
 /* --------------------------------------------------------------------------
-   Journey path (revealed below its own card)
+   Journey reveal container
    -------------------------------------------------------------------------- */
+
+.mr-export .mr-paths {
+  max-width: 1080px;
+  margin: 0 auto;
+}
 
 .mr-export .mr-path {
   display: grid;
   grid-template-rows: 0fr;
-  width: 100%;
   visibility: hidden;
-  transition: grid-template-rows 0.9s var(--mr-ease);
+  transition: grid-template-rows 0.75s var(--mr-ease);
 }
 
 .mr-export .mr-path.is-open {
@@ -379,221 +321,247 @@
   overflow: hidden;
 }
 
-.mr-export .mr-path__spine {
-  position: relative;
-  padding-top: 2px;
-}
-
-/* The filament: one ultra-thin gold line running the whole path. */
-.mr-export .mr-path__rail {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  margin-left: -1px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
-}
-
-.mr-export .mr-path__line {
-  position: absolute;
-  inset: 0;
-  transform: scaleY(0);
-  transform-origin: 50% 0;
-  transition: transform 1.15s var(--mr-ease);
-  background: linear-gradient(
-    180deg,
-    rgba(198, 164, 91, 0.78) 0%,
-    rgba(198, 164, 91, 0.45) 55%,
-    rgba(198, 164, 91, 0.14) 100%
-  );
-}
-
-.mr-export .mr-path.is-open .mr-path__line {
-  transform: scaleY(1);
-}
-
-/* Light travelling down the filament. */
-.mr-export .mr-path__beam {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 2px;
-  height: 22%;
-  opacity: 0;
-  transform: translateY(-120%);
-  background: linear-gradient(
-    180deg,
-    rgba(198, 164, 91, 0) 0%,
-    rgba(240, 221, 172, 0.95) 50%,
-    rgba(198, 164, 91, 0) 100%
-  );
-  animation: mr-beam 5.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  animation-play-state: paused;
-}
-
-.mr-export .mr-path.is-open .mr-path__beam {
-  opacity: 1;
-  animation-play-state: running;
-}
-
-@keyframes mr-beam {
-  0% {
-    transform: translateY(-120%);
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.9;
-  }
-  92% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateY(460%);
-    opacity: 0;
-  }
-}
-
-/* Curved connectors that let the path emerge from the card's underside. */
-.mr-export .mr-path__origin {
-  position: relative;
-  height: clamp(40px, 4vw, 54px);
-}
-
-.mr-export .mr-path__origin svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.mr-export .mr-path__origin path {
-  fill: none;
-  stroke: rgba(198, 164, 91, 0.45);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.mr-export .mr-path__origin-node {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  transform: rotate(45deg);
-  background: linear-gradient(135deg, #ecd9ab 0%, var(--mr-gold) 55%, var(--mr-gold-deep) 100%);
-  box-shadow: 0 0 0 4px rgba(198, 164, 91, 0.1), 0 0 18px rgba(198, 164, 91, 0.5);
+.mr-export .mr-journey {
+  padding-top: clamp(20px, 2.4vw, 28px);
 }
 
 /* --------------------------------------------------------------------------
-   Stages
+   Stages — compact horizontal serpentine (desktop)
    -------------------------------------------------------------------------- */
 
 .mr-export .mr-stages {
   position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(18px, 2.4vw, 28px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--mr-gap);
+  align-items: start;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .mr-export .mr-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  position: relative;
+  min-width: 0;
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.55s ease, transform 0.75s var(--mr-ease);
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.6s var(--mr-ease);
 }
 
 .mr-export .mr-path.is-open .mr-stage {
   opacity: 1;
   transform: none;
-  transition-delay: calc(0.26s + var(--mr-i, 0) * 0.12s);
+  transition-delay: calc(0.12s + var(--mr-i, 0) * 0.08s);
 }
 
+/* Alternate stages sit lower → the gold route winds like an S. */
+.mr-export .mr-stage:nth-child(even) {
+  margin-block-start: var(--mr-shift);
+}
+
+/* Gold node pinned to the inline-start edge of every card. */
 .mr-export .mr-stage__node {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  margin-bottom: -19px;
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: 0;
+  top: calc(var(--mr-node-y) - 5px);
+  width: 10px;
+  height: 10px;
+  margin-inline-start: -5px;
   border-radius: 50%;
-  border: 1px solid rgba(198, 164, 91, 0.6);
-  background: radial-gradient(80% 80% at 40% 28%, #0c5440 0%, #063b2e 64%, #03251d 100%);
-  box-shadow:
-    0 10px 22px -12px rgba(0, 0, 0, 0.95),
-    0 0 0 5px rgba(6, 59, 46, 0.92);
-  font-family: var(--mr-serif);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--mr-gold);
+  background: radial-gradient(circle at 34% 28%, #f6e8c2 0%, var(--mr-gold) 58%, var(--mr-gold-deep) 100%);
+  box-shadow: 0 0 0 3px rgba(198, 164, 91, 0.16), 0 0 12px rgba(198, 164, 91, 0.55);
 }
 
 .mr-export .mr-stage__node::after {
   content: "";
   position: absolute;
-  inset: -6px;
+  inset: -5px;
   border-radius: 50%;
-  border: 1px solid rgba(198, 164, 91, 0.22);
+  border: 1px solid rgba(198, 164, 91, 0.45);
   opacity: 0;
-  animation: mr-node-pulse 4.4s ease-out infinite;
 }
 
 .mr-export .mr-path.is-open .mr-stage__node::after {
+  animation: mr-node-pulse 4.6s ease-out infinite;
+  animation-delay: calc(0.3s + var(--mr-i, 0) * 0.25s);
   opacity: 1;
 }
 
 @keyframes mr-node-pulse {
   0% {
-    transform: scale(0.85);
-    opacity: 0.55;
+    transform: scale(0.7);
+    opacity: 0.7;
   }
   70%,
   100% {
-    transform: scale(1.25);
+    transform: scale(1.7);
     opacity: 0;
   }
 }
 
+/* Curved connector that carries the route from the previous stage into this
+   one; in RTL it sits in the gap on the card's inline-end side. */
+.mr-export .mr-stage__link {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 100%;
+  width: var(--mr-gap);
+  height: var(--mr-shift);
+  pointer-events: none;
+}
+
+.mr-export .mr-stage:first-child .mr-stage__link {
+  display: none;
+}
+
+.mr-export .mr-stage:nth-child(even) .mr-stage__link {
+  top: calc(var(--mr-node-y) - var(--mr-shift));
+}
+
+.mr-export .mr-stage:nth-child(odd) .mr-stage__link {
+  top: var(--mr-node-y);
+}
+
+.mr-export .mr-stage:nth-child(odd) .mr-stage__link svg {
+  transform: scaleY(-1);
+}
+
+.mr-export .mr-stage__link svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mr-export .mr-link__line,
+.mr-export .mr-link__flow {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.mr-export .mr-link__line {
+  stroke: rgba(198, 164, 91, 0.45);
+  stroke-width: 1;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1s var(--mr-ease) 0.15s;
+}
+
+.mr-export .mr-path.is-open .mr-link__line {
+  stroke-dashoffset: 0;
+}
+
+.mr-export .mr-link__flow {
+  stroke: rgba(246, 232, 194, 0.85);
+  stroke-width: 1.6;
+  stroke-dasharray: 7 93;
+  opacity: 0;
+  animation: mr-flow 4.4s linear infinite;
+  animation-play-state: paused;
+}
+
+.mr-export .mr-path.is-open .mr-link__flow {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@keyframes mr-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Stage card */
 .mr-export .mr-stage__card {
   position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 430px;
-  padding: 32px clamp(18px, 2vw, 24px) 20px;
-  border: 1px solid rgba(198, 164, 91, 0.22);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  min-height: 150px;
+  padding: 12px 12px 14px;
+  border: 1px solid rgba(198, 164, 91, 0.24);
   border-radius: 16px;
-  /* Opaque so the gold filament never shows through the copy. */
-  background: linear-gradient(180deg, #0b4736 0%, #063025 100%);
+  background: linear-gradient(170deg, #0b4c3a 0%, #063b2e 55%, #04291f 100%);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.05) inset,
-    0 18px 40px -30px rgba(0, 0, 0, 0.9);
+    0 14px 28px -22px rgba(0, 0, 0, 0.95);
+  transition: transform 0.4s var(--mr-ease), border-color 0.35s ease, box-shadow 0.4s ease;
+}
+
+.mr-export .mr-stage__card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(198, 164, 91, 0.5);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 20px 34px -24px rgba(0, 0, 0, 0.95),
+    0 14px 30px -24px rgba(198, 164, 91, 0.45);
+}
+
+.mr-export .mr-stage__art {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 4.4vw, 54px);
+  height: clamp(44px, 4.4vw, 54px);
+  transition: transform 0.45s var(--mr-ease);
+}
+
+.mr-export .mr-stage__art::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(198, 164, 91, 0.16) 0%, rgba(198, 164, 91, 0) 70%);
+}
+
+.mr-export .mr-stage__card:hover .mr-stage__art {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.mr-export .mr-stage__art svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.mr-export .mr-stage__body {
+  min-width: 0;
 }
 
 .mr-export .mr-stage__title {
   margin: 0;
-  font-family: var(--mr-serif);
-  font-weight: 500;
-  font-size: clamp(16px, 1.5vw, 19px);
-  line-height: 1.35;
-  letter-spacing: 0.005em;
+  font-size: clamp(11.5px, 1.15vw, 13px);
+  font-weight: 600;
+  line-height: 1.6;
   color: var(--mr-ivory);
 }
 
 .mr-export .mr-stage__text {
-  margin: 8px 0 0;
-  font-size: clamp(13px, 1.05vw, 14px);
-  line-height: 1.65;
-  color: rgba(244, 240, 231, 0.62);
+  margin: 2px 0 0;
+  font-size: clamp(10px, 0.95vw, 11.5px);
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(244, 240, 231, 0.6);
+}
+
+.mr-export .mr-stage__num {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 9px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(198, 164, 91, 0.65);
 }
 
 /* --------------------------------------------------------------------------
@@ -601,20 +569,18 @@
    -------------------------------------------------------------------------- */
 
 .mr-export .mr-terminal {
-  position: relative;
-  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: clamp(26px, 3vw, 38px);
+  padding-top: clamp(14px, 1.8vw, 22px);
 }
 
 .mr-export .mr-terminal__stem {
   position: relative;
   display: block;
   width: 1px;
-  height: clamp(24px, 3vw, 36px);
-  background: linear-gradient(180deg, rgba(198, 164, 91, 0.45), rgba(198, 164, 91, 0.12));
+  height: clamp(16px, 2vw, 24px);
+  background: linear-gradient(180deg, rgba(198, 164, 91, 0.5), rgba(198, 164, 91, 0.12));
 }
 
 .mr-export .mr-terminal__stem::after {
@@ -622,12 +588,12 @@
   position: absolute;
   left: 50%;
   bottom: -3px;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
   transform: rotate(45deg);
   background: var(--mr-gold);
-  box-shadow: 0 0 12px rgba(198, 164, 91, 0.55);
+  box-shadow: 0 0 10px rgba(198, 164, 91, 0.55);
 }
 
 .mr-export .mr-cta {
@@ -635,101 +601,244 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
   max-width: 100%;
-  margin-top: clamp(18px, 2vw, 24px);
-  padding: clamp(14px, 1.5vw, 17px) clamp(20px, 3vw, 34px);
+  margin-top: 12px;
+  padding: clamp(9px, 1vw, 12px) clamp(18px, 2.4vw, 28px);
   border-radius: 999px;
   text-decoration: none;
   text-align: center;
-  color: var(--mr-ink);
-  font-family: var(--mr-sans);
+  color: var(--mr-deep);
+  font-family: inherit;
   font-size: clamp(11px, 1.05vw, 12.5px);
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  background: linear-gradient(160deg, #e6cf9c 0%, var(--mr-gold) 46%, var(--mr-gold-deep) 100%);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  background: linear-gradient(160deg, #f0dfb2 0%, var(--mr-gold) 48%, var(--mr-gold-deep) 100%);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.45) inset,
-    0 0 0 1px rgba(198, 164, 91, 0.4),
-    0 18px 40px -22px rgba(198, 164, 91, 0.7);
-  transition: transform 0.45s var(--mr-ease), box-shadow 0.45s var(--mr-ease);
+    0 0 0 1px rgba(198, 164, 91, 0.35),
+    0 14px 28px -18px rgba(198, 164, 91, 0.7);
+  transition: transform 0.4s var(--mr-ease), box-shadow 0.4s var(--mr-ease);
 }
 
 .mr-export .mr-cta:hover {
   transform: translateY(-2px);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.5) inset,
-    0 0 0 1px rgba(198, 164, 91, 0.55),
-    0 24px 50px -22px rgba(198, 164, 91, 0.85);
+    0 0 0 1px rgba(198, 164, 91, 0.5),
+    0 18px 34px -18px rgba(198, 164, 91, 0.85);
 }
 
 .mr-export .mr-cta:focus-visible {
   outline: 3px solid var(--mr-gold);
-  outline-offset: 5px;
+  outline-offset: 4px;
 }
 
 .mr-export .mr-cta svg {
   flex: none;
-  width: 15px;
-  height: 15px;
-  transition: transform 0.45s var(--mr-ease);
+  width: 14px;
+  height: 14px;
+  transition: transform 0.4s var(--mr-ease);
 }
 
 .mr-export .mr-cta:hover svg {
-  transform: translateX(4px);
+  transform: translateX(-3px);
 }
 
 /* --------------------------------------------------------------------------
-   Responsive
+   Illustration motion (lightweight: transform + opacity only)
+   -------------------------------------------------------------------------- */
+
+.mr-export .mr-a-float {
+  animation: mr-float 6.5s ease-in-out infinite;
+}
+
+.mr-export .mr-a-float-2 {
+  animation: mr-float 5.2s ease-in-out 0.7s infinite;
+}
+
+.mr-export .mr-a-rock {
+  animation: mr-rock 7.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mr-export .mr-a-spin {
+  animation: mr-spin 26s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mr-export .mr-a-orbit {
+  animation: mr-spin 30s linear infinite;
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.mr-export .mr-a-stamp {
+  animation: mr-stamp 5.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mr-export .mr-a-bow {
+  animation: mr-bow 4.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.mr-export .mr-a-shine {
+  animation: mr-shine 5.4s ease-in-out infinite;
+}
+
+@keyframes mr-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes mr-rock {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes mr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mr-stamp {
+  0%,
+  62% {
+    transform: translateY(-7px) scale(1.14);
+    opacity: 0.45;
+  }
+  72%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes mr-bow {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes mr-shine {
+  0% {
+    transform: translateX(-16px) skewX(-18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  55%,
+  100% {
+    transform: translateX(64px) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — vertical timeline on small screens
    -------------------------------------------------------------------------- */
 
 @media (max-width: 900px) {
-  .mr-export .mr-gateway {
-    gap: clamp(14px, 2.4vw, 20px);
+  .mr-export .mr-stages {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
   }
 
-  .mr-export .mr-card {
-    border-radius: 20px;
+  .mr-export .mr-stage:nth-child(even) {
+    margin-block-start: 0;
   }
 
-  .mr-export .mr-card__foot {
-    letter-spacing: 0.12em;
+  .mr-export .mr-stage {
+    padding-inline-start: 30px;
+  }
+
+  /* Continuous vertical rail, one segment per stage. */
+  .mr-export .mr-stage::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: var(--mr-node-y);
+    bottom: -10px;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(198, 164, 91, 0.55), rgba(198, 164, 91, 0.18));
+  }
+
+  .mr-export .mr-stage:last-child::before {
+    display: none;
+  }
+
+  .mr-export .mr-stage__link {
+    display: none;
+  }
+
+  .mr-export .mr-stage__card {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+    padding: 10px 12px;
+    text-align: right;
+  }
+
+  .mr-export .mr-stage__art {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mr-export .mr-stage__title {
+    font-size: 12px;
+  }
+
+  .mr-export .mr-stage__text {
+    font-size: 10.5px;
+    line-height: 1.7;
+  }
+
+  .mr-export .mr-stage__num {
+    top: 5px;
+    inset-inline-end: 7px;
+    font-size: 8px;
   }
 }
 
 @media (max-width: 720px) {
   .mr-export .mr-gateway {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    max-width: 520px;
+    /* Equal rows so both stacked cards keep the same height. */
+    grid-auto-rows: 1fr;
+    gap: 10px;
   }
 
   .mr-export .mr-card {
-    padding: 18px 20px;
-  }
-
-  .mr-export .mr-card__top {
-    align-items: center;
-  }
-
-  .mr-export .mr-card__label {
-    margin-top: 14px;
-  }
-
-  .mr-export .mr-card__foot {
-    margin-top: 14px;
-    padding-top: 12px;
-  }
-
-  .mr-export .mr-stage__card {
-    padding: 30px 18px 18px;
+    min-height: 84px;
+    border-radius: 16px;
   }
 
   .mr-export .mr-cta {
     width: 100%;
-    padding-inline: 18px;
+    padding-inline: 16px;
   }
 }
 
@@ -744,199 +853,467 @@
   }
 }
 </style>
+<section class="mr-export" id="mr-export" dir="rtl">
+    <div class="mr-inner">
+      <header class="mr-head">
+        <p class="mr-head__eyebrow">MR EXPORT</p>
+        <h2 class="mr-head__title">مسیر همکاری تجاری شما</h2>
+        <p class="mr-head__sub">نقش خود را انتخاب کنید تا مسیر اختصاصی شما نمایش داده شود.</p>
+      </header>
 
-<section class="mr-export" id="mr-export" dir="ltr">
-    <header class="mr-head">
-      <p class="mr-head__eyebrow">B2B Partnership</p>
-      <h2 class="mr-head__title">Choose your path to global trade</h2>
-      <p class="mr-head__sub">Two journeys, one standard of trust. Select your role and we will show you the exact steps from first contact to delivery.</p>
-    </header>
-
-    <div class="mr-gateway">
-      <!-- ---------------- Supplier ---------------- -->
-      <div class="mr-col" data-col="supplier">
-        <button type="button" class="mr-card" data-role="supplier" aria-expanded="false" aria-controls="mr-path-supplier" aria-label="I Am a Supplier — show the supplier journey">
+      <div class="mr-gateway">
+        <!-- ---------------- تأمین‌کننده ---------------- -->
+        <button type="button" class="mr-card" data-role="supplier" aria-expanded="false" aria-controls="mr-path-supplier">
           <span class="mr-card__shine" aria-hidden="true"></span>
-          <span class="mr-card__top">
-            <span class="mr-card__medallion" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                <path d="M12 3.2 20.2 7v10L12 20.8 3.8 17V7L12 3.2Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>
-                <path d="M3.8 7 12 10.8 20.2 7M12 10.8v10" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" opacity=".6"/>
-              </svg>
-            </span>
-            <span class="mr-card__check" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                <path d="m5 12.6 4.4 4.4L19 7.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
+          <span class="mr-card__art" aria-hidden="true">
+            <svg viewBox="0 0 64 64" focusable="false">
+              <defs>
+                <linearGradient id="mrCardCubeTop" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#13694F"/><stop offset="1" stop-color="#0B4C3A"/>
+                </linearGradient>
+                <linearGradient id="mrCardCubeL" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0A4636"/><stop offset="1" stop-color="#04291F"/>
+                </linearGradient>
+                <linearGradient id="mrCardCubeR" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0E5742"/><stop offset="1" stop-color="#063B2E"/>
+                </linearGradient>
+                <linearGradient id="mrCardGoldA" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#F0DFB2"/><stop offset="1" stop-color="#C6A45B"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="32" cy="55" rx="15" ry="3" fill="#031F19" opacity=".45"/>
+              <g class="mr-a-float">
+                <path d="M32 12 L50 21 L32 30 L14 21 Z" fill="url(#mrCardCubeTop)" stroke="url(#mrCardGoldA)" stroke-opacity=".8" stroke-width="1.1" stroke-linejoin="round"/>
+                <path d="M14 21 L32 30 L32 50 L14 41 Z" fill="url(#mrCardCubeL)" stroke="url(#mrCardGoldA)" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"/>
+                <path d="M50 21 L32 30 L32 50 L50 41 Z" fill="url(#mrCardCubeR)" stroke="url(#mrCardGoldA)" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"/>
+                <path d="M23 25.5 L32 30 L41 25.5" fill="none" stroke="url(#mrCardGoldA)" stroke-opacity=".7" stroke-width="1"/>
+                <path d="M32 30 L32 50" stroke="url(#mrCardGoldA)" stroke-opacity=".3" stroke-width=".8"/>
+              </g>
+            </svg>
           </span>
-          <span class="mr-card__label">I Am a Supplier</span>
-          <span class="mr-card__hint">Sell your products to international buyers</span>
-          <span class="mr-card__foot">
-            View the supplier journey
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <path d="M4 12h15m-5.4-5.6L19.6 12l-6 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <span class="mr-card__body">
+            <span class="mr-card__label">من تأمین‌کننده هستم</span>
+            <span class="mr-card__hint">محصولات خود را به بازارهای بین‌المللی عرضه کنید.</span>
+          </span>
+          <span class="mr-card__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <path d="m5 12.6 4.4 4.4L19 7.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
         </button>
 
+        <!-- ---------------- خریدار ---------------- -->
+        <button type="button" class="mr-card" data-role="buyer" aria-expanded="false" aria-controls="mr-path-buyer">
+          <span class="mr-card__shine" aria-hidden="true"></span>
+          <span class="mr-card__art" aria-hidden="true">
+            <svg viewBox="0 0 64 64" focusable="false">
+              <defs>
+                <linearGradient id="mrCardCartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#12634C"/><stop offset="1" stop-color="#063B2E"/>
+                </linearGradient>
+                <linearGradient id="mrCardGoldB" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#F0DFB2"/><stop offset="1" stop-color="#C6A45B"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="32" cy="55" rx="15" ry="3" fill="#031F19" opacity=".45"/>
+              <g class="mr-a-float">
+                <path d="M12 16h5l3 8" fill="none" stroke="url(#mrCardGoldB)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20 24h30l-4.2 18a4 4 0 0 1-4 3H28a4 4 0 0 1-4-3Z" fill="url(#mrCardCartFill)" stroke="url(#mrCardGoldB)" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M18.5 24h33" stroke="url(#mrCardGoldB)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M26 28.5l-1.4 9" stroke="#E6CF9C" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="27" cy="50" r="3.2" fill="#04291F" stroke="url(#mrCardGoldB)" stroke-width="1.4"/>
+                <circle cx="42" cy="50" r="3.2" fill="#04291F" stroke="url(#mrCardGoldB)" stroke-width="1.4"/>
+              </g>
+            </svg>
+          </span>
+          <span class="mr-card__body">
+            <span class="mr-card__label">من خریدار هستم</span>
+            <span class="mr-card__hint">تأمین‌کنندگان معتبر و محصولات موردنیاز خود را پیدا کنید.</span>
+          </span>
+          <span class="mr-card__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <path d="m5 12.6 4.4 4.4L19 7.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="mr-paths">
+        <!-- ---------------- مسیر تأمین‌کننده ---------------- -->
         <div class="mr-path" id="mr-path-supplier" data-role="supplier" aria-hidden="true">
           <div class="mr-path__inner">
-            <div class="mr-path__spine">
-              <span class="mr-path__rail" aria-hidden="true">
-                <span class="mr-path__line"></span>
-                <span class="mr-path__beam"></span>
-              </span>
-
-              <div class="mr-path__origin" aria-hidden="true">
-                <svg viewBox="0 0 100 52" preserveAspectRatio="none" focusable="false">
-                  <path d="M22 0 C22 26 42 34 50 52"/>
-                  <path d="M78 0 C78 26 58 34 50 52"/>
-                </svg>
-                <span class="mr-path__origin-node"></span>
-              </div>
-
+            <div class="mr-journey">
               <ol class="mr-stages">
                 <li class="mr-stage" style="--mr-i:0">
-                  <span class="mr-stage__node">01</span>
+                  <span class="mr-stage__node" aria-hidden="true"></span>
                   <div class="mr-stage__card">
-                    <h3 class="mr-stage__title">Register &amp; Verify</h3>
-                    <p class="mr-stage__text">Create your company profile and submit trade documents for verification.</p>
+                    <span class="mr-stage__num">۰۱</span>
+                    <span class="mr-stage__art" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" focusable="false">
+                        <defs>
+                          <linearGradient id="mrS1Paper" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#FAF7F0"/><stop offset="1" stop-color="#E4DBC7"/>
+                          </linearGradient>
+                          <linearGradient id="mrS1Gold" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#F0DFB2"/><stop offset="1" stop-color="#C6A45B"/>
+                          </linearGradient>
+                          <clipPath id="mrS1Clip">
+                            <rect x="16" y="8" width="30" height="42" rx="4" transform="rotate(-6 31 29)"/>
+                          </clipPath>
+                        </defs>
+                        <ellipse cx="32" cy="56" rx="15" ry="3" fill="#031F19" opacity=".4"/>
+                        <g class="mr-a-float">
+                          <rect x="20" y="10" width="28" height="40" rx="4" fill="#0B4C3A" stroke="#C6A45B" stroke-opacity=".45" transform="rotate(7 34 30)"/>
+                          <g transform="rotate(-6 31 29)">
+                            <rect x="16" y="8" width="30" height="42" rx="4" fill="url(#mrS1Paper)" stroke="#C6A45B" stroke-width="1"/>
+                            <rect x="21" y="15" width="12" height="2.4" rx="1.2" fill="#063B2E" opacity=".75"/>
+                            <rect x="21" y="21" width="20" height="1.8" rx=".9" fill="#063B2E" opacity=".32"/>
+                            <rect x="21" y="26" width="16" height="1.8" rx=".9" fill="#063B2E" opacity=".32"/>
+                            <rect x="21" y="31" width="19" height="1.8" rx=".9" fill="#063B2E" opacity=".32"/>
+                            <circle cx="39" cy="40" r="6" fill="url(#mrS1Gold)"/>
+                            <circle cx="39" cy="40" r="4.2" fill="none" stroke="#063B2E" stroke-opacity=".4" stroke-width=".8"/>
+                            <path d="M36.6 40.2l1.7 1.7 3.4-3.5" fill="none" stroke="#063B2E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <g clip-path="url(#mrS1Clip)">
+                              <rect class="mr-a-shine" x="-10" y="0" width="9" height="64" fill="#FFFFFF" opacity=".4"/>
+                            </g>
+                          </g>
+                        </g>
+                      </svg>
+                    </span>
+                    <div class="mr-stage__body">
+                      <h3 class="mr-stage__title">ثبت‌نام و احراز هویت</h3>
+                      <p class="mr-stage__text">پروفایل تجاری و مدارک شرکت را ثبت و تأیید کنید.</p>
+                    </div>
                   </div>
                 </li>
+
                 <li class="mr-stage" style="--mr-i:1">
-                  <span class="mr-stage__node">02</span>
+                  <span class="mr-stage__node" aria-hidden="true"></span>
+                  <span class="mr-stage__link" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                      <path class="mr-link__line" pathLength="100" d="M100 0C62 0 38 100 0 100"/>
+                      <path class="mr-link__flow" pathLength="100" d="M100 0C62 0 38 100 0 100"/>
+                    </svg>
+                  </span>
                   <div class="mr-stage__card">
-                    <h3 class="mr-stage__title">Present Your Catalogue</h3>
-                    <p class="mr-stage__text">Publish products, specifications and certifications to our buyer network.</p>
+                    <span class="mr-stage__num">۰۲</span>
+                    <span class="mr-stage__art" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" focusable="false">
+                        <defs>
+                          <linearGradient id="mrS2Top" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#13694F"/><stop offset="1" stop-color="#0B4C3A"/>
+                          </linearGradient>
+                          <linearGradient id="mrS2L" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#0A4636"/><stop offset="1" stop-color="#04291F"/>
+                          </linearGradient>
+                          <linearGradient id="mrS2R" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#0E5742"/><stop offset="1" stop-color="#063B2E"/>
+                          </linearGradient>
+                          <linearGradient id="mrS2G" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#F0DFB2"/><stop offset="1" stop-color="#C6A45B"/>
+                          </linearGradient>
+                        </defs>
+                        <ellipse cx="30" cy="56" rx="18" ry="3" fill="#031F19" opacity=".4"/>
+                        <g class="mr-a-float">
+                          <path d="M30 26 L46 34 L30 42 L14 34 Z" fill="url(#mrS2Top)" stroke="url(#mrS2G)" stroke-opacity=".75" stroke-width="1" stroke-linejoin="round"/>
+                          <path d="M14 34 L30 42 L30 54 L14 46 Z" fill="url(#mrS2L)" stroke="url(#mrS2G)" stroke-opacity=".5" stroke-width=".9" stroke-linejoin="round"/>
+                          <path d="M46 34 L30 42 L30 54 L46 46 Z" fill="url(#mrS2R)" stroke="url(#mrS2G)" stroke-opacity=".5" stroke-width=".9" stroke-linejoin="round"/>
+                          <path d="M22 38.5 L30 42.5 L38 38.5" fill="none" stroke="url(#mrS2G)" stroke-opacity=".6" stroke-width=".9"/>
+                          <rect x="18" y="39" width="8" height="5" rx="1" fill="url(#mrS2G)" opacity=".75"/>
+                        </g>
+                        <g class="mr-a-float-2">
+                          <path d="M41 6 L51 11 L41 16 L31 11 Z" fill="url(#mrS2Top)" stroke="url(#mrS2G)" stroke-opacity=".8" stroke-width="1" stroke-linejoin="round"/>
+                          <path d="M31 11 L41 16 L41 24 L31 19 Z" fill="url(#mrS2L)" stroke="url(#mrS2G)" stroke-opacity=".5" stroke-width=".9" stroke-linejoin="round"/>
+                          <path d="M51 11 L41 16 L41 24 L51 19 Z" fill="url(#mrS2R)" stroke="url(#mrS2G)" stroke-opacity=".5" stroke-width=".9" stroke-linejoin="round"/>
+                        </g>
+                      </svg>
+                    </span>
+                    <div class="mr-stage__body">
+                      <h3 class="mr-stage__title">معرفی محصولات</h3>
+                      <p class="mr-stage__text">کاتالوگ محصولات و مشخصات فنی را منتشر کنید.</p>
+                    </div>
                   </div>
                 </li>
+
                 <li class="mr-stage" style="--mr-i:2">
-                  <span class="mr-stage__node">03</span>
+                  <span class="mr-stage__node" aria-hidden="true"></span>
+                  <span class="mr-stage__link" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                      <path class="mr-link__line" pathLength="100" d="M100 0C62 0 38 100 0 100"/>
+                      <path class="mr-link__flow" pathLength="100" d="M100 0C62 0 38 100 0 100"/>
+                    </svg>
+                  </span>
                   <div class="mr-stage__card">
-                    <h3 class="mr-stage__title">Review &amp; Approval</h3>
-                    <p class="mr-stage__text">Our trade team validates quality, capacity and compliance.</p>
+                    <span class="mr-stage__num">۰۳</span>
+                    <span class="mr-stage__art" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" focusable="false">
+                        <defs>
+                          <linearGradient id="mrS3G" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#F6E8C2"/><stop offset=".55" stop-color="#C6A45B"/><stop offset="1" stop-color="#A88B4A"/>
+                          </linearGradient>
+                          <radialGradient id="mrS3Glow" cx=".5" cy=".5" r=".5">
+                            <stop offset="0" stop-color="#C6A45B" stop-opacity=".3"/><stop offset="1" stop-color="#C6A45B" stop-opacity="0"/>
+                          </radialGradient>
+                        </defs>
+                        <circle cx="32" cy="32" r="26" fill="url(#mrS3Glow)"/>
+                        <circle class="mr-a-spin" cx="32" cy="32" r="22" fill="none" stroke="url(#mrS3G)" stroke-opacity=".4" stroke-width="1" stroke-dasharray="3 6"/>
+                        <g class="mr-a-float">
+                          <path d="M32 12 L48 18V30C48 40 41 48 32 52 23 48 16 40 16 30V18Z" fill="url(#mrS3G)" stroke="#8F7539" stroke-opacity=".3" stroke-width=".8" stroke-linejoin="round"/>
+                          <path d="M32 16 L44 20.5V30C44 38 38.5 44.5 32 47.5 25.5 44.5 20 38 20 30V20.5Z" fill="none" stroke="#063B2E" stroke-opacity=".28" stroke-width=".9"/>
+                          <path d="M26 31.5l4.2 4.2 8-8.4" fill="none" stroke="#063B2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                      </svg>
+                    </span>
+                    <div class="mr-stage__body">
+                      <h3 class="mr-stage__title">بررسی و تأیید</h3>
+                      <p class="mr-stage__text">تیم تجاری ما کیفیت و مجوزها را ارزیابی می‌کند.</p>
+                    </div>
                   </div>
                 </li>
+
                 <li class="mr-stage" style="--mr-i:3">
-                  <span class="mr-stage__node">04</span>
+                  <span class="mr-stage__node" aria-hidden="true"></span>
                   <div class="mr-stage__card">
-                    <h3 class="mr-stage__title">Trade &amp; Grow</h3>
-                    <p class="mr-stage__text">Receive purchase orders, ship with managed logistics and get paid on time.</p>
+                    <span class="mr-stage__num">۰۴</span>
+                    <span class="mr-stage__art" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" focusable="false">
+                        <defs>
+                          <linearGradient id="mrS4Body" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#0F5A45"/><stop offset="1" stop-color="#063B2E"/>
+                          </linearGradient>
+                          <linearGradient id="mrS4Top" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" stop-color="#13694F"/><stop offset="1" stop-color="#0B4C3A"/>
+                          </linearGradient>
+                          <linearGradient id="mrS4G" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#F0DFB2"/><stop offset="1" stop-color="#C6A45B"/>
+                          </linearGradient>
+                        </defs>
+                        <ellipse cx="32" cy="53" rx="19" ry="3" fill="#031F19" opacity=".42"/>
+                        <g class="mr-a-rock">
+                          <path d="M10 24 L20 18 H54 L44 24 Z" fill="url(#mrS4Top)" stroke="url(#mrS4G)" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"/>
+                          <path d="M10 24 H44 V44 H10 Z" fill="url(#mrS4Body)" stroke="url(#mrS4G)" stroke-opacity=".6" stroke-width="1"/>
+                          <path d="M44 24 L54 18 V38 L44 44 Z" fill="#04291F" stroke="url(#mrS4G)" stroke-opacity=".5" stroke-width="1" stroke-linejoin="round"/>
+                          <g stroke="url(#mrS4G)" stroke-opacity=".3" stroke-width="1">
+                            <path d="M15 26V42"/><path d="M20 26V42"/><path d="M25 26V42"/><path d="M30 26V42"/><path d="M35 26V42"/><path d="M40 26V42"/>
+                          </g>
+                          <rect x="17" y="29" width="10" height="6.5" rx="1" fill="url(#mrS4G)" opacity=".8"/>
+                          <path d="M10 24V44" stroke="url(#mrS4G)" stroke-width="1.6" stroke-opacity=".8"/>
+                          <path d="M44 24V44" stroke="url(#mrS4G)" stroke-width="1.6" stroke-opacity=".8"/>
+                        </g>
+                      </svg>
+                    </span>
+                    <div class="mr-stage__body">
+                      <h3 class="mr-stage__title">تجارت و همکاری</h3>
+                      <p class="mr-stage__text">سفارش‌ها را دریافت و با لجستیک مدیریت‌شده ارسال کنید.</p>
+                    </div>
                   </div>
                 </li>
               </ol>
-            </div>
 
-            <div class="mr-terminal">
-              <span class="mr-terminal__stem" aria-hidden="true"></span>
-              <a class="mr-cta" href="#supplier-signup">
-                Become a Supplier – Start Cooperation
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                  <path d="M4 12h15m-5.4-5.6L19.6 12l-6 5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
+              <div class="mr-terminal">
+                <span class="mr-terminal__stem" aria-hidden="true"></span>
+                <a class="mr-cta" href="#supplier-signup">
+                  تأمین‌کننده شوید — شروع همکاری
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M20 12H5m5.4-5.6L4.4 12l6 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- ---------------- Buyer ---------------- -->
-      <div class="mr-col" data-col="buyer">
-        <button type="button" class="mr-card" data-role="buyer" aria-expanded="false" aria-controls="mr-path-buyer" aria-label="I Am a Buyer — show the buyer journey">
-          <span class="mr-card__shine" aria-hidden="true"></span>
-          <span class="mr-card__top">
-            <span class="mr-card__medallion" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                <path d="M2.8 4h2.3l2.2 10.3a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2L20.4 8H6.1" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="9.6" cy="19" r="1.5" stroke="currentColor" stroke-width="1.15"/>
-                <circle cx="17" cy="19" r="1.5" stroke="currentColor" stroke-width="1.15"/>
-              </svg>
-            </span>
-            <span class="mr-card__check" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                <path d="m5 12.6 4.4 4.4L19 7.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </span>
-          <span class="mr-card__label">I Am a Buyer</span>
-          <span class="mr-card__hint">Source verified products with confidence</span>
-          <span class="mr-card__foot">
-            View the buyer journey
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <path d="M4 12h15m-5.4-5.6L19.6 12l-6 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </button>
-
+        <!-- ---------------- مسیر خریدار ---------------- -->
         <div class="mr-path" id="mr-path-buyer" data-role="buyer" aria-hidden="true">
           <div class="mr-path__inner">
-            <div class="mr-path__spine">
-              <span class="mr-path__rail" aria-hidden="true">
-                <span class="mr-path__line"></span>
-                <span class="mr-path__beam"></span>
-              </span>
-
-              <div class="mr-path__origin" aria-hidden="true">
-                <svg viewBox="0 0 100 52" preserveAspectRatio="none" focusable="false">
-                  <path d="M22 0 C22 26 42 34 50 52"/>
-                  <path d="M78 0 C78 26 58 34 50 52"/>
-                </svg>
-                <span class="mr-path__origin-node"></span>
-              </div>
-
+            <div class="mr-journey">
               <ol class="mr-stages">
                 <li class="mr-stage" style="--mr-i:0">
-                  <span class="mr-stage__node">01</span>
+                  <span class="mr-stage__node" aria-hidden="true"></span>
                   <div class="mr-stage__card">
-                    <h3 class="mr-stage__title">Discover Suppliers</h3>
-                    <p class="mr-stage__text">Browse a verified catalogue of manufacturers across product categories.</p>
+                    <span class="mr-stage__num">۰۱</span>
+                    <span class="mr-stage__art" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" focusable="false">
+                        <defs>
+                          <radialGradient id="mrB1Fill" cx=".35" cy=".3" r=".8">
+                            <stop offset="0" stop-color="#13694F"/><stop offset=".6" stop-color="#0B4C3A"/><stop offset="1" stop-color="#04291F"/>
+                          </radialGradient>
+                          <linearGradient id="mrB1G" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#F0DFB2"/><stop offset="1" stop-color="#C6A45B"/>
+                          </linearGradient>
+                          <clipPath id="mrB1Clip"><circle cx="32" cy="32" r="19"/></clipPath>
+                        </defs>
+                        <circle cx="32" cy="32" r="25" fill="#C6A45B" opacity=".07"/>
+                        <g class="mr-a-float">
+                          <circle cx="32" cy="32" r="19" fill="url(#mrB1Fill)" stroke="url(#mrB1G)" stroke-width="1.2" stroke-opacity=".85"/>
+                          <g clip-path="url(#mrB1Clip)" fill="none" stroke="url(#mrB1G)" stroke-opacity=".38" stroke-width=".9">
+                            <ellipse cx="32" cy="32" rx="7" ry="19"/>
+                            <ellipse cx="32" cy="32" rx="14" ry="19"/>
+                            <path d="M13 26H51"/><path d="M13 38H51"/>
+                          </g>
+                          <g class="mr-a-orbit">
+                            <circle cx="24" cy="23" r="2.2" fill="url(#mrB1G)"/>
+                            <circle cx="41" cy="29" r="2.2" fill="url(#mrB1G)"/>
+                            <circle cx="30" cy="43" r="2.2" fill="url(#mrB1G)"/>
+                            <path d="M24 23Q33 19 41 29" fill="none" stroke="url(#mrB1G)" stroke-opacity=".6" stroke-width=".9" stroke-dasharray="2 2.6"/>
+                            <path d="M41 29Q37 40 30 43" fill="none" stroke="url(#mrB1G)" stroke-opacity=".6" stroke-width=".9" stroke-dasharray="2 2.6"/>
+                          </g>
+                        </g>
+                      </svg>
+                    </span>
+                    <div class="mr-stage__body">
+                      <h3 class="mr-stage__title">یافتن تأمین‌کننده</h3>
+                      <p class="mr-stage__text">تأمین‌کنندگان معتبر را در دسته‌بندی‌های مختلف بیابید.</p>
+                    </div>
                   </div>
                 </li>
+
                 <li class="mr-stage" style="--mr-i:1">
-                  <span class="mr-stage__node">02</span>
+                  <span class="mr-stage__node" aria-hidden="true"></span>
+                  <span class="mr-stage__link" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                      <path class="mr-link__line" pathLength="100" d="M100 0C62 0 38 100 0 100"/>
+                      <path class="mr-link__flow" pathLength="100" d="M100 0C62 0 38 100 0 100"/>
+                    </svg>
+                  </span>
                   <div class="mr-stage__card">
-                    <h3 class="mr-stage__title">Place Your Order</h3>
-                    <p class="mr-stage__text">Request a quote and confirm specifications with a dedicated manager.</p>
+                    <span class="mr-stage__num">۰۲</span>
+                    <span class="mr-stage__art" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" focusable="false">
+                        <defs>
+                          <linearGradient id="mrB2Cart" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#12634C"/><stop offset="1" stop-color="#063B2E"/>
+                          </linearGradient>
+                          <linearGradient id="mrB2G" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#F0DFB2"/><stop offset="1" stop-color="#C6A45B"/>
+                          </linearGradient>
+                        </defs>
+                        <ellipse cx="30" cy="55" rx="16" ry="3" fill="#031F19" opacity=".4"/>
+                        <g class="mr-a-float">
+                          <path d="M9 15h5l3.2 9" fill="none" stroke="url(#mrB2G)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M18 24h31l-4.2 18.5a4.2 4.2 0 0 1-4.1 3.2H26.2a4.2 4.2 0 0 1-4.1-3.2Z" fill="url(#mrB2Cart)" stroke="url(#mrB2G)" stroke-width="1.4" stroke-linejoin="round"/>
+                          <path d="M16.5 24h34" stroke="url(#mrB2G)" stroke-width="2" stroke-linecap="round"/>
+                          <path d="M25 28.5l-1.4 9" stroke="#E6CF9C" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>
+                          <circle cx="25.5" cy="51" r="3.1" fill="#04291F" stroke="url(#mrB2G)" stroke-width="1.4"/>
+                          <circle cx="41" cy="51" r="3.1" fill="#04291F" stroke="url(#mrB2G)" stroke-width="1.4"/>
+                        </g>
+                        <g class="mr-a-float-2">
+                          <rect x="36" y="5" width="19" height="15" rx="2" fill="#F7F3EA" stroke="#C6A45B" stroke-width=".8"/>
+                          <path d="M39.5 10.5h12M39.5 14h8.5" stroke="#063B2E" stroke-opacity=".38" stroke-width=".9" stroke-linecap="round"/>
+                          <path d="M36 9.5l19-2" stroke="#C6A45B" stroke-opacity=".45" stroke-width=".8"/>
+                        </g>
+                      </svg>
+                    </span>
+                    <div class="mr-stage__body">
+                      <h3 class="mr-stage__title">ثبت سفارش</h3>
+                      <p class="mr-stage__text">درخواست قیمت بدهید و مشخصات را نهایی کنید.</p>
+                    </div>
                   </div>
                 </li>
+
                 <li class="mr-stage" style="--mr-i:2">
-                  <span class="mr-stage__node">03</span>
+                  <span class="mr-stage__node" aria-hidden="true"></span>
+                  <span class="mr-stage__link" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                      <path class="mr-link__line" pathLength="100" d="M100 0C62 0 38 100 0 100"/>
+                      <path class="mr-link__flow" pathLength="100" d="M100 0C62 0 38 100 0 100"/>
+                    </svg>
+                  </span>
                   <div class="mr-stage__card">
-                    <h3 class="mr-stage__title">Confirm &amp; Track</h3>
-                    <p class="mr-stage__text">Approve terms, secure payment and follow every milestone.</p>
+                    <span class="mr-stage__num">۰۳</span>
+                    <span class="mr-stage__art" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" focusable="false">
+                        <defs>
+                          <linearGradient id="mrB3Doc" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#FAF7F0"/><stop offset="1" stop-color="#E4DBC7"/>
+                          </linearGradient>
+                          <linearGradient id="mrB3G" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#F6E8C2"/><stop offset=".55" stop-color="#C6A45B"/><stop offset="1" stop-color="#A88B4A"/>
+                          </linearGradient>
+                        </defs>
+                        <ellipse cx="32" cy="55" rx="15" ry="3" fill="#031F19" opacity=".4"/>
+                        <g class="mr-a-float">
+                          <rect x="16" y="9" width="30" height="40" rx="3.5" fill="url(#mrB3Doc)" stroke="#C6A45B" stroke-width=".9"/>
+                          <path d="M21 17h12M21 22h18M21 27h15M21 32h18" stroke="#063B2E" stroke-opacity=".28" stroke-width=".9" stroke-linecap="round"/>
+                          <g class="mr-a-stamp">
+                            <circle cx="34" cy="41" r="9" fill="none" stroke="url(#mrB3G)" stroke-width="2.2"/>
+                            <circle cx="34" cy="41" r="5.6" fill="none" stroke="url(#mrB3G)" stroke-width="1" stroke-opacity=".7"/>
+                            <path d="M30.8 41.2l2.2 2.2 4.4-4.6" fill="none" stroke="url(#mrB3G)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                          </g>
+                        </g>
+                      </svg>
+                    </span>
+                    <div class="mr-stage__body">
+                      <h3 class="mr-stage__title">تأیید سفارش</h3>
+                      <p class="mr-stage__text">شرایط، پرداخت امن و مراحل ارسال را تأیید کنید.</p>
+                    </div>
                   </div>
                 </li>
+
                 <li class="mr-stage" style="--mr-i:3">
-                  <span class="mr-stage__node">04</span>
+                  <span class="mr-stage__node" aria-hidden="true"></span>
                   <div class="mr-stage__card">
-                    <h3 class="mr-stage__title">Receive with Confidence</h3>
-                    <p class="mr-stage__text">Quality-checked delivery with complete documentation, to your door.</p>
+                    <span class="mr-stage__num">۰۴</span>
+                    <span class="mr-stage__art" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" focusable="false">
+                        <defs>
+                          <linearGradient id="mrB4Top" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#13694F"/><stop offset="1" stop-color="#0B4C3A"/>
+                          </linearGradient>
+                          <linearGradient id="mrB4L" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#0A4636"/><stop offset="1" stop-color="#04291F"/>
+                          </linearGradient>
+                          <linearGradient id="mrB4R" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#0E5742"/><stop offset="1" stop-color="#063B2E"/>
+                          </linearGradient>
+                          <linearGradient id="mrB4G" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#F6E8C2"/><stop offset="1" stop-color="#C6A45B"/>
+                          </linearGradient>
+                        </defs>
+                        <ellipse cx="32" cy="56" rx="17" ry="3" fill="#031F19" opacity=".42"/>
+                        <g class="mr-a-float">
+                          <path d="M32 18L50 27L32 36L14 27Z" fill="url(#mrB4Top)" stroke="url(#mrB4G)" stroke-opacity=".7" stroke-width="1" stroke-linejoin="round"/>
+                          <path d="M14 27L32 36L32 52L14 43Z" fill="url(#mrB4L)" stroke="url(#mrB4G)" stroke-opacity=".5" stroke-width=".9" stroke-linejoin="round"/>
+                          <path d="M50 27L32 36L32 52L50 43Z" fill="url(#mrB4R)" stroke="url(#mrB4G)" stroke-opacity=".5" stroke-width=".9" stroke-linejoin="round"/>
+                          <path d="M23 22.5H41" stroke="url(#mrB4G)" stroke-opacity=".85" stroke-width="1.6"/>
+                          <path d="M23 31.5V47.5" stroke="url(#mrB4G)" stroke-opacity=".6" stroke-width="1.6"/>
+                          <path d="M41 31.5V47.5" stroke="url(#mrB4G)" stroke-opacity=".6" stroke-width="1.6"/>
+                        </g>
+                        <g class="mr-a-bow">
+                          <path d="M32 18C27 12 20 13 22.4 17.2 23.8 19.8 28.4 19.2 32 18Z" fill="url(#mrB4G)"/>
+                          <path d="M32 18C37 12 44 13 41.6 17.2 40.2 19.8 35.6 19.2 32 18Z" fill="url(#mrB4G)"/>
+                          <circle cx="32" cy="18" r="2" fill="#0B4C3A" stroke="url(#mrB4G)" stroke-width="1"/>
+                        </g>
+                      </svg>
+                    </span>
+                    <div class="mr-stage__body">
+                      <h3 class="mr-stage__title">دریافت کالا</h3>
+                      <p class="mr-stage__text">تحویل کنترل‌شده با مدارک کامل تا درِ محل شما.</p>
+                    </div>
                   </div>
                 </li>
               </ol>
-            </div>
 
-            <div class="mr-terminal">
-              <span class="mr-terminal__stem" aria-hidden="true"></span>
-              <a class="mr-cta" href="#buyer-shop">
-                Become a Buyer – Start Shopping
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                  <path d="M4 12h15m-5.4-5.6L19.6 12l-6 5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
+              <div class="mr-terminal">
+                <span class="mr-terminal__stem" aria-hidden="true"></span>
+                <a class="mr-cta" href="#buyer-shop">
+                  خریدار شوید — شروع خرید
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M20 12H5m5.4-5.6L4.4 12l6 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-
 <script>
 /* ==========================================================================
-   MR Export — B2B Journey Section interactions
+   MR EXPORT — B2B Cooperation Journey interactions
    Scoped to .mr-export. No dependencies. Safe to include more than once:
-   each section instance is initialised only once.
+   every section instance is initialised only once.
    ========================================================================== */
 
 (function () {
@@ -962,36 +1339,32 @@
       return null;
     }
 
-    /* Bring the freshly opened journey into view, but never jump the page
-       when the path is already visible. */
+    /* Bring a freshly opened journey into view, but never jump the page when
+       it is already visible. */
     function scrollToPath(path) {
-      var top = path.getBoundingClientRect().top;
-      var card = path.parentNode ? path.parentNode.querySelector(".mr-card") : null;
-      if (top < window.innerHeight - 140) return;
-
-      var target = card || path;
+      if (path.getBoundingClientRect().top < window.innerHeight - 140) return;
+      var card = root.querySelector('.mr-card[data-role="' + path.getAttribute("data-role") + '"]');
       try {
-        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        (card || path).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       } catch (err) {
-        target.scrollIntoView();
+        (card || path).scrollIntoView();
       }
     }
 
+    /* role === null closes every journey. */
     function select(role) {
       var i;
       for (i = 0; i < cards.length; i++) {
-        var cardActive = cards[i].getAttribute("data-role") === role;
+        var cardActive = role !== null && cards[i].getAttribute("data-role") === role;
         cards[i].setAttribute("aria-expanded", cardActive ? "true" : "false");
-        var col = cards[i].parentNode;
-        if (col && col.classList) col.classList.toggle("is-active", cardActive);
       }
       for (i = 0; i < paths.length; i++) {
-        var pathActive = paths[i].getAttribute("data-role") === role;
+        var pathActive = role !== null && paths[i].getAttribute("data-role") === role;
         paths[i].classList.toggle("is-open", pathActive);
         paths[i].setAttribute("aria-hidden", pathActive ? "false" : "true");
       }
 
-      var activePath = findPath(role);
+      var activePath = role === null ? null : findPath(role);
       if (activePath) scrollToPath(activePath);
     }
 
@@ -1004,8 +1377,9 @@
       var role = card.getAttribute("data-role");
       if (!role) return;
 
+      /* Clicking the active card again closes its journey. */
       card.addEventListener("click", function () {
-        select(role);
+        select(card.getAttribute("aria-expanded") === "true" ? null : role);
       });
 
       if (!finePointer || reduceMotion) return;
@@ -1023,8 +1397,8 @@
           if (!rect.width || !rect.height) return;
           var x = (pending.clientX - rect.left) / rect.width;
           var y = (pending.clientY - rect.top) / rect.height;
-          card.style.setProperty("--mr-ry", ((x - 0.5) * 7).toFixed(2) + "deg");
-          card.style.setProperty("--mr-rx", ((0.5 - y) * 6).toFixed(2) + "deg");
+          card.style.setProperty("--mr-ry", ((x - 0.5) * 6).toFixed(2) + "deg");
+          card.style.setProperty("--mr-rx", ((0.5 - y) * 5).toFixed(2) + "deg");
           card.style.setProperty("--mr-mx", (x * 100).toFixed(1) + "%");
           card.style.setProperty("--mr-my", (y * 100).toFixed(1) + "%");
         });
@@ -1054,8 +1428,7 @@
     initAll();
   }
 
-  /* Elementor re-renders widgets in the editor and in some AJAX page loads. */
+  /* Elementor re-renders widgets in the editor and on some AJAX page loads. */
   window.MRExportSection = { init: initAll };
 })();
 </script>
-

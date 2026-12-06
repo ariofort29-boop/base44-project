@@ -1,37 +1,33 @@
 /* ==========================================================================
-   MR Export — B2B Journey Section
-   Every rule is scoped inside .mr-export so the section can be dropped into
-   Elementor / WordPress without touching global styles.
+   MR EXPORT — B2B Cooperation Journey Section
+   RTL / Persian. Every selector is scoped inside .mr-export, so the component
+   can be dropped into WordPress + Elementor without touching global styles.
+   The section itself has NO background — it sits on the site's own surface.
    ========================================================================== */
 
 .mr-export {
-  /* --- Brand tokens (scoped, never global) ------------------------------ */
-  --mr-emerald: #063b2e;
-  --mr-forest: #031f19;
-  --mr-emerald-lift: #0b4c3a;
+  /* --- Brand tokens (scoped) -------------------------------------------- */
+  --mr-forest: #063b2e;
+  --mr-emerald: #0b4c3a;
+  --mr-deep: #04291f;
   --mr-gold: #c6a45b;
   --mr-gold-deep: #a88b4a;
-  --mr-gold-light: #e0c88f;
+  --mr-gold-light: #e6cf9c;
   --mr-ivory: #f4f0e7;
-  --mr-white: #ffffff;
-  --mr-ink: #04291f;
-  --mr-serif: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --mr-sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
   --mr-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --mr-hairline: rgba(198, 164, 91, 0.26);
+  --mr-gap: clamp(22px, 3.6vw, 52px);
+  --mr-shift: clamp(26px, 3.2vw, 42px);
+  --mr-node-y: 40px;
 
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: clamp(56px, 7vw, 104px) clamp(16px, 4vw, 40px) clamp(64px, 8vw, 116px);
+  padding: clamp(18px, 2.4vw, 32px) clamp(14px, 3vw, 28px);
+  background: transparent;
   color: var(--mr-ivory);
-  font-family: var(--mr-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
   text-align: center;
-  background:
-    radial-gradient(120% 70% at 50% -12%, rgba(11, 76, 58, 0.95) 0%, rgba(6, 59, 46, 0.55) 46%, rgba(3, 31, 25, 0) 78%),
-    linear-gradient(180deg, #063b2e 0%, #042a21 56%, #031f19 100%);
+  -webkit-font-smoothing: antialiased;
 }
 
 .mr-export *,
@@ -40,37 +36,27 @@
   box-sizing: border-box;
 }
 
-/* Faint dot texture, masked so it fades out toward the edges. */
-.mr-export::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(244, 240, 231, 0.05) 1px, transparent 1px);
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(70% 55% at 50% 18%, #000 0%, transparent 100%);
-  mask-image: radial-gradient(70% 55% at 50% 18%, #000 0%, transparent 100%);
-  opacity: 0.55;
+.mr-export .mr-inner {
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
 /* --------------------------------------------------------------------------
-   Header
+   Compact header
    -------------------------------------------------------------------------- */
 
 .mr-export .mr-head {
-  max-width: 760px;
-  margin: 0 auto;
+  margin: 0 auto clamp(12px, 1.6vw, 18px);
 }
 
 .mr-export .mr-head__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--mr-gold);
 }
@@ -78,84 +64,68 @@
 .mr-export .mr-head__eyebrow::before,
 .mr-export .mr-head__eyebrow::after {
   content: "";
-  display: block;
-  width: clamp(18px, 4vw, 38px);
+  width: clamp(16px, 3vw, 30px);
   height: 1px;
-  background: linear-gradient(90deg, rgba(198, 164, 91, 0), rgba(198, 164, 91, 0.65));
+  background: linear-gradient(90deg, rgba(198, 164, 91, 0), rgba(198, 164, 91, 0.7));
 }
 
 .mr-export .mr-head__eyebrow::after {
-  background: linear-gradient(90deg, rgba(198, 164, 91, 0.65), rgba(198, 164, 91, 0));
+  background: linear-gradient(90deg, rgba(198, 164, 91, 0.7), rgba(198, 164, 91, 0));
 }
 
 .mr-export .mr-head__title {
-  margin: clamp(16px, 2vw, 22px) 0 0;
-  font-family: var(--mr-serif);
-  font-weight: 500;
-  font-size: clamp(27px, 4.2vw, 46px);
-  line-height: 1.16;
-  letter-spacing: -0.01em;
+  margin: 6px 0 0;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 700;
+  line-height: 1.5;
   color: var(--mr-ivory);
-  text-wrap: balance;
 }
 
 .mr-export .mr-head__sub {
-  max-width: 58ch;
-  margin: clamp(14px, 1.6vw, 18px) auto 0;
-  font-size: clamp(14px, 1.15vw, 16px);
-  line-height: 1.7;
-  color: rgba(244, 240, 231, 0.66);
+  margin: 4px 0 0;
+  font-size: clamp(11px, 1.05vw, 12.5px);
+  line-height: 1.8;
+  color: rgba(244, 240, 231, 0.6);
 }
 
 /* --------------------------------------------------------------------------
-   Gateway grid — the two selection cards
+   Two equal selection cards
    -------------------------------------------------------------------------- */
 
 .mr-export .mr-gateway {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(16px, 2.6vw, 34px);
-  max-width: 1200px;
-  margin: clamp(34px, 4.4vw, 58px) auto 0;
+  align-items: stretch;
+  gap: clamp(12px, 1.8vw, 20px);
+  margin: 0 auto;
 }
-
-.mr-export .mr-col {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  perspective: 1400px;
-}
-
-/* --------------------------------------------------------------------------
-   Selection card
-   -------------------------------------------------------------------------- */
 
 .mr-export .mr-card {
   position: relative;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 16px);
   width: 100%;
+  height: 100%;
+  min-height: 96px;
   margin: 0;
-  padding: clamp(20px, 2.5vw, 30px);
-  text-align: left;
+  padding: clamp(12px, 1.5vw, 18px) clamp(14px, 1.7vw, 20px);
+  text-align: right;
   font: inherit;
   color: inherit;
   cursor: pointer;
   appearance: none;
   -webkit-tap-highlight-color: transparent;
-  scroll-margin-top: clamp(16px, 4vw, 40px);
+  scroll-margin-top: 16px;
   border: 1px solid rgba(198, 164, 91, 0.32);
-  border-radius: 24px;
+  border-radius: 18px;
   background:
-    radial-gradient(130% 100% at 50% -30%, rgba(198, 164, 91, 0.2) 0%, rgba(198, 164, 91, 0) 56%),
-    linear-gradient(165deg, #0b4c3a 0%, #063b2e 48%, #042a21 100%);
+    radial-gradient(120% 90% at 80% -20%, rgba(198, 164, 91, 0.18) 0%, rgba(198, 164, 91, 0) 58%),
+    linear-gradient(165deg, #0b4c3a 0%, #063b2e 52%, #04291f 100%);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.08) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.4) inset,
-    0 28px 60px -34px rgba(0, 0, 0, 0.9);
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.35) inset,
+    0 18px 34px -24px rgba(0, 0, 0, 0.9);
   transform:
     translateY(var(--mr-lift, 0px))
     rotateX(var(--mr-rx, 0deg))
@@ -163,12 +133,11 @@
   transform-style: preserve-3d;
   transition:
     transform 0.5s var(--mr-ease),
-    box-shadow 0.5s var(--mr-ease),
-    border-color 0.4s ease,
-    background 0.5s ease;
+    box-shadow 0.45s var(--mr-ease),
+    border-color 0.35s ease;
 }
 
-/* Gold hairline drawn as a gradient border. */
+/* Gold hairline over the card edge. */
 .mr-export .mr-card::before {
   content: "";
   position: absolute;
@@ -178,16 +147,16 @@
   pointer-events: none;
   background: linear-gradient(
     150deg,
-    rgba(198, 164, 91, 0.85) 0%,
-    rgba(168, 139, 74, 0.12) 42%,
-    rgba(198, 164, 91, 0.55) 100%
+    rgba(198, 164, 91, 0.8) 0%,
+    rgba(168, 139, 74, 0.1) 45%,
+    rgba(198, 164, 91, 0.5) 100%
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  opacity: 0.75;
-  transition: opacity 0.4s ease;
+  opacity: 0.7;
+  transition: opacity 0.35s ease;
 }
 
 .mr-export .mr-card:hover::before,
@@ -196,44 +165,42 @@
 }
 
 .mr-export .mr-card:hover {
-  --mr-lift: -3px;
+  --mr-lift: -2px;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.09) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.42) inset,
-    0 32px 66px -32px rgba(0, 0, 0, 0.92),
-    0 20px 50px -34px rgba(198, 164, 91, 0.4);
+    0 -1px 0 rgba(0, 0, 0, 0.38) inset,
+    0 22px 40px -26px rgba(0, 0, 0, 0.95),
+    0 16px 34px -28px rgba(198, 164, 91, 0.45);
 }
 
 .mr-export .mr-card[aria-expanded="true"] {
-  --mr-lift: -3px;
-  border-color: rgba(198, 164, 91, 0.78);
+  --mr-lift: -2px;
+  border-color: rgba(198, 164, 91, 0.75);
   background:
-    radial-gradient(130% 100% at 50% -30%, rgba(198, 164, 91, 0.3) 0%, rgba(198, 164, 91, 0) 58%),
-    linear-gradient(165deg, #0d5540 0%, #073f31 48%, #042a21 100%);
+    radial-gradient(120% 90% at 80% -20%, rgba(198, 164, 91, 0.28) 0%, rgba(198, 164, 91, 0) 60%),
+    linear-gradient(165deg, #0d5540 0%, #073f31 52%, #04291f 100%);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.1) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.45) inset,
-    0 0 0 1px rgba(198, 164, 91, 0.26),
-    0 34px 70px -34px rgba(0, 0, 0, 0.95),
-    0 24px 60px -34px rgba(198, 164, 91, 0.55);
+    0 0 0 1px rgba(198, 164, 91, 0.22),
+    0 24px 44px -26px rgba(0, 0, 0, 0.95),
+    0 18px 40px -28px rgba(198, 164, 91, 0.6);
 }
 
 .mr-export .mr-card:focus-visible {
   outline: 3px solid var(--mr-gold);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
-/* Pointer-tracked sheen. */
 .mr-export .mr-card__shine {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.45s ease;
   background: radial-gradient(
-    220px circle at var(--mr-mx, 50%) var(--mr-my, 0%),
-    rgba(255, 255, 255, 0.13),
+    190px circle at var(--mr-mx, 50%) var(--mr-my, 0%),
+    rgba(255, 255, 255, 0.12),
     rgba(255, 255, 255, 0) 62%
   );
 }
@@ -244,58 +211,71 @@
   opacity: 1;
 }
 
-.mr-export .mr-card__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.mr-export .mr-card__medallion {
-  position: relative;
+.mr-export .mr-card__art {
+  flex: none;
   display: grid;
   place-items: center;
-  width: clamp(54px, 5.6vw, 66px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid rgba(198, 164, 91, 0.5);
-  background: radial-gradient(80% 80% at 34% 24%, #0e5c46 0%, #063b2e 58%, #03251d 100%);
-  box-shadow:
-    0 12px 26px -14px rgba(0, 0, 0, 0.95),
-    0 1px 0 rgba(255, 255, 255, 0.16) inset;
-  color: var(--mr-gold);
+  width: clamp(44px, 5vw, 56px);
+  height: clamp(44px, 5vw, 56px);
+  position: relative;
 }
 
-.mr-export .mr-card__medallion::after {
+.mr-export .mr-card__art::before {
   content: "";
   position: absolute;
-  inset: 5px;
+  inset: -8px;
   border-radius: 50%;
-  border: 1px solid rgba(198, 164, 91, 0.18);
+  background: radial-gradient(circle, rgba(198, 164, 91, 0.2) 0%, rgba(198, 164, 91, 0) 70%);
 }
 
-.mr-export .mr-card__medallion svg {
-  width: 52%;
-  height: 52%;
+.mr-export .mr-card__art svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.mr-export .mr-card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mr-export .mr-card__label {
+  display: block;
+  font-size: clamp(14px, 1.5vw, 17px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--mr-ivory);
+}
+
+.mr-export .mr-card__hint {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(10.5px, 1vw, 12px);
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(244, 240, 231, 0.62);
 }
 
 .mr-export .mr-card__check {
+  flex: none;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  color: var(--mr-ink);
-  background: linear-gradient(160deg, #e6cf9c 0%, #c6a45b 52%, #a88b4a 100%);
-  box-shadow: 0 8px 18px -8px rgba(198, 164, 91, 0.85);
+  color: var(--mr-deep);
+  background: linear-gradient(160deg, #f0dfb2 0%, var(--mr-gold) 55%, var(--mr-gold-deep) 100%);
+  box-shadow: 0 6px 14px -6px rgba(198, 164, 91, 0.9);
   opacity: 0;
-  transform: scale(0.7);
-  transition: opacity 0.35s ease, transform 0.5s var(--mr-ease);
+  transform: scale(0.65);
+  transition: opacity 0.3s ease, transform 0.45s var(--mr-ease);
 }
 
 .mr-export .mr-card__check svg {
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
 }
 
 .mr-export .mr-card[aria-expanded="true"] .mr-card__check {
@@ -303,60 +283,20 @@
   transform: scale(1);
 }
 
-.mr-export .mr-card__label {
-  display: block;
-  margin-top: clamp(18px, 2.2vw, 26px);
-  font-family: var(--mr-serif);
-  font-weight: 500;
-  font-size: clamp(19px, 2.1vw, 27px);
-  line-height: 1.22;
-  letter-spacing: 0.005em;
-  color: var(--mr-ivory);
-}
-
-.mr-export .mr-card__hint {
-  display: block;
-  margin-top: 8px;
-  font-size: clamp(12.5px, 1.05vw, 14px);
-  line-height: 1.55;
-  color: rgba(244, 240, 231, 0.62);
-}
-
-.mr-export .mr-card__foot {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: clamp(18px, 2.2vw, 26px);
-  padding-top: 14px;
-  border-top: 1px solid rgba(198, 164, 91, 0.18);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--mr-gold);
-}
-
-.mr-export .mr-card__foot svg {
-  width: 14px;
-  height: 14px;
-  transition: transform 0.45s var(--mr-ease);
-}
-
-.mr-export .mr-card:hover .mr-card__foot svg,
-.mr-export .mr-card[aria-expanded="true"] .mr-card__foot svg {
-  transform: translateX(4px);
-}
-
 /* --------------------------------------------------------------------------
-   Journey path (revealed below its own card)
+   Journey reveal container
    -------------------------------------------------------------------------- */
+
+.mr-export .mr-paths {
+  max-width: 1080px;
+  margin: 0 auto;
+}
 
 .mr-export .mr-path {
   display: grid;
   grid-template-rows: 0fr;
-  width: 100%;
   visibility: hidden;
-  transition: grid-template-rows 0.9s var(--mr-ease);
+  transition: grid-template-rows 0.75s var(--mr-ease);
 }
 
 .mr-export .mr-path.is-open {
@@ -369,221 +309,247 @@
   overflow: hidden;
 }
 
-.mr-export .mr-path__spine {
-  position: relative;
-  padding-top: 2px;
-}
-
-/* The filament: one ultra-thin gold line running the whole path. */
-.mr-export .mr-path__rail {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  margin-left: -1px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
-}
-
-.mr-export .mr-path__line {
-  position: absolute;
-  inset: 0;
-  transform: scaleY(0);
-  transform-origin: 50% 0;
-  transition: transform 1.15s var(--mr-ease);
-  background: linear-gradient(
-    180deg,
-    rgba(198, 164, 91, 0.78) 0%,
-    rgba(198, 164, 91, 0.45) 55%,
-    rgba(198, 164, 91, 0.14) 100%
-  );
-}
-
-.mr-export .mr-path.is-open .mr-path__line {
-  transform: scaleY(1);
-}
-
-/* Light travelling down the filament. */
-.mr-export .mr-path__beam {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 2px;
-  height: 22%;
-  opacity: 0;
-  transform: translateY(-120%);
-  background: linear-gradient(
-    180deg,
-    rgba(198, 164, 91, 0) 0%,
-    rgba(240, 221, 172, 0.95) 50%,
-    rgba(198, 164, 91, 0) 100%
-  );
-  animation: mr-beam 5.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  animation-play-state: paused;
-}
-
-.mr-export .mr-path.is-open .mr-path__beam {
-  opacity: 1;
-  animation-play-state: running;
-}
-
-@keyframes mr-beam {
-  0% {
-    transform: translateY(-120%);
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.9;
-  }
-  92% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateY(460%);
-    opacity: 0;
-  }
-}
-
-/* Curved connectors that let the path emerge from the card's underside. */
-.mr-export .mr-path__origin {
-  position: relative;
-  height: clamp(40px, 4vw, 54px);
-}
-
-.mr-export .mr-path__origin svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.mr-export .mr-path__origin path {
-  fill: none;
-  stroke: rgba(198, 164, 91, 0.45);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.mr-export .mr-path__origin-node {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  transform: rotate(45deg);
-  background: linear-gradient(135deg, #ecd9ab 0%, var(--mr-gold) 55%, var(--mr-gold-deep) 100%);
-  box-shadow: 0 0 0 4px rgba(198, 164, 91, 0.1), 0 0 18px rgba(198, 164, 91, 0.5);
+.mr-export .mr-journey {
+  padding-top: clamp(20px, 2.4vw, 28px);
 }
 
 /* --------------------------------------------------------------------------
-   Stages
+   Stages — compact horizontal serpentine (desktop)
    -------------------------------------------------------------------------- */
 
 .mr-export .mr-stages {
   position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(18px, 2.4vw, 28px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--mr-gap);
+  align-items: start;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .mr-export .mr-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  position: relative;
+  min-width: 0;
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.55s ease, transform 0.75s var(--mr-ease);
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.6s var(--mr-ease);
 }
 
 .mr-export .mr-path.is-open .mr-stage {
   opacity: 1;
   transform: none;
-  transition-delay: calc(0.26s + var(--mr-i, 0) * 0.12s);
+  transition-delay: calc(0.12s + var(--mr-i, 0) * 0.08s);
 }
 
+/* Alternate stages sit lower → the gold route winds like an S. */
+.mr-export .mr-stage:nth-child(even) {
+  margin-block-start: var(--mr-shift);
+}
+
+/* Gold node pinned to the inline-start edge of every card. */
 .mr-export .mr-stage__node {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  margin-bottom: -19px;
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: 0;
+  top: calc(var(--mr-node-y) - 5px);
+  width: 10px;
+  height: 10px;
+  margin-inline-start: -5px;
   border-radius: 50%;
-  border: 1px solid rgba(198, 164, 91, 0.6);
-  background: radial-gradient(80% 80% at 40% 28%, #0c5440 0%, #063b2e 64%, #03251d 100%);
-  box-shadow:
-    0 10px 22px -12px rgba(0, 0, 0, 0.95),
-    0 0 0 5px rgba(6, 59, 46, 0.92);
-  font-family: var(--mr-serif);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--mr-gold);
+  background: radial-gradient(circle at 34% 28%, #f6e8c2 0%, var(--mr-gold) 58%, var(--mr-gold-deep) 100%);
+  box-shadow: 0 0 0 3px rgba(198, 164, 91, 0.16), 0 0 12px rgba(198, 164, 91, 0.55);
 }
 
 .mr-export .mr-stage__node::after {
   content: "";
   position: absolute;
-  inset: -6px;
+  inset: -5px;
   border-radius: 50%;
-  border: 1px solid rgba(198, 164, 91, 0.22);
+  border: 1px solid rgba(198, 164, 91, 0.45);
   opacity: 0;
-  animation: mr-node-pulse 4.4s ease-out infinite;
 }
 
 .mr-export .mr-path.is-open .mr-stage__node::after {
+  animation: mr-node-pulse 4.6s ease-out infinite;
+  animation-delay: calc(0.3s + var(--mr-i, 0) * 0.25s);
   opacity: 1;
 }
 
 @keyframes mr-node-pulse {
   0% {
-    transform: scale(0.85);
-    opacity: 0.55;
+    transform: scale(0.7);
+    opacity: 0.7;
   }
   70%,
   100% {
-    transform: scale(1.25);
+    transform: scale(1.7);
     opacity: 0;
   }
 }
 
+/* Curved connector that carries the route from the previous stage into this
+   one; in RTL it sits in the gap on the card's inline-end side. */
+.mr-export .mr-stage__link {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 100%;
+  width: var(--mr-gap);
+  height: var(--mr-shift);
+  pointer-events: none;
+}
+
+.mr-export .mr-stage:first-child .mr-stage__link {
+  display: none;
+}
+
+.mr-export .mr-stage:nth-child(even) .mr-stage__link {
+  top: calc(var(--mr-node-y) - var(--mr-shift));
+}
+
+.mr-export .mr-stage:nth-child(odd) .mr-stage__link {
+  top: var(--mr-node-y);
+}
+
+.mr-export .mr-stage:nth-child(odd) .mr-stage__link svg {
+  transform: scaleY(-1);
+}
+
+.mr-export .mr-stage__link svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mr-export .mr-link__line,
+.mr-export .mr-link__flow {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.mr-export .mr-link__line {
+  stroke: rgba(198, 164, 91, 0.45);
+  stroke-width: 1;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1s var(--mr-ease) 0.15s;
+}
+
+.mr-export .mr-path.is-open .mr-link__line {
+  stroke-dashoffset: 0;
+}
+
+.mr-export .mr-link__flow {
+  stroke: rgba(246, 232, 194, 0.85);
+  stroke-width: 1.6;
+  stroke-dasharray: 7 93;
+  opacity: 0;
+  animation: mr-flow 4.4s linear infinite;
+  animation-play-state: paused;
+}
+
+.mr-export .mr-path.is-open .mr-link__flow {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@keyframes mr-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Stage card */
 .mr-export .mr-stage__card {
   position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 430px;
-  padding: 32px clamp(18px, 2vw, 24px) 20px;
-  border: 1px solid rgba(198, 164, 91, 0.22);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  min-height: 150px;
+  padding: 12px 12px 14px;
+  border: 1px solid rgba(198, 164, 91, 0.24);
   border-radius: 16px;
-  /* Opaque so the gold filament never shows through the copy. */
-  background: linear-gradient(180deg, #0b4736 0%, #063025 100%);
+  background: linear-gradient(170deg, #0b4c3a 0%, #063b2e 55%, #04291f 100%);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.05) inset,
-    0 18px 40px -30px rgba(0, 0, 0, 0.9);
+    0 14px 28px -22px rgba(0, 0, 0, 0.95);
+  transition: transform 0.4s var(--mr-ease), border-color 0.35s ease, box-shadow 0.4s ease;
+}
+
+.mr-export .mr-stage__card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(198, 164, 91, 0.5);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 20px 34px -24px rgba(0, 0, 0, 0.95),
+    0 14px 30px -24px rgba(198, 164, 91, 0.45);
+}
+
+.mr-export .mr-stage__art {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 4.4vw, 54px);
+  height: clamp(44px, 4.4vw, 54px);
+  transition: transform 0.45s var(--mr-ease);
+}
+
+.mr-export .mr-stage__art::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(198, 164, 91, 0.16) 0%, rgba(198, 164, 91, 0) 70%);
+}
+
+.mr-export .mr-stage__card:hover .mr-stage__art {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.mr-export .mr-stage__art svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.mr-export .mr-stage__body {
+  min-width: 0;
 }
 
 .mr-export .mr-stage__title {
   margin: 0;
-  font-family: var(--mr-serif);
-  font-weight: 500;
-  font-size: clamp(16px, 1.5vw, 19px);
-  line-height: 1.35;
-  letter-spacing: 0.005em;
+  font-size: clamp(11.5px, 1.15vw, 13px);
+  font-weight: 600;
+  line-height: 1.6;
   color: var(--mr-ivory);
 }
 
 .mr-export .mr-stage__text {
-  margin: 8px 0 0;
-  font-size: clamp(13px, 1.05vw, 14px);
-  line-height: 1.65;
-  color: rgba(244, 240, 231, 0.62);
+  margin: 2px 0 0;
+  font-size: clamp(10px, 0.95vw, 11.5px);
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(244, 240, 231, 0.6);
+}
+
+.mr-export .mr-stage__num {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 9px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(198, 164, 91, 0.65);
 }
 
 /* --------------------------------------------------------------------------
@@ -591,20 +557,18 @@
    -------------------------------------------------------------------------- */
 
 .mr-export .mr-terminal {
-  position: relative;
-  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: clamp(26px, 3vw, 38px);
+  padding-top: clamp(14px, 1.8vw, 22px);
 }
 
 .mr-export .mr-terminal__stem {
   position: relative;
   display: block;
   width: 1px;
-  height: clamp(24px, 3vw, 36px);
-  background: linear-gradient(180deg, rgba(198, 164, 91, 0.45), rgba(198, 164, 91, 0.12));
+  height: clamp(16px, 2vw, 24px);
+  background: linear-gradient(180deg, rgba(198, 164, 91, 0.5), rgba(198, 164, 91, 0.12));
 }
 
 .mr-export .mr-terminal__stem::after {
@@ -612,12 +576,12 @@
   position: absolute;
   left: 50%;
   bottom: -3px;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
   transform: rotate(45deg);
   background: var(--mr-gold);
-  box-shadow: 0 0 12px rgba(198, 164, 91, 0.55);
+  box-shadow: 0 0 10px rgba(198, 164, 91, 0.55);
 }
 
 .mr-export .mr-cta {
@@ -625,101 +589,244 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
   max-width: 100%;
-  margin-top: clamp(18px, 2vw, 24px);
-  padding: clamp(14px, 1.5vw, 17px) clamp(20px, 3vw, 34px);
+  margin-top: 12px;
+  padding: clamp(9px, 1vw, 12px) clamp(18px, 2.4vw, 28px);
   border-radius: 999px;
   text-decoration: none;
   text-align: center;
-  color: var(--mr-ink);
-  font-family: var(--mr-sans);
+  color: var(--mr-deep);
+  font-family: inherit;
   font-size: clamp(11px, 1.05vw, 12.5px);
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  background: linear-gradient(160deg, #e6cf9c 0%, var(--mr-gold) 46%, var(--mr-gold-deep) 100%);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  background: linear-gradient(160deg, #f0dfb2 0%, var(--mr-gold) 48%, var(--mr-gold-deep) 100%);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.45) inset,
-    0 0 0 1px rgba(198, 164, 91, 0.4),
-    0 18px 40px -22px rgba(198, 164, 91, 0.7);
-  transition: transform 0.45s var(--mr-ease), box-shadow 0.45s var(--mr-ease);
+    0 0 0 1px rgba(198, 164, 91, 0.35),
+    0 14px 28px -18px rgba(198, 164, 91, 0.7);
+  transition: transform 0.4s var(--mr-ease), box-shadow 0.4s var(--mr-ease);
 }
 
 .mr-export .mr-cta:hover {
   transform: translateY(-2px);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.5) inset,
-    0 0 0 1px rgba(198, 164, 91, 0.55),
-    0 24px 50px -22px rgba(198, 164, 91, 0.85);
+    0 0 0 1px rgba(198, 164, 91, 0.5),
+    0 18px 34px -18px rgba(198, 164, 91, 0.85);
 }
 
 .mr-export .mr-cta:focus-visible {
   outline: 3px solid var(--mr-gold);
-  outline-offset: 5px;
+  outline-offset: 4px;
 }
 
 .mr-export .mr-cta svg {
   flex: none;
-  width: 15px;
-  height: 15px;
-  transition: transform 0.45s var(--mr-ease);
+  width: 14px;
+  height: 14px;
+  transition: transform 0.4s var(--mr-ease);
 }
 
 .mr-export .mr-cta:hover svg {
-  transform: translateX(4px);
+  transform: translateX(-3px);
 }
 
 /* --------------------------------------------------------------------------
-   Responsive
+   Illustration motion (lightweight: transform + opacity only)
+   -------------------------------------------------------------------------- */
+
+.mr-export .mr-a-float {
+  animation: mr-float 6.5s ease-in-out infinite;
+}
+
+.mr-export .mr-a-float-2 {
+  animation: mr-float 5.2s ease-in-out 0.7s infinite;
+}
+
+.mr-export .mr-a-rock {
+  animation: mr-rock 7.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mr-export .mr-a-spin {
+  animation: mr-spin 26s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mr-export .mr-a-orbit {
+  animation: mr-spin 30s linear infinite;
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.mr-export .mr-a-stamp {
+  animation: mr-stamp 5.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mr-export .mr-a-bow {
+  animation: mr-bow 4.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.mr-export .mr-a-shine {
+  animation: mr-shine 5.4s ease-in-out infinite;
+}
+
+@keyframes mr-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes mr-rock {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes mr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mr-stamp {
+  0%,
+  62% {
+    transform: translateY(-7px) scale(1.14);
+    opacity: 0.45;
+  }
+  72%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes mr-bow {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes mr-shine {
+  0% {
+    transform: translateX(-16px) skewX(-18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  55%,
+  100% {
+    transform: translateX(64px) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — vertical timeline on small screens
    -------------------------------------------------------------------------- */
 
 @media (max-width: 900px) {
-  .mr-export .mr-gateway {
-    gap: clamp(14px, 2.4vw, 20px);
+  .mr-export .mr-stages {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
   }
 
-  .mr-export .mr-card {
-    border-radius: 20px;
+  .mr-export .mr-stage:nth-child(even) {
+    margin-block-start: 0;
   }
 
-  .mr-export .mr-card__foot {
-    letter-spacing: 0.12em;
+  .mr-export .mr-stage {
+    padding-inline-start: 30px;
+  }
+
+  /* Continuous vertical rail, one segment per stage. */
+  .mr-export .mr-stage::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: var(--mr-node-y);
+    bottom: -10px;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(198, 164, 91, 0.55), rgba(198, 164, 91, 0.18));
+  }
+
+  .mr-export .mr-stage:last-child::before {
+    display: none;
+  }
+
+  .mr-export .mr-stage__link {
+    display: none;
+  }
+
+  .mr-export .mr-stage__card {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+    padding: 10px 12px;
+    text-align: right;
+  }
+
+  .mr-export .mr-stage__art {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mr-export .mr-stage__title {
+    font-size: 12px;
+  }
+
+  .mr-export .mr-stage__text {
+    font-size: 10.5px;
+    line-height: 1.7;
+  }
+
+  .mr-export .mr-stage__num {
+    top: 5px;
+    inset-inline-end: 7px;
+    font-size: 8px;
   }
 }
 
 @media (max-width: 720px) {
   .mr-export .mr-gateway {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    max-width: 520px;
+    /* Equal rows so both stacked cards keep the same height. */
+    grid-auto-rows: 1fr;
+    gap: 10px;
   }
 
   .mr-export .mr-card {
-    padding: 18px 20px;
-  }
-
-  .mr-export .mr-card__top {
-    align-items: center;
-  }
-
-  .mr-export .mr-card__label {
-    margin-top: 14px;
-  }
-
-  .mr-export .mr-card__foot {
-    margin-top: 14px;
-    padding-top: 12px;
-  }
-
-  .mr-export .mr-stage__card {
-    padding: 30px 18px 18px;
+    min-height: 84px;
+    border-radius: 16px;
   }
 
   .mr-export .mr-cta {
     width: 100%;
-    padding-inline: 18px;
+    padding-inline: 16px;
   }
 }
 

@@ -1,115 +1,80 @@
-# MR Export — B2B Journey Section (Elementor)
+# MR EXPORT — B2B Cooperation Journey (Elementor)
 
-Self-contained section: two 3D selection cards (Supplier / Buyer), each revealing its
-own vertical gold path directly beneath itself, ending in a premium CTA.
-
-Everything is scoped inside `.mr-export` — no global styles, no external libraries.
+Self-contained Persian/RTL section: two equal selection cards, a compact horizontal gold
+**serpentine** journey on desktop, a vertical timeline on mobile, and a unique animated 3D
+illustration on every stage. The section has **no background of its own** — it sits on
+whatever section background you give it.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `mr-b2b-elementor.html` | **Copy-paste block for one Elementor HTML widget.** Contains the markup, all CSS in `<style>` and all JS in `<script>`. |
-| `mr-b2b-elementor-template.json` | Elementor template export (a full-width section + HTML widget). Import it and you get the section ready to edit. |
-| `../index.html` + `../assets/css/mr-b2b.css` + `../assets/js/mr-b2b.js` | The same design as separate source files (for the theme, a staging page, or for the ChatGPT optimisation pass). |
+| `mr-b2b-elementor.html` | **Copy-paste block for one Elementor HTML widget.** Markup + all CSS in `<style>` + all JS in `<script>`. Nothing external except the Vazirmatn font link. |
+| `mr-b2b-elementor-template.json` | Elementor template export: a full-width, zero-padding section containing one HTML widget. |
+| `../index.html`, `../assets/css/mr-b2b.css`, `../assets/js/mr-b2b.js` | Same component as separate source files. |
 
-## Option A — Import the template (fastest)
+## Option A — Import the template
 
 1. WordPress admin → **Templates → Saved Templates → Import Templates**.
 2. Upload `mr-b2b-elementor-template.json`.
-3. Open the page you want in Elementor → **Add Template** (folder icon) → **My Templates** → insert **MR Export – B2B Journey**.
-4. Edit the CTA links (see *Customising* below) and publish.
+3. In Elementor: **Add Template** (folder icon) → **My Templates** → insert **MR Export – B2B Journey (RTL)**.
+4. Replace the two CTA links (see below) and publish.
 
-The template imports as a full-width section with zero padding and a single HTML widget,
-so the section keeps its full-bleed dark background.
+## Option B — HTML widget (manual)
 
-## Option B — HTML widget (manual, 4 steps)
+1. Add a **Section** with one column.
+2. Section → **Layout**: Content Width = `Full Width`; **Advanced → Padding = 0** on all sides.
+3. Set the section's own background to the site's dark emerald (the component is transparent).
+4. Drag an **HTML** widget into the column.
+5. Paste the entire contents of `mr-b2b-elementor.html` into it and click **Update**.
 
-1. In Elementor, add a **Section** → **Structure**: 1 column.
-2. Section settings → **Layout**: Content Width = `Full Width`, and set **Padding to 0** on all sides (Advanced → Padding). This preserves the full-bleed background.
-3. Drag the **HTML** widget into the column.
-4. Open `mr-b2b-elementor.html`, copy **everything**, paste it into the widget's HTML field, then **Update**.
+> Elementor's editor canvas may not execute widget scripts until you click **Preview changes**.
+> The published page is fully interactive.
 
-> The HTML widget renders the block as-is: `<style>`, markup and `<script>` all work on the
-> published page. In the editor canvas Elementor may not execute the script until you click
-> **Preview changes** — that is normal, the live page is interactive.
+Do **not** use the Text Editor widget — it strips `<style>` and `<script>`.
 
-## Option C — Theme / child-theme enqueue (optional)
+## What is inside
 
-If you prefer to keep the code out of the database, copy `assets/css/mr-b2b.css` and
-`assets/js/mr-b2b.js` into your child theme and enqueue them on the page where the section
-lives, then paste only the markup (between `<!-- SECTION START -->` and `<!-- SECTION END -->`
-in `index.html`) into the HTML widget.
-
-```php
-add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('mr-b2b', get_stylesheet_directory_uri() . '/assets/css/mr-b2b.css', [], '1.0');
-    wp_enqueue_script('mr-b2b', get_stylesheet_directory_uri() . '/assets/js/mr-b2b.js', [], '1.0', true);
-});
-```
-
-## How it works
-
-- **Only one path at a time.** Each card is a `<button>` with `aria-expanded` + `aria-controls`;
-   the click handler adds `.is-open` to its own path and removes it from the other one.
-  Nothing is visible until a card is clicked.
-2. **Paths stay centred under their card.** Each path lives inside the same column as its
-   card, so it is mathematically centred under that card at every breakpoint (verified: card
-   centre and path centre match exactly on desktop and mobile).
-3. **Reveal animation** — the path expands with a `grid-template-rows: 0fr → 1fr` transition
-   (`cubic-bezier(.16,1,.3,1)`, 0.9s), the gold filament draws itself, the four stages fade up
-   in sequence, and a light beam travels down the line.
-3. **3D cards** — a pointer-tracked tilt (`rotateX` / `rotateY`, max ~7°) plus a moving sheen.
-   Disabled on touch devices and when the visitor prefers reduced motion.
-5. **Accessibility** — the cards are real `<button>`s with `aria-expanded` / `aria-controls`;
-   the closed path is `visibility: hidden` + `aria-hidden="true"` so its links are not
-   focusable; every control has a 3px gold `:focus-visible` outline.
+- **Cards** — real `<button>`s with `aria-expanded` / `aria-controls`. Clicking the active card
+  again closes its journey; opening one closes the other.
+- **Desktop serpentine** — four stage cards in a single row; stages 2 and 4 sit lower, and the
+  gold route runs through curved SVG connectors in the gaps. The connector geometry is derived
+  from two CSS variables (`--mr-gap`, `--mr-shift`), so it stays perfectly aligned at any width.
+- **Mobile timeline** — below 900px the stages stack into a vertical rail with the same nodes,
+  illustrations and animations.
+- **3D illustrations** — inline SVG, one per stage: certificate, product boxes, gold
+  verification badge, shipping container, globe with supplier points, cart with order slip,
+  stamped document, delivery parcel. Motion is transform/opacity only (float, slow spin, stamp
+  press, shine sweep), and it stops for `prefers-reduced-motion`.
 
 ## Customising
 
-**CTA links** — in the pasted block, replace the two `href` values:
+**CTA links** — replace the two `href="#supplier-signup"` / `href="#buyer-shop"` values.
 
-```html
-<a class="mr-cta" href="#supplier-signup">…</a>
-<a class="mr-cta" href="#buyer-shop">…</a>
-```
+**Stage copy** — each stage is one `<li class="mr-stage">`; edit `.mr-stage__title` and
+`.mr-stage__text`. Keep four stages per journey (the serpentine alternates by `nth-child`).
 
-Use any URL, or an Elementor anchor/ID on the same page.
-
-**Stage copy** — each stage is one `<li class="mr-stage">` with a `.mr-stage__node` number,
-a `.mr-stage__title` and a `.mr-stage__text`. Duplicate an `<li>` (bump `--mr-i` and the
-number) or delete one; the filament, spacing and reveal animation adapt automatically.
-
-**Colours** — all brand values are CSS custom properties on the `.mr-export` block at the top
-of the stylesheet. Change them there and the whole section follows:
+**Colours** — change the tokens at the top of the `<style>` block:
 
 ```css
-.mr-export {
-  --mr-emerald: #063b2e;   /* primary dark emerald  */
-  --mr-forest: #031f19;    /* deep forest green     */
-  --mr-gold: #c6a45b;      /* luxury gold           */
-  --mr-gold-deep: #a88b4a; /* secondary gold        */
-  --mr-ivory: #f4f0e7;     /* warm off-white text   */
-}
+--mr-forest: #063b2e;   /* forest green  */
+--mr-emerald: #0b4c3a;  /* deep emerald  */
+--mr-gold: #c6a45b;     /* champagne gold*/
+--mr-gold-light: #e6cf9c;
+--mr-ivory: #f4f0e7;    /* warm white    */
 ```
 
-**Fonts** — Playfair Display (headings) and Inter (labels) load from Google Fonts inside the
-snippet. Delete the three `<link>` lines to fall back to the theme's fonts (the CSS already
-has a serif/sans-serif stack behind them).
+**Fonts** — Vazirmatn loads from Google Fonts. Delete the three `<link>` lines to inherit the
+theme's Persian font; the CSS already falls back to `Segoe UI, Tahoma, sans-serif`.
 
-**Speed of the reveal** — search the `<style>` block for `grid-template-rows 0.9s` and change
-the duration.
+**Height / compactness** — `--mr-shift` controls how far the alternating stages drop and
+`--mr-gap` the space between them; `--mr-node-y` moves the gold nodes up or down the cards.
 
-## Notes & troubleshooting
+**Reveal speed** — search for `grid-template-rows 0.75s`.
 
-- **Only one path at a time** — the script toggles `.is-open` on the selected path and removes
-  it from the other, so a path can never stay open behind the newly selected card.
-- **Multiple sections on one page** — each `.mr-export` instance is initialised once
-  (`data-mr-ready`), so duplicating the widget is safe.
-- **Nothing appears interactive in the editor** — use *Preview changes*; the editor canvas
-  sandboxes widget scripts in some Elementor versions.
-- **Do not wrap the snippet in the Text Editor widget** — it strips `<style>`/`<script>`.
-  Use the HTML widget.
-- **Do not add Elementor padding to the section** — the section paints its own background and
-  padding; extra padding breaks the full-bleed look.
-- **Reduced motion** — animations collapse to near-zero for visitors with that OS setting.
+## Notes
+
+- Multiple copies on one page are safe: each `.mr-export` initialises once (`data-mr-ready`).
+- The section keeps the two selection cards visible while a journey is open.
+- No background video, no image files, no external JS.
+- `prefers-reduced-motion` collapses every animation and transition.
