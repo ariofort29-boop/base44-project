@@ -1,0 +1,1061 @@
+<!-- ==========================================================================
+     MR EXPORT — B2B JOURNEY SECTION  (self-contained Elementor snippet)
+     Paste this whole block into a single Elementor "HTML" widget.
+     Everything is scoped inside .mr-export — no global styles are touched.
+     Fonts load from Google Fonts; remove the <link> to use theme fonts.
+     ========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   MR Export — B2B Journey Section
+   Every rule is scoped inside .mr-export so the section can be dropped into
+   Elementor / WordPress without touching global styles.
+   ========================================================================== */
+
+.mr-export {
+  /* --- Brand tokens (scoped, never global) ------------------------------ */
+  --mr-emerald: #063b2e;
+  --mr-forest: #031f19;
+  --mr-emerald-lift: #0b4c3a;
+  --mr-gold: #c6a45b;
+  --mr-gold-deep: #a88b4a;
+  --mr-gold-light: #e0c88f;
+  --mr-ivory: #f4f0e7;
+  --mr-white: #ffffff;
+  --mr-ink: #04291f;
+  --mr-serif: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --mr-sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mr-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mr-hairline: rgba(198, 164, 91, 0.26);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(56px, 7vw, 104px) clamp(16px, 4vw, 40px) clamp(64px, 8vw, 116px);
+  color: var(--mr-ivory);
+  font-family: var(--mr-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+  background:
+    radial-gradient(120% 70% at 50% -12%, rgba(11, 76, 58, 0.95) 0%, rgba(6, 59, 46, 0.55) 46%, rgba(3, 31, 25, 0) 78%),
+    linear-gradient(180deg, #063b2e 0%, #042a21 56%, #031f19 100%);
+}
+
+.mr-export *,
+.mr-export *::before,
+.mr-export *::after {
+  box-sizing: border-box;
+}
+
+/* Faint dot texture, masked so it fades out toward the edges. */
+.mr-export::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(244, 240, 231, 0.05) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(70% 55% at 50% 18%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(70% 55% at 50% 18%, #000 0%, transparent 100%);
+  opacity: 0.55;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.mr-export .mr-head {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.mr-export .mr-head__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mr-gold);
+}
+
+.mr-export .mr-head__eyebrow::before,
+.mr-export .mr-head__eyebrow::after {
+  content: "";
+  display: block;
+  width: clamp(18px, 4vw, 38px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(198, 164, 91, 0), rgba(198, 164, 91, 0.65));
+}
+
+.mr-export .mr-head__eyebrow::after {
+  background: linear-gradient(90deg, rgba(198, 164, 91, 0.65), rgba(198, 164, 91, 0));
+}
+
+.mr-export .mr-head__title {
+  margin: clamp(16px, 2vw, 22px) 0 0;
+  font-family: var(--mr-serif);
+  font-weight: 500;
+  font-size: clamp(27px, 4.2vw, 46px);
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--mr-ivory);
+  text-wrap: balance;
+}
+
+.mr-export .mr-head__sub {
+  max-width: 58ch;
+  margin: clamp(14px, 1.6vw, 18px) auto 0;
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.7;
+  color: rgba(244, 240, 231, 0.66);
+}
+
+/* --------------------------------------------------------------------------
+   Gateway grid — the two selection cards
+   -------------------------------------------------------------------------- */
+
+.mr-export .mr-gateway {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(16px, 2.6vw, 34px);
+  max-width: 1200px;
+  margin: clamp(34px, 4.4vw, 58px) auto 0;
+}
+
+.mr-export .mr-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  perspective: 1400px;
+}
+
+/* --------------------------------------------------------------------------
+   Selection card
+   -------------------------------------------------------------------------- */
+
+.mr-export .mr-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: clamp(20px, 2.5vw, 30px);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  scroll-margin-top: clamp(16px, 4vw, 40px);
+  border: 1px solid rgba(198, 164, 91, 0.32);
+  border-radius: 24px;
+  background:
+    radial-gradient(130% 100% at 50% -30%, rgba(198, 164, 91, 0.2) 0%, rgba(198, 164, 91, 0) 56%),
+    linear-gradient(165deg, #0b4c3a 0%, #063b2e 48%, #042a21 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.4) inset,
+    0 28px 60px -34px rgba(0, 0, 0, 0.9);
+  transform:
+    translateY(var(--mr-lift, 0px))
+    rotateX(var(--mr-rx, 0deg))
+    rotateY(var(--mr-ry, 0deg));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.5s var(--mr-ease),
+    box-shadow 0.5s var(--mr-ease),
+    border-color 0.4s ease,
+    background 0.5s ease;
+}
+
+/* Gold hairline drawn as a gradient border. */
+.mr-export .mr-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    150deg,
+    rgba(198, 164, 91, 0.85) 0%,
+    rgba(168, 139, 74, 0.12) 42%,
+    rgba(198, 164, 91, 0.55) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.75;
+  transition: opacity 0.4s ease;
+}
+
+.mr-export .mr-card:hover::before,
+.mr-export .mr-card[aria-expanded="true"]::before {
+  opacity: 1;
+}
+
+.mr-export .mr-card:hover {
+  --mr-lift: -3px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.09) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.42) inset,
+    0 32px 66px -32px rgba(0, 0, 0, 0.92),
+    0 20px 50px -34px rgba(198, 164, 91, 0.4);
+}
+
+.mr-export .mr-card[aria-expanded="true"] {
+  --mr-lift: -3px;
+  border-color: rgba(198, 164, 91, 0.78);
+  background:
+    radial-gradient(130% 100% at 50% -30%, rgba(198, 164, 91, 0.3) 0%, rgba(198, 164, 91, 0) 58%),
+    linear-gradient(165deg, #0d5540 0%, #073f31 48%, #042a21 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.45) inset,
+    0 0 0 1px rgba(198, 164, 91, 0.26),
+    0 34px 70px -34px rgba(0, 0, 0, 0.95),
+    0 24px 60px -34px rgba(198, 164, 91, 0.55);
+}
+
+.mr-export .mr-card:focus-visible {
+  outline: 3px solid var(--mr-gold);
+  outline-offset: 4px;
+}
+
+/* Pointer-tracked sheen. */
+.mr-export .mr-card__shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(
+    220px circle at var(--mr-mx, 50%) var(--mr-my, 0%),
+    rgba(255, 255, 255, 0.13),
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+
+.mr-export .mr-card:hover .mr-card__shine,
+.mr-export .mr-card:focus-visible .mr-card__shine,
+.mr-export .mr-card[aria-expanded="true"] .mr-card__shine {
+  opacity: 1;
+}
+
+.mr-export .mr-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.mr-export .mr-card__medallion {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(54px, 5.6vw, 66px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 164, 91, 0.5);
+  background: radial-gradient(80% 80% at 34% 24%, #0e5c46 0%, #063b2e 58%, #03251d 100%);
+  box-shadow:
+    0 12px 26px -14px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.16) inset;
+  color: var(--mr-gold);
+}
+
+.mr-export .mr-card__medallion::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 164, 91, 0.18);
+}
+
+.mr-export .mr-card__medallion svg {
+  width: 52%;
+  height: 52%;
+}
+
+.mr-export .mr-card__check {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--mr-ink);
+  background: linear-gradient(160deg, #e6cf9c 0%, #c6a45b 52%, #a88b4a 100%);
+  box-shadow: 0 8px 18px -8px rgba(198, 164, 91, 0.85);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.35s ease, transform 0.5s var(--mr-ease);
+}
+
+.mr-export .mr-card__check svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mr-export .mr-card[aria-expanded="true"] .mr-card__check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.mr-export .mr-card__label {
+  display: block;
+  margin-top: clamp(18px, 2.2vw, 26px);
+  font-family: var(--mr-serif);
+  font-weight: 500;
+  font-size: clamp(19px, 2.1vw, 27px);
+  line-height: 1.22;
+  letter-spacing: 0.005em;
+  color: var(--mr-ivory);
+}
+
+.mr-export .mr-card__hint {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(12.5px, 1.05vw, 14px);
+  line-height: 1.55;
+  color: rgba(244, 240, 231, 0.62);
+}
+
+.mr-export .mr-card__foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(18px, 2.2vw, 26px);
+  padding-top: 14px;
+  border-top: 1px solid rgba(198, 164, 91, 0.18);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mr-gold);
+}
+
+.mr-export .mr-card__foot svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.45s var(--mr-ease);
+}
+
+.mr-export .mr-card:hover .mr-card__foot svg,
+.mr-export .mr-card[aria-expanded="true"] .mr-card__foot svg {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Journey path (revealed below its own card)
+   -------------------------------------------------------------------------- */
+
+.mr-export .mr-path {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  visibility: hidden;
+  transition: grid-template-rows 0.9s var(--mr-ease);
+}
+
+.mr-export .mr-path.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.mr-export .mr-path__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mr-export .mr-path__spine {
+  position: relative;
+  padding-top: 2px;
+}
+
+/* The filament: one ultra-thin gold line running the whole path. */
+.mr-export .mr-path__rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+}
+
+.mr-export .mr-path__line {
+  position: absolute;
+  inset: 0;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 1.15s var(--mr-ease);
+  background: linear-gradient(
+    180deg,
+    rgba(198, 164, 91, 0.78) 0%,
+    rgba(198, 164, 91, 0.45) 55%,
+    rgba(198, 164, 91, 0.14) 100%
+  );
+}
+
+.mr-export .mr-path.is-open .mr-path__line {
+  transform: scaleY(1);
+}
+
+/* Light travelling down the filament. */
+.mr-export .mr-path__beam {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 22%;
+  opacity: 0;
+  transform: translateY(-120%);
+  background: linear-gradient(
+    180deg,
+    rgba(198, 164, 91, 0) 0%,
+    rgba(240, 221, 172, 0.95) 50%,
+    rgba(198, 164, 91, 0) 100%
+  );
+  animation: mr-beam 5.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-play-state: paused;
+}
+
+.mr-export .mr-path.is-open .mr-path__beam {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@keyframes mr-beam {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  92% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(460%);
+    opacity: 0;
+  }
+}
+
+/* Curved connectors that let the path emerge from the card's underside. */
+.mr-export .mr-path__origin {
+  position: relative;
+  height: clamp(40px, 4vw, 54px);
+}
+
+.mr-export .mr-path__origin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mr-export .mr-path__origin path {
+  fill: none;
+  stroke: rgba(198, 164, 91, 0.45);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.mr-export .mr-path__origin-node {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #ecd9ab 0%, var(--mr-gold) 55%, var(--mr-gold-deep) 100%);
+  box-shadow: 0 0 0 4px rgba(198, 164, 91, 0.1), 0 0 18px rgba(198, 164, 91, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   Stages
+   -------------------------------------------------------------------------- */
+
+.mr-export .mr-stages {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.4vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mr-export .mr-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.75s var(--mr-ease);
+}
+
+.mr-export .mr-path.is-open .mr-stage {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.26s + var(--mr-i, 0) * 0.12s);
+}
+
+.mr-export .mr-stage__node {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: -19px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 164, 91, 0.6);
+  background: radial-gradient(80% 80% at 40% 28%, #0c5440 0%, #063b2e 64%, #03251d 100%);
+  box-shadow:
+    0 10px 22px -12px rgba(0, 0, 0, 0.95),
+    0 0 0 5px rgba(6, 59, 46, 0.92);
+  font-family: var(--mr-serif);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--mr-gold);
+}
+
+.mr-export .mr-stage__node::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 164, 91, 0.22);
+  opacity: 0;
+  animation: mr-node-pulse 4.4s ease-out infinite;
+}
+
+.mr-export .mr-path.is-open .mr-stage__node::after {
+  opacity: 1;
+}
+
+@keyframes mr-node-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.mr-export .mr-stage__card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 430px;
+  padding: 32px clamp(18px, 2vw, 24px) 20px;
+  border: 1px solid rgba(198, 164, 91, 0.22);
+  border-radius: 16px;
+  /* Opaque so the gold filament never shows through the copy. */
+  background: linear-gradient(180deg, #0b4736 0%, #063025 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 18px 40px -30px rgba(0, 0, 0, 0.9);
+}
+
+.mr-export .mr-stage__title {
+  margin: 0;
+  font-family: var(--mr-serif);
+  font-weight: 500;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  color: var(--mr-ivory);
+}
+
+.mr-export .mr-stage__text {
+  margin: 8px 0 0;
+  font-size: clamp(13px, 1.05vw, 14px);
+  line-height: 1.65;
+  color: rgba(244, 240, 231, 0.62);
+}
+
+/* --------------------------------------------------------------------------
+   Terminal CTA
+   -------------------------------------------------------------------------- */
+
+.mr-export .mr-terminal {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(26px, 3vw, 38px);
+}
+
+.mr-export .mr-terminal__stem {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: clamp(24px, 3vw, 36px);
+  background: linear-gradient(180deg, rgba(198, 164, 91, 0.45), rgba(198, 164, 91, 0.12));
+}
+
+.mr-export .mr-terminal__stem::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  transform: rotate(45deg);
+  background: var(--mr-gold);
+  box-shadow: 0 0 12px rgba(198, 164, 91, 0.55);
+}
+
+.mr-export .mr-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+  margin-top: clamp(18px, 2vw, 24px);
+  padding: clamp(14px, 1.5vw, 17px) clamp(20px, 3vw, 34px);
+  border-radius: 999px;
+  text-decoration: none;
+  text-align: center;
+  color: var(--mr-ink);
+  font-family: var(--mr-sans);
+  font-size: clamp(11px, 1.05vw, 12.5px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  background: linear-gradient(160deg, #e6cf9c 0%, var(--mr-gold) 46%, var(--mr-gold-deep) 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 0 0 1px rgba(198, 164, 91, 0.4),
+    0 18px 40px -22px rgba(198, 164, 91, 0.7);
+  transition: transform 0.45s var(--mr-ease), box-shadow 0.45s var(--mr-ease);
+}
+
+.mr-export .mr-cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 0 0 1px rgba(198, 164, 91, 0.55),
+    0 24px 50px -22px rgba(198, 164, 91, 0.85);
+}
+
+.mr-export .mr-cta:focus-visible {
+  outline: 3px solid var(--mr-gold);
+  outline-offset: 5px;
+}
+
+.mr-export .mr-cta svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  transition: transform 0.45s var(--mr-ease);
+}
+
+.mr-export .mr-cta:hover svg {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .mr-export .mr-gateway {
+    gap: clamp(14px, 2.4vw, 20px);
+  }
+
+  .mr-export .mr-card {
+    border-radius: 20px;
+  }
+
+  .mr-export .mr-card__foot {
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (max-width: 720px) {
+  .mr-export .mr-gateway {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    max-width: 520px;
+  }
+
+  .mr-export .mr-card {
+    padding: 18px 20px;
+  }
+
+  .mr-export .mr-card__top {
+    align-items: center;
+  }
+
+  .mr-export .mr-card__label {
+    margin-top: 14px;
+  }
+
+  .mr-export .mr-card__foot {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+
+  .mr-export .mr-stage__card {
+    padding: 30px 18px 18px;
+  }
+
+  .mr-export .mr-cta {
+    width: 100%;
+    padding-inline: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-export *,
+  .mr-export *::before,
+  .mr-export *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+}
+</style>
+
+<section class="mr-export" id="mr-export" dir="ltr">
+    <header class="mr-head">
+      <p class="mr-head__eyebrow">B2B Partnership</p>
+      <h2 class="mr-head__title">Choose your path to global trade</h2>
+      <p class="mr-head__sub">Two journeys, one standard of trust. Select your role and we will show you the exact steps from first contact to delivery.</p>
+    </header>
+
+    <div class="mr-gateway">
+      <!-- ---------------- Supplier ---------------- -->
+      <div class="mr-col" data-col="supplier">
+        <button type="button" class="mr-card" data-role="supplier" aria-expanded="false" aria-controls="mr-path-supplier" aria-label="I Am a Supplier — show the supplier journey">
+          <span class="mr-card__shine" aria-hidden="true"></span>
+          <span class="mr-card__top">
+            <span class="mr-card__medallion" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M12 3.2 20.2 7v10L12 20.8 3.8 17V7L12 3.2Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>
+                <path d="M3.8 7 12 10.8 20.2 7M12 10.8v10" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" opacity=".6"/>
+              </svg>
+            </span>
+            <span class="mr-card__check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="m5 12.6 4.4 4.4L19 7.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </span>
+          <span class="mr-card__label">I Am a Supplier</span>
+          <span class="mr-card__hint">Sell your products to international buyers</span>
+          <span class="mr-card__foot">
+            View the supplier journey
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4 12h15m-5.4-5.6L19.6 12l-6 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+
+        <div class="mr-path" id="mr-path-supplier" data-role="supplier" aria-hidden="true">
+          <div class="mr-path__inner">
+            <div class="mr-path__spine">
+              <span class="mr-path__rail" aria-hidden="true">
+                <span class="mr-path__line"></span>
+                <span class="mr-path__beam"></span>
+              </span>
+
+              <div class="mr-path__origin" aria-hidden="true">
+                <svg viewBox="0 0 100 52" preserveAspectRatio="none" focusable="false">
+                  <path d="M22 0 C22 26 42 34 50 52"/>
+                  <path d="M78 0 C78 26 58 34 50 52"/>
+                </svg>
+                <span class="mr-path__origin-node"></span>
+              </div>
+
+              <ol class="mr-stages">
+                <li class="mr-stage" style="--mr-i:0">
+                  <span class="mr-stage__node">01</span>
+                  <div class="mr-stage__card">
+                    <h3 class="mr-stage__title">Register &amp; Verify</h3>
+                    <p class="mr-stage__text">Create your company profile and submit trade documents for verification.</p>
+                  </div>
+                </li>
+                <li class="mr-stage" style="--mr-i:1">
+                  <span class="mr-stage__node">02</span>
+                  <div class="mr-stage__card">
+                    <h3 class="mr-stage__title">Present Your Catalogue</h3>
+                    <p class="mr-stage__text">Publish products, specifications and certifications to our buyer network.</p>
+                  </div>
+                </li>
+                <li class="mr-stage" style="--mr-i:2">
+                  <span class="mr-stage__node">03</span>
+                  <div class="mr-stage__card">
+                    <h3 class="mr-stage__title">Review &amp; Approval</h3>
+                    <p class="mr-stage__text">Our trade team validates quality, capacity and compliance.</p>
+                  </div>
+                </li>
+                <li class="mr-stage" style="--mr-i:3">
+                  <span class="mr-stage__node">04</span>
+                  <div class="mr-stage__card">
+                    <h3 class="mr-stage__title">Trade &amp; Grow</h3>
+                    <p class="mr-stage__text">Receive purchase orders, ship with managed logistics and get paid on time.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="mr-terminal">
+              <span class="mr-terminal__stem" aria-hidden="true"></span>
+              <a class="mr-cta" href="#supplier-signup">
+                Become a Supplier – Start Cooperation
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M4 12h15m-5.4-5.6L19.6 12l-6 5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------------- Buyer ---------------- -->
+      <div class="mr-col" data-col="buyer">
+        <button type="button" class="mr-card" data-role="buyer" aria-expanded="false" aria-controls="mr-path-buyer" aria-label="I Am a Buyer — show the buyer journey">
+          <span class="mr-card__shine" aria-hidden="true"></span>
+          <span class="mr-card__top">
+            <span class="mr-card__medallion" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M2.8 4h2.3l2.2 10.3a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2L20.4 8H6.1" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="9.6" cy="19" r="1.5" stroke="currentColor" stroke-width="1.15"/>
+                <circle cx="17" cy="19" r="1.5" stroke="currentColor" stroke-width="1.15"/>
+              </svg>
+            </span>
+            <span class="mr-card__check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="m5 12.6 4.4 4.4L19 7.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </span>
+          <span class="mr-card__label">I Am a Buyer</span>
+          <span class="mr-card__hint">Source verified products with confidence</span>
+          <span class="mr-card__foot">
+            View the buyer journey
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4 12h15m-5.4-5.6L19.6 12l-6 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+
+        <div class="mr-path" id="mr-path-buyer" data-role="buyer" aria-hidden="true">
+          <div class="mr-path__inner">
+            <div class="mr-path__spine">
+              <span class="mr-path__rail" aria-hidden="true">
+                <span class="mr-path__line"></span>
+                <span class="mr-path__beam"></span>
+              </span>
+
+              <div class="mr-path__origin" aria-hidden="true">
+                <svg viewBox="0 0 100 52" preserveAspectRatio="none" focusable="false">
+                  <path d="M22 0 C22 26 42 34 50 52"/>
+                  <path d="M78 0 C78 26 58 34 50 52"/>
+                </svg>
+                <span class="mr-path__origin-node"></span>
+              </div>
+
+              <ol class="mr-stages">
+                <li class="mr-stage" style="--mr-i:0">
+                  <span class="mr-stage__node">01</span>
+                  <div class="mr-stage__card">
+                    <h3 class="mr-stage__title">Discover Suppliers</h3>
+                    <p class="mr-stage__text">Browse a verified catalogue of manufacturers across product categories.</p>
+                  </div>
+                </li>
+                <li class="mr-stage" style="--mr-i:1">
+                  <span class="mr-stage__node">02</span>
+                  <div class="mr-stage__card">
+                    <h3 class="mr-stage__title">Place Your Order</h3>
+                    <p class="mr-stage__text">Request a quote and confirm specifications with a dedicated manager.</p>
+                  </div>
+                </li>
+                <li class="mr-stage" style="--mr-i:2">
+                  <span class="mr-stage__node">03</span>
+                  <div class="mr-stage__card">
+                    <h3 class="mr-stage__title">Confirm &amp; Track</h3>
+                    <p class="mr-stage__text">Approve terms, secure payment and follow every milestone.</p>
+                  </div>
+                </li>
+                <li class="mr-stage" style="--mr-i:3">
+                  <span class="mr-stage__node">04</span>
+                  <div class="mr-stage__card">
+                    <h3 class="mr-stage__title">Receive with Confidence</h3>
+                    <p class="mr-stage__text">Quality-checked delivery with complete documentation, to your door.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="mr-terminal">
+              <span class="mr-terminal__stem" aria-hidden="true"></span>
+              <a class="mr-cta" href="#buyer-shop">
+                Become a Buyer – Start Shopping
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M4 12h15m-5.4-5.6L19.6 12l-6 5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+/* ==========================================================================
+   MR Export — B2B Journey Section interactions
+   Scoped to .mr-export. No dependencies. Safe to include more than once:
+   each section instance is initialised only once.
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  var ROOT = ".mr-export";
+
+  function initSection(root) {
+    if (root.getAttribute("data-mr-ready") === "true") return;
+    root.setAttribute("data-mr-ready", "true");
+
+    var cards = Array.prototype.slice.call(root.querySelectorAll(".mr-card"));
+    var paths = Array.prototype.slice.call(root.querySelectorAll(".mr-path"));
+    if (!cards.length || !paths.length) return;
+
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    function findPath(role) {
+      for (var i = 0; i < paths.length; i++) {
+        if (paths[i].getAttribute("data-role") === role) return paths[i];
+      }
+      return null;
+    }
+
+    /* Bring the freshly opened journey into view, but never jump the page
+       when the path is already visible. */
+    function scrollToPath(path) {
+      var top = path.getBoundingClientRect().top;
+      var card = path.parentNode ? path.parentNode.querySelector(".mr-card") : null;
+      if (top < window.innerHeight - 140) return;
+
+      var target = card || path;
+      try {
+        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      } catch (err) {
+        target.scrollIntoView();
+      }
+    }
+
+    function select(role) {
+      var i;
+      for (i = 0; i < cards.length; i++) {
+        var cardActive = cards[i].getAttribute("data-role") === role;
+        cards[i].setAttribute("aria-expanded", cardActive ? "true" : "false");
+        var col = cards[i].parentNode;
+        if (col && col.classList) col.classList.toggle("is-active", cardActive);
+      }
+      for (i = 0; i < paths.length; i++) {
+        var pathActive = paths[i].getAttribute("data-role") === role;
+        paths[i].classList.toggle("is-open", pathActive);
+        paths[i].setAttribute("aria-hidden", pathActive ? "false" : "true");
+      }
+
+      var activePath = findPath(role);
+      if (activePath) scrollToPath(activePath);
+    }
+
+    function resetTilt(card) {
+      card.style.setProperty("--mr-rx", "0deg");
+      card.style.setProperty("--mr-ry", "0deg");
+    }
+
+    cards.forEach(function (card) {
+      var role = card.getAttribute("data-role");
+      if (!role) return;
+
+      card.addEventListener("click", function () {
+        select(role);
+      });
+
+      if (!finePointer || reduceMotion) return;
+
+      var frame = 0;
+      var pending = null;
+
+      card.addEventListener("pointermove", function (event) {
+        pending = event;
+        if (frame) return;
+        frame = window.requestAnimationFrame(function () {
+          frame = 0;
+          if (!pending) return;
+          var rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var x = (pending.clientX - rect.left) / rect.width;
+          var y = (pending.clientY - rect.top) / rect.height;
+          card.style.setProperty("--mr-ry", ((x - 0.5) * 7).toFixed(2) + "deg");
+          card.style.setProperty("--mr-rx", ((0.5 - y) * 6).toFixed(2) + "deg");
+          card.style.setProperty("--mr-mx", (x * 100).toFixed(1) + "%");
+          card.style.setProperty("--mr-my", (y * 100).toFixed(1) + "%");
+        });
+      });
+
+      card.addEventListener("pointerleave", function () {
+        if (frame) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        pending = null;
+        resetTilt(card);
+        card.style.setProperty("--mr-mx", "50%");
+        card.style.setProperty("--mr-my", "0%");
+      });
+    });
+  }
+
+  function initAll() {
+    var sections = document.querySelectorAll(ROOT);
+    for (var i = 0; i < sections.length; i++) initSection(sections[i]);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAll);
+  } else {
+    initAll();
+  }
+
+  /* Elementor re-renders widgets in the editor and in some AJAX page loads. */
+  window.MRExportSection = { init: initAll };
+})();
+</script>
+
