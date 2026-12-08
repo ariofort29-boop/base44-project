@@ -3,17 +3,21 @@
    RTL / Persian. Every selector is scoped inside .mr-export, so the component
    can be dropped into WordPress + Elementor without touching global styles.
    The section itself has NO background — it sits on the site's own surface.
+   Palette: ivory-white surfaces with champagne gold accents.
    ========================================================================== */
 
 .mr-export {
   /* --- Brand tokens (scoped) -------------------------------------------- */
-  --mr-forest: #063b2e;
-  --mr-emerald: #0b4c3a;
-  --mr-deep: #04291f;
+  --mr-surface: #ffffff;
+  --mr-surface-2: #fdf9f0;
+  --mr-surface-3: #f6eedb;
+  --mr-ink: #2b2620;
+  --mr-ink-soft: rgba(43, 38, 32, 0.62);
   --mr-gold: #c6a45b;
   --mr-gold-deep: #a88b4a;
+  --mr-gold-ink: #8a6a28;
   --mr-gold-light: #e6cf9c;
-  --mr-ivory: #f4f0e7;
+  --mr-line: rgba(198, 164, 91, 0.42);
   --mr-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --mr-gap: clamp(22px, 3.6vw, 52px);
   --mr-shift: clamp(26px, 3.2vw, 42px);
@@ -22,7 +26,7 @@
   position: relative;
   padding: clamp(18px, 2.4vw, 32px) clamp(14px, 3vw, 28px);
   background: transparent;
-  color: var(--mr-ivory);
+  color: var(--mr-ink);
   font-family: "Vazirmatn", "Segoe UI", Tahoma, system-ui, sans-serif;
   font-size: 15px;
   line-height: 1.7;
@@ -58,7 +62,7 @@
   font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--mr-gold);
+  color: var(--mr-gold-ink);
 }
 
 .mr-export .mr-head__eyebrow::before,
@@ -66,11 +70,11 @@
   content: "";
   width: clamp(16px, 3vw, 30px);
   height: 1px;
-  background: linear-gradient(90deg, rgba(198, 164, 91, 0), rgba(198, 164, 91, 0.7));
+  background: linear-gradient(90deg, rgba(198, 164, 91, 0), rgba(198, 164, 91, 0.8));
 }
 
 .mr-export .mr-head__eyebrow::after {
-  background: linear-gradient(90deg, rgba(198, 164, 91, 0.7), rgba(198, 164, 91, 0));
+  background: linear-gradient(90deg, rgba(198, 164, 91, 0.8), rgba(198, 164, 91, 0));
 }
 
 .mr-export .mr-head__title {
@@ -78,18 +82,18 @@
   font-size: clamp(17px, 2vw, 22px);
   font-weight: 700;
   line-height: 1.5;
-  color: var(--mr-ivory);
+  color: var(--mr-ink);
 }
 
 .mr-export .mr-head__sub {
   margin: 4px 0 0;
   font-size: clamp(11px, 1.05vw, 12.5px);
   line-height: 1.8;
-  color: rgba(244, 240, 231, 0.6);
+  color: var(--mr-ink-soft);
 }
 
 /* --------------------------------------------------------------------------
-   Two equal selection cards
+   Two equal selection cards — side by side on desktop, stacked on mobile
    -------------------------------------------------------------------------- */
 
 .mr-export .mr-gateway {
@@ -117,15 +121,15 @@
   appearance: none;
   -webkit-tap-highlight-color: transparent;
   scroll-margin-top: 16px;
-  border: 1px solid rgba(198, 164, 91, 0.32);
+  border: 1px solid rgba(198, 164, 91, 0.4);
   border-radius: 18px;
   background:
-    radial-gradient(120% 90% at 80% -20%, rgba(198, 164, 91, 0.18) 0%, rgba(198, 164, 91, 0) 58%),
-    linear-gradient(165deg, #0b4c3a 0%, #063b2e 52%, #04291f 100%);
+    radial-gradient(120% 90% at 80% -20%, rgba(198, 164, 91, 0.16) 0%, rgba(198, 164, 91, 0) 58%),
+    linear-gradient(165deg, #ffffff 0%, #fdf9f0 52%, #f6eedb 100%);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.07) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.35) inset,
-    0 18px 34px -24px rgba(0, 0, 0, 0.9);
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 22px 38px -28px rgba(96, 74, 32, 0.45),
+    0 2px 6px -4px rgba(96, 74, 32, 0.18);
   transform:
     translateY(var(--mr-lift, 0px))
     rotateX(var(--mr-rx, 0deg))
@@ -147,9 +151,73 @@
   pointer-events: none;
   background: linear-gradient(
     150deg,
-    rgba(198, 164, 91, 0.8) 0%,
-    rgba(168, 139, 74, 0.1) 45%,
-    rgba(198, 164, 91, 0.5) 100%
+    rgba(198, 164, 91, 0.9) 0%,
+    rgba(168, 139, 74, 0.12) 45%,
+    rgba(198, 164, 91, 0.6) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.75;
+  transition: opacity 0.35s ease;
+}
+
+.mr-export .mr-card:hover::before,
+.mr-export .mr-card[aria-expanded="true"]::before {
+  opacity: 1;
+}
+
+.mr-export .mr-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 16px);
+  width: 100%;
+  height: 100%;
+  min-height: 96px;
+  margin: 0;
+  padding: clamp(12px, 1.5vw, 18px) clamp(14px, 1.7vw, 20px);
+  text-align: right;
+  font: inherit;
+  color: var(--mr-ink);
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  scroll-margin-top: 16px;
+  border: 1px solid rgba(198, 164, 91, 0.38);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 80% -20%, rgba(198, 164, 91, 0.16) 0%, rgba(198, 164, 91, 0) 58%),
+    linear-gradient(165deg, #ffffff 0%, #fdf8ec 55%, #f5ecd8 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 -1px 0 rgba(198, 164, 91, 0.18) inset,
+    0 16px 30px -22px rgba(92, 70, 28, 0.45);
+  transform:
+    translateY(var(--mr-lift, 0px))
+    rotateX(var(--mr-rx, 0deg))
+    rotateY(var(--mr-ry, 0deg));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.5s var(--mr-ease),
+    box-shadow 0.45s var(--mr-ease),
+    border-color 0.35s ease;
+}
+
+/* Gold hairline over the card edge. */
+.mr-export .mr-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    150deg,
+    rgba(198, 164, 91, 0.95) 0%,
+    rgba(198, 164, 91, 0.2) 45%,
+    rgba(198, 164, 91, 0.7) 100%
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -159,31 +227,26 @@
   transition: opacity 0.35s ease;
 }
 
-.mr-export .mr-card:hover::before,
-.mr-export .mr-card[aria-expanded="true"]::before {
-  opacity: 1;
-}
-
 .mr-export .mr-card:hover {
   --mr-lift: -2px;
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.09) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.38) inset,
-    0 22px 40px -26px rgba(0, 0, 0, 0.95),
-    0 16px 34px -28px rgba(198, 164, 91, 0.45);
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 -1px 0 rgba(198, 164, 91, 0.22) inset,
+    0 22px 38px -24px rgba(92, 70, 28, 0.5),
+    0 16px 34px -28px rgba(198, 164, 91, 0.75);
 }
 
 .mr-export .mr-card[aria-expanded="true"] {
   --mr-lift: -2px;
-  border-color: rgba(198, 164, 91, 0.75);
+  border-color: rgba(198, 164, 91, 0.85);
   background:
-    radial-gradient(120% 90% at 80% -20%, rgba(198, 164, 91, 0.28) 0%, rgba(198, 164, 91, 0) 60%),
-    linear-gradient(165deg, #0d5540 0%, #073f31 52%, #04291f 100%);
+    radial-gradient(120% 90% at 80% -20%, rgba(198, 164, 91, 0.26) 0%, rgba(198, 164, 91, 0) 60%),
+    linear-gradient(165deg, #ffffff 0%, #fffaf0 52%, #f2e6cc 100%);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.1) inset,
-    0 0 0 1px rgba(198, 164, 91, 0.22),
-    0 24px 44px -26px rgba(0, 0, 0, 0.95),
-    0 18px 40px -28px rgba(198, 164, 91, 0.6);
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 0 0 1px rgba(198, 164, 91, 0.3),
+    0 24px 42px -24px rgba(92, 70, 28, 0.5),
+    0 18px 40px -28px rgba(198, 164, 91, 0.85);
 }
 
 .mr-export .mr-card:focus-visible {
@@ -200,8 +263,8 @@
   transition: opacity 0.45s ease;
   background: radial-gradient(
     190px circle at var(--mr-mx, 50%) var(--mr-my, 0%),
-    rgba(255, 255, 255, 0.12),
-    rgba(255, 255, 255, 0) 62%
+    rgba(198, 164, 91, 0.16),
+    rgba(198, 164, 91, 0) 62%
   );
 }
 
@@ -225,7 +288,7 @@
   position: absolute;
   inset: -8px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(198, 164, 91, 0.2) 0%, rgba(198, 164, 91, 0) 70%);
+  background: radial-gradient(circle, rgba(198, 164, 91, 0.24) 0%, rgba(198, 164, 91, 0) 70%);
 }
 
 .mr-export .mr-card__art svg {
@@ -246,7 +309,7 @@
   font-size: clamp(14px, 1.5vw, 17px);
   font-weight: 700;
   line-height: 1.5;
-  color: var(--mr-ivory);
+  color: var(--mr-ink);
 }
 
 .mr-export .mr-card__hint {
@@ -255,7 +318,7 @@
   font-size: clamp(10.5px, 1vw, 12px);
   font-weight: 300;
   line-height: 1.7;
-  color: rgba(244, 240, 231, 0.62);
+  color: var(--mr-ink-soft);
 }
 
 .mr-export .mr-card__check {
@@ -265,9 +328,9 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  color: var(--mr-deep);
-  background: linear-gradient(160deg, #f0dfb2 0%, var(--mr-gold) 55%, var(--mr-gold-deep) 100%);
-  box-shadow: 0 6px 14px -6px rgba(198, 164, 91, 0.9);
+  color: #ffffff;
+  background: linear-gradient(160deg, #e2c583 0%, var(--mr-gold) 55%, var(--mr-gold-deep) 100%);
+  box-shadow: 0 6px 14px -6px rgba(168, 139, 74, 0.9);
   opacity: 0;
   transform: scale(0.65);
   transition: opacity 0.3s ease, transform 0.45s var(--mr-ease);
@@ -358,7 +421,8 @@
   margin-inline-start: -5px;
   border-radius: 50%;
   background: radial-gradient(circle at 34% 28%, #f6e8c2 0%, var(--mr-gold) 58%, var(--mr-gold-deep) 100%);
-  box-shadow: 0 0 0 3px rgba(198, 164, 91, 0.16), 0 0 12px rgba(198, 164, 91, 0.55);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 0 0 4px rgba(198, 164, 91, 0.35),
+    0 0 12px rgba(198, 164, 91, 0.4);
 }
 
 .mr-export .mr-stage__node::after {
@@ -366,7 +430,7 @@
   position: absolute;
   inset: -5px;
   border-radius: 50%;
-  border: 1px solid rgba(198, 164, 91, 0.45);
+  border: 1px solid rgba(198, 164, 91, 0.5);
   opacity: 0;
 }
 
@@ -429,7 +493,7 @@
 }
 
 .mr-export .mr-link__line {
-  stroke: rgba(198, 164, 91, 0.45);
+  stroke: rgba(198, 164, 91, 0.55);
   stroke-width: 1;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
@@ -441,7 +505,7 @@
 }
 
 .mr-export .mr-link__flow {
-  stroke: rgba(246, 232, 194, 0.85);
+  stroke: rgba(168, 139, 74, 0.9);
   stroke-width: 1.6;
   stroke-dasharray: 7 93;
   opacity: 0;
@@ -474,22 +538,22 @@
   height: 100%;
   min-height: 150px;
   padding: 12px 12px 14px;
-  border: 1px solid rgba(198, 164, 91, 0.24);
+  border: 1px solid rgba(198, 164, 91, 0.3);
   border-radius: 16px;
-  background: linear-gradient(170deg, #0b4c3a 0%, #063b2e 55%, #04291f 100%);
+  background: linear-gradient(170deg, #ffffff 0%, #fdf8ee 55%, #f7efe0 100%);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.05) inset,
-    0 14px 28px -22px rgba(0, 0, 0, 0.95);
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 14px 26px -22px rgba(92, 70, 28, 0.45);
   transition: transform 0.4s var(--mr-ease), border-color 0.35s ease, box-shadow 0.4s ease;
 }
 
 .mr-export .mr-stage__card:hover {
   transform: translateY(-3px);
-  border-color: rgba(198, 164, 91, 0.5);
+  border-color: rgba(198, 164, 91, 0.6);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.07) inset,
-    0 20px 34px -24px rgba(0, 0, 0, 0.95),
-    0 14px 30px -24px rgba(198, 164, 91, 0.45);
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 20px 32px -22px rgba(92, 70, 28, 0.5),
+    0 14px 30px -24px rgba(198, 164, 91, 0.7);
 }
 
 .mr-export .mr-stage__art {
@@ -507,7 +571,7 @@
   position: absolute;
   inset: -7px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(198, 164, 91, 0.16) 0%, rgba(198, 164, 91, 0) 70%);
+  background: radial-gradient(circle, rgba(198, 164, 91, 0.2) 0%, rgba(198, 164, 91, 0) 70%);
 }
 
 .mr-export .mr-stage__card:hover .mr-stage__art {
@@ -531,7 +595,7 @@
   font-size: clamp(11.5px, 1.15vw, 13px);
   font-weight: 600;
   line-height: 1.6;
-  color: var(--mr-ivory);
+  color: var(--mr-ink);
 }
 
 .mr-export .mr-stage__text {
@@ -539,7 +603,7 @@
   font-size: clamp(10px, 0.95vw, 11.5px);
   font-weight: 300;
   line-height: 1.75;
-  color: rgba(244, 240, 231, 0.6);
+  color: var(--mr-ink-soft);
 }
 
 .mr-export .mr-stage__num {
@@ -549,7 +613,7 @@
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: rgba(198, 164, 91, 0.65);
+  color: var(--mr-gold-ink);
 }
 
 /* --------------------------------------------------------------------------
@@ -568,7 +632,7 @@
   display: block;
   width: 1px;
   height: clamp(16px, 2vw, 24px);
-  background: linear-gradient(180deg, rgba(198, 164, 91, 0.5), rgba(198, 164, 91, 0.12));
+  background: linear-gradient(180deg, rgba(198, 164, 91, 0.65), rgba(198, 164, 91, 0.2));
 }
 
 .mr-export .mr-terminal__stem::after {
@@ -581,7 +645,7 @@
   margin-left: -2.5px;
   transform: rotate(45deg);
   background: var(--mr-gold);
-  box-shadow: 0 0 10px rgba(198, 164, 91, 0.55);
+  box-shadow: 0 0 10px rgba(198, 164, 91, 0.6);
 }
 
 .mr-export .mr-cta {
@@ -596,30 +660,30 @@
   border-radius: 999px;
   text-decoration: none;
   text-align: center;
-  color: var(--mr-deep);
+  color: var(--mr-ink);
   font-family: inherit;
   font-size: clamp(11px, 1.05vw, 12.5px);
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0.01em;
-  background: linear-gradient(160deg, #f0dfb2 0%, var(--mr-gold) 48%, var(--mr-gold-deep) 100%);
+  background: linear-gradient(160deg, #f6e8c2 0%, var(--mr-gold) 48%, var(--mr-gold-deep) 100%);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.45) inset,
-    0 0 0 1px rgba(198, 164, 91, 0.35),
-    0 14px 28px -18px rgba(198, 164, 91, 0.7);
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 0 0 1px rgba(198, 164, 91, 0.45),
+    0 14px 28px -18px rgba(168, 139, 74, 0.75);
   transition: transform 0.4s var(--mr-ease), box-shadow 0.4s var(--mr-ease);
 }
 
 .mr-export .mr-cta:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.5) inset,
-    0 0 0 1px rgba(198, 164, 91, 0.5),
-    0 18px 34px -18px rgba(198, 164, 91, 0.85);
+    0 1px 0 rgba(255, 255, 255, 0.65) inset,
+    0 0 0 1px rgba(198, 164, 91, 0.6),
+    0 18px 34px -18px rgba(168, 139, 74, 0.9);
 }
 
 .mr-export .mr-cta:focus-visible {
-  outline: 3px solid var(--mr-gold);
+  outline: 3px solid var(--mr-gold-deep);
   outline-offset: 4px;
 }
 
@@ -770,7 +834,7 @@
     top: var(--mr-node-y);
     bottom: -10px;
     width: 1px;
-    background: linear-gradient(180deg, rgba(198, 164, 91, 0.55), rgba(198, 164, 91, 0.18));
+    background: linear-gradient(180deg, rgba(198, 164, 91, 0.65), rgba(198, 164, 91, 0.25));
   }
 
   .mr-export .mr-stage:last-child::before {
