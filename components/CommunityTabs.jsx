@@ -4,6 +4,8 @@ const TABS = [
   { key: 'ads', href: '/recruitment', label: 'عضویت‌گیری' },
   { key: 'territories', href: '/territories', label: 'قلمرو' },
   { key: 'gangs', href: '/gangs', label: 'گروه‌ها' },
+  { key: 'wars', href: '/wars', label: 'جنگ‌ها' },
+  { key: 'forced', href: '/forced-purchases', label: 'خرید اجباری' },
   { key: 'players', href: '/players', label: 'بازیکنان' },
 ];
 

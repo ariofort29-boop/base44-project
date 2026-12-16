@@ -117,3 +117,115 @@ ON CONFLICT (username) DO NOTHING;
 INSERT INTO notifications (user_id, title, body)
 SELECT NULL, 'خوش آمدید به اومگا رول‌پلی', 'برای شروع، قوانین شهر را بخوانید و در دیسکورد عضو شوید.'
 WHERE NOT EXISTS (SELECT 1 FROM notifications);
+
+-- ============ Clan / territory expansion seed ============
+
+UPDATE gang_territories t SET
+  zone = v.zone, level = v.level, power = v.power
+FROM (VALUES
+  ('محله جنوبی', 'Southside', 4, 780),
+  ('بندر شرقی', 'East Docks', 3, 640),
+  ('مرکز شهر', 'Downtown', 5, 920),
+  ('تپه اومگا', 'Omega Hills', 4, 700),
+  ('بزرگراه شمالی', 'North Highway', 2, 430),
+  ('کارگاه غرب', 'West Yard', 1, 260)
+) AS v(name, zone, level, power)
+WHERE t.name = v.name;
+
+UPDATE gangs g SET tag = v.tag, level = v.level
+FROM (VALUES
+  ('black-sun', 'BSN', 4),
+  ('east-side', 'EST', 3),
+  ('red-line', 'RDL', 5),
+  ('ghost-unit', 'GHO', 2),
+  ('omega-kings', 'OMK', 4),
+  ('neon-wolves', 'NWL', 3)
+) AS v(slug, tag, level)
+WHERE g.slug = v.slug;
+
+INSERT INTO houses (territory_id, owner_gang_id, name, house_number, zone, power, price, status)
+SELECT t.id, t.gang_id,
+       'خانه شماره ' || (t.id * 10 + s.i),
+       (t.id * 10 + s.i)::text,
+       t.zone,
+       55 + ((t.id * 17 + s.i * 23) % 95),
+       250000 + s.i * 90000,
+       CASE WHEN s.i = 4 AND t.id % 3 = 0 THEN 'for_sale' ELSE 'owned' END
+FROM gang_territories t
+CROSS JOIN generate_series(1, 4) AS s(i)
+WHERE NOT EXISTS (SELECT 1 FROM houses);
+
+INSERT INTO territory_ownership (territory_id, gang_id, acquired_at, note)
+SELECT t.id, t.gang_id, now() - interval '60 days', 'واگذاری اولیه قلمرو'
+FROM gang_territories t
+WHERE t.gang_id IS NOT NULL
+  AND NOT EXISTS (SELECT 1 FROM territory_ownership);
+
+INSERT INTO clan_wars (attacker_gang_id, defender_gang_id, territory_id, scheduled_at, status, attacker_score, defender_score, winner_gang_id, notes)
+SELECT a.id, d.id, t.id, w.when_at, w.status, w.att, w.def,
+       CASE WHEN w.status = 'finished' AND w.att > w.def THEN a.id
+            WHEN w.status = 'finished' AND w.def > w.att THEN d.id END,
+       w.notes
+FROM (VALUES
+  ('red-line', 'black-sun', 'مرکز شهر', now() - interval '21 days', 'finished', 3, 1, 'نبرد شبانه بر سر خانه‌های مرکزی'),
+  ('omega-kings', 'east-side', 'تپه اومگا', now() - interval '16 days', 'finished', 2, 2, 'تساوی؛ قلمرو دست نخورد'),
+  ('neon-wolves', 'ghost-unit', 'بزرگراه شمالی', now() - interval '11 days', 'finished', 4, 0, 'تسخیر کامل بزرگراه شمالی'),
+  ('black-sun', 'red-line', 'محله جنوبی', now() - interval '7 days', 'finished', 1, 3, 'بلک سان نتوانست مرکز شهر را حفظ کند'),
+  ('east-side', 'omega-kings', 'بندر شرقی', now() - interval '3 days', 'finished', 3, 2, 'نبرد بندری با اختلاف یک امتیاز'),
+  ('ghost-unit', 'neon-wolves', 'کارگاه غرب', now() - interval '1 day', 'finished', 0, 2, 'نئون وولوز کارگاه غرب را گرفت'),
+  ('red-line', 'omega-kings', 'مرکز شهر', now() + interval '2 days', 'scheduled', 0, 0, 'نبرد برنامه‌ریزی‌شده برای کنترل مرکز شهر'),
+  ('neon-wolves', 'black-sun', 'بزرگراه شمالی', now() + interval '4 days', 'scheduled', 0, 0, 'درخواست رسمی بلک سان برای بازپس‌گیری بزرگراه'),
+  ('east-side', 'ghost-unit', 'بندر شرقی', now() + interval '6 days', 'scheduled', 0, 0, 'نبرد تثبیتی برای بندر شرقی')
+) AS w(a_slug, d_slug, terr, when_at, status, att, def, notes)
+JOIN gangs a ON a.slug = w.a_slug
+JOIN gangs d ON d.slug = w.d_slug
+LEFT JOIN gang_territories t ON t.name = w.terr
+WHERE NOT EXISTS (SELECT 1 FROM clan_wars);
+
+INSERT INTO war_results (war_id, winner_gang_id, score_attacker, score_defender, notes)
+SELECT w.id, w.winner_gang_id, w.attacker_score, w.defender_score, w.notes
+FROM clan_wars w
+WHERE w.status = 'finished'
+  AND NOT EXISTS (SELECT 1 FROM war_results);
+
+INSERT INTO war_participants (war_id, gang_id, members_count, score)
+SELECT w.id, x.gang_id, x.members, x.score
+FROM clan_wars w
+JOIN LATERAL (VALUES
+  (w.attacker_gang_id, 12, w.attacker_score),
+  (w.defender_gang_id, 10, w.defender_score)
+) AS x(gang_id, members, score) ON true
+WHERE NOT EXISTS (SELECT 1 FROM war_participants);
+
+INSERT INTO forced_purchases (house_id, previous_owner_gang_id, new_owner_gang_id, previous_owner_name, price, purchased_at, status, notes)
+SELECT h.id, h.owner_gang_id, buyer.id, prev.name, h.price, fp.when_at, fp.status, fp.notes
+FROM (VALUES
+  ('خانه شماره 11', 'red-line', 'black-sun', 'بلک سان', now() - interval '25 days', 'completed', 'خرید اجباری پس از رأی دادگاه شهر'),
+  ('خانه شماره 32', 'east-side', 'omega-kings', 'اومگا کینگز', now() - interval '19 days', 'completed', 'واگذاری اجباری به دلیل نقض قوانین قلمرو'),
+  ('خانه شماره 43', 'omega-kings', 'red-line', 'رد لاین', now() - interval '12 days', 'completed', 'معامله اجباری با حکم ستاد مدیریت'),
+  ('خانه شماره 24', 'black-sun', 'neon-wolves', 'نئون وولوز', now() - interval '6 days', 'completed', 'خرید اجباری خانه‌های حاشیه بزرگراه'),
+  ('خانه شماره 53', 'neon-wolves', 'east-side', 'ایست ساید', now() - interval '2 days', 'pending', 'در انتظار تأیید نهایی مدیریت'),
+  ('خانه شماره 14', 'ghost-unit', 'red-line', 'رد لاین', now() - interval '1 day', 'cancelled', 'درخواست لغو شد توسط شورای کلن‌ها')
+) AS fp(house_name, prev_slug, buyer_slug, prev_label, when_at, status, notes)
+JOIN houses h ON h.name = fp.house_name
+JOIN gangs prev ON prev.slug = fp.prev_slug
+JOIN gangs buyer ON buyer.slug = fp.buyer_slug
+WHERE NOT EXISTS (SELECT 1 FROM forced_purchases);
+
+INSERT INTO map_layers (name, kind, color, is_visible, sort_order) VALUES
+  ('کلن‌ها', 'clan', '#18D8F2', true, 1),
+  ('همه خانه‌ها', 'house', '#A98AFF', true, 2),
+  ('قلمروها', 'territory', '#69A8FF', true, 3),
+  ('سطح قلمرو', 'level', '#F6D34D', false, 4)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO map_markers (layer_id, label, icon, color, x, y, gang_id, territory_id, note)
+SELECT l.id, g.name, 'skull', g.color, t.x, t.y, g.id, t.id, 'مقر فرماندهی ' || g.name
+FROM gangs g
+JOIN gang_territories t ON t.gang_id = g.id
+JOIN map_layers l ON l.kind = 'clan'
+WHERE NOT EXISTS (SELECT 1 FROM map_markers);
+
+INSERT INTO site_settings (key, value, label, group_name)
+VALUES ('map_image_url', '', 'تصویر نقشه شهر', 'map')
+ON CONFLICT (key) DO NOTHING;

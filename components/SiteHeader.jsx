@@ -11,6 +11,7 @@ const NAV = [
   { href: '/departments', label: 'ارگان‌ها' },
   { href: '/recruitment', label: 'آگهی‌های عضویت' },
   { href: '/gangs', label: 'گنگ‌ها' },
+  { href: '/wars', label: 'جنگ‌ها' },
   { href: '/players', label: 'بازیکنان' },
   { href: '/shop', label: 'فروشگاه' },
   { href: '/rules', label: 'قوانین' },

@@ -50,6 +50,8 @@ export default async function AdminGangsPage() {
             ],
           },
           { key: 'color', label: 'رنگ (هگز)', type: 'text', placeholder: '#18D8F2' },
+          { key: 'tag', label: 'تگ کلن', type: 'text', placeholder: 'BSN' },
+          { key: 'level', label: 'سطح کلن', type: 'number' },
           { key: 'logo_url', label: 'لوگو (لینک)', type: 'url' },
           { key: 'image_url', label: 'تصویر (لینک)', type: 'url' },
           { key: 'description', label: 'توضیحات', type: 'textarea' },

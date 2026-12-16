@@ -24,7 +24,7 @@ export default function DepartmentCard({ department, onApply }) {
 
   return (
     <article
-      className="glass group relative overflow-hidden rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1.5"
+      className="neon-live glass group relative overflow-hidden rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1.5"
       style={{
         boxShadow: `0 18px 40px -20px rgba(0,0,0,0.9)`,
       }}

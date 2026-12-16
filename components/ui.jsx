@@ -1,20 +1,23 @@
 import Link from 'next/link';
+import Reveal from '@/components/Reveal';
 import { statusMeta } from '@/lib/utils';
 
 export function SectionHeading({ kicker, title, desc, action, center = false }) {
   return (
-    <div
-      className={`mb-6 flex flex-col gap-3 md:mb-8 ${
-        center ? 'items-center text-center' : 'md:flex-row md:items-end md:justify-between'
-      }`}
-    >
-      <div className={center ? 'max-w-2xl' : ''}>
-        {kicker && <span className="kicker">{kicker}</span>}
-        <h2 className="mt-3 text-xl font-extrabold text-white md:text-3xl">{title}</h2>
-        {desc && <p className="mt-2 max-w-xl text-[13px] leading-7 text-muted md:text-sm">{desc}</p>}
+    <Reveal>
+      <div
+        className={`mb-6 flex flex-col gap-3 md:mb-8 ${
+          center ? 'items-center text-center' : 'md:flex-row md:items-end md:justify-between'
+        }`}
+      >
+        <div className={center ? 'max-w-2xl' : ''}>
+          {kicker && <span className="kicker">{kicker}</span>}
+          <h2 className="mt-3 text-xl font-extrabold text-white md:text-3xl">{title}</h2>
+          {desc && <p className="mt-2 max-w-xl text-[13px] leading-7 text-muted md:text-sm">{desc}</p>}
+        </div>
+        {action}
       </div>
-      {action}
-    </div>
+    </Reveal>
   );
 }
 
@@ -96,7 +99,7 @@ export function Avatar({ name, src, size = 44, color = '#18D8F2' }) {
 
 export function StatCard({ label, value, hint, color = '#18D8F2', icon: Icon }) {
   return (
-    <div className="glass p-4">
+    <div className="neon-live glass p-4">
       <div className="flex items-center justify-between">
         <p className="text-[11px] text-muted">{label}</p>
         {Icon && <Icon size={15} style={{ color }} />}

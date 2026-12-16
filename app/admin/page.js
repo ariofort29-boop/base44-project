@@ -17,6 +17,9 @@ import {
   Settings,
   ArrowLeft,
   ChevronLeft,
+  Home,
+  Swords,
+  ShieldAlert,
 } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -44,7 +47,10 @@ export default async function AdminDashboard() {
       (SELECT COUNT(*)::int FROM membership_applications WHERE status = 'pending') AS pending_apps,
       (SELECT COUNT(*)::int FROM support_tickets WHERE status <> 'closed') AS open_tickets,
       (SELECT COUNT(*)::int FROM gallery) AS gallery_count,
-      (SELECT COUNT(*)::int FROM recruitment_ads WHERE status = 'open') AS active_ads
+      (SELECT COUNT(*)::int FROM recruitment_ads WHERE status = 'open') AS active_ads,
+      (SELECT COUNT(*)::int FROM houses) AS houses_count,
+      (SELECT COUNT(*)::int FROM clan_wars WHERE status IN ('scheduled', 'live')) AS wars_count,
+      (SELECT COUNT(*)::int FROM forced_purchases) AS forced_count
   `);
 
   const [activity, latestApps, latestTickets] = await Promise.all([
@@ -66,6 +72,9 @@ export default async function AdminDashboard() {
     { label: 'تیکت‌های باز', value: faNum(stats?.open_tickets), icon: LifeBuoy, color: '#FF984D' },
     { label: 'تصاویر گالری', value: faNum(stats?.gallery_count), icon: Images, color: '#FF6687' },
     { label: 'آگهی‌های فعال', value: faNum(stats?.active_ads), icon: Megaphone, color: '#18D8F2' },
+    { label: 'خانه‌های شهر', value: faNum(stats?.houses_count), icon: Home, color: '#69A8FF' },
+    { label: 'جنگ‌های پیش‌رو', value: faNum(stats?.wars_count), icon: Swords, color: '#F6D34D' },
+    { label: 'خریدهای اجباری', value: faNum(stats?.forced_count), icon: ShieldAlert, color: '#FF6687' },
   ];
 
   return (
@@ -226,7 +235,11 @@ export default async function AdminDashboard() {
           <QuickLink href="/admin/departments" label="ارگان‌ها" icon={Shield} />
           <QuickLink href="/admin/recruitment" label="آگهی‌ها" icon={Megaphone} />
           <QuickLink href="/admin/gangs" label="گنگ‌ها" icon={Skull} />
+          <QuickLink href="/admin/houses" label="خانه‌ها" icon={Home} />
           <QuickLink href="/admin/territories" label="قلمروها" icon={MapPin} />
+          <QuickLink href="/admin/map" label="مدیریت نقشه" icon={MapPin} />
+          <QuickLink href="/admin/wars" label="جنگ‌ها" icon={Swords} />
+          <QuickLink href="/admin/forced-purchases" label="خریدهای اجباری" icon={ShieldAlert} />
           <QuickLink href="/admin/players" label="بازیکنان" icon={Gamepad2} />
           <QuickLink href="/admin/gallery" label="گالری" icon={Images} />
           <QuickLink href="/admin/tickets" label="تیکت‌ها" icon={LifeBuoy} />

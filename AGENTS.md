@@ -27,6 +27,31 @@ start (`npm install`) whenever `package.json` is newer than the install stamp.
 - Seeded accounts: `admin` / `Admin@12345` (role `admin`) and `player` /
   `Player@12345` (role `user`). Change these before any public deployment.
 
+## Clans, houses, wars and the city map
+
+- A "clan" is a row in `gangs` — there is no separate clans table. Clan stats
+  (rank, total power, houses, territories, wins/losses) are computed live in
+  `lib/clans.js`; never store them. Power = sum of `houses.power` owned by the
+  clan + sum of `gang_territories.power` of its territories.
+- Tables added for these modules: `houses`, `territory_ownership`, `clan_wars`,
+  `war_participants`, `war_results`, `forced_purchases`, `map_layers`,
+  `map_markers` (plus `level`/`power`/`zone` on `gang_territories` and
+  `tag`/`level` on `gangs`).
+- Public routes: `/territories` (interactive map), `/gangs` (ranking with search,
+  sort, pagination), `/gangs/[slug]`, `/wars` (`?tab=previous`), `/wars/[id]`,
+  `/forced-purchases`.
+- Admin routes: `/admin/houses`, `/admin/wars`, `/admin/forced-purchases`,
+  `/admin/map`. New admin resources live in `lib/adminResources.js`
+  (`houses`, `wars`, `warParticipants`, `warResults`, `forcedPurchases`,
+  `mapLayers`, `mapMarkers`). The map image is stored in `site_settings`
+  under `map_image_url` and saved through `POST /api/admin/map-settings`.
+- Map coordinates (`gang_territories.x/y`, `map_markers.x/y`) are percentages
+  (0–100). House markers are placed inside their parent territory in
+  `components/CityMap.jsx`; houses have no coordinates of their own.
+- The neon lighting system (animated ambient background, `neon-live` border
+  rings, `reveal` scroll entrance, map/territory pulses) lives at the end of
+  `app/globals.css` and respects `prefers-reduced-motion`.
+
 ## Auth and permissions
 
 - Passwords: `scrypt` with a per-user salt (`lib/auth.js`), stored as

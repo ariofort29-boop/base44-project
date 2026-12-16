@@ -121,7 +121,13 @@ function FieldInput({ field, value, onChange, disabled }) {
     );
   }
   const type =
-    field.type === 'number' ? 'number' : field.type === 'url' ? 'url' : 'text';
+    field.type === 'number'
+      ? 'number'
+      : field.type === 'url'
+        ? 'url'
+        : field.type === 'datetime'
+          ? 'datetime-local'
+          : 'text';
   return <input {...common} type={type} className="field" />;
 }
 
@@ -189,7 +195,9 @@ export default function ResourceManager({
     const init = {};
     for (const f of fields) {
       const v = row[f.key];
-      init[f.key] = f.type === 'checkbox' ? !!v : v === null || v === undefined ? '' : String(v);
+      if (f.type === 'checkbox') init[f.key] = !!v;
+      else if (f.type === 'datetime' && v) init[f.key] = new Date(v).toISOString().slice(0, 16);
+      else init[f.key] = v === null || v === undefined ? '' : String(v);
     }
     setForm(init);
     setFormError('');

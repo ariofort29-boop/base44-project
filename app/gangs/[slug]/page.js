@@ -10,9 +10,15 @@ import {
   Map as MapIcon,
   Star,
   Clock,
+  Home,
+  Zap,
+  Trophy,
+  Swords,
 } from 'lucide-react';
 import { BackLink, StatusPill, Avatar, EmptyState, SectionHeading } from '@/components/ui';
+import WarCard from '@/components/WarCard';
 import { one, q } from '@/lib/db';
+import { getClan, getClanHouses, getClanWars } from '@/lib/clans';
 import { faNum } from '@/lib/utils';
 
 export async function generateMetadata({ params }) {
@@ -27,14 +33,13 @@ export default async function GangDetailPage({ params }) {
   const gang = await one('SELECT * FROM gangs WHERE slug = $1', [slug]);
   if (!gang) notFound();
 
-  const members = await q(
-    'SELECT * FROM players WHERE gang_id = $1 ORDER BY hours_played DESC',
-    [gang.id]
-  );
-  const territories = await q(
-    'SELECT * FROM gang_territories WHERE gang_id = $1 ORDER BY size DESC',
-    [gang.id]
-  );
+  const [members, territories, clan, houses, wars] = await Promise.all([
+    q('SELECT * FROM players WHERE gang_id = $1 ORDER BY hours_played DESC', [gang.id]),
+    q('SELECT * FROM gang_territories WHERE gang_id = $1 ORDER BY size DESC', [gang.id]),
+    getClan(slug),
+    getClanHouses(gang.id),
+    getClanWars(gang.id, 6),
+  ]);
 
   const color = gang.color || '#18D8F2';
 
@@ -88,6 +93,37 @@ export default async function GangDetailPage({ params }) {
                   {faNum(territories.length)} قلمرو
                 </span>
               </div>
+
+              {clan && (
+                <div className="mt-5 grid max-w-xl grid-cols-2 gap-2 sm:grid-cols-4">
+                  <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2">
+                    <p className="flex items-center gap-1 text-[9px] text-muted">
+                      <Trophy size={10} className="text-yellow1" /> رتبه
+                    </p>
+                    <p className="mt-0.5 text-sm font-extrabold tabular-nums text-white">{faNum(clan.rank)}</p>
+                  </div>
+                  <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2">
+                    <p className="flex items-center gap-1 text-[9px] text-muted">
+                      <Zap size={10} className="text-yellow1" /> قدرت کل
+                    </p>
+                    <p className="mt-0.5 text-sm font-extrabold tabular-nums text-white">{faNum(clan.total_power)}</p>
+                  </div>
+                  <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2">
+                    <p className="flex items-center gap-1 text-[9px] text-muted">
+                      <Home size={10} className="text-cyan1" /> خانه‌ها
+                    </p>
+                    <p className="mt-0.5 text-sm font-extrabold tabular-nums text-white">{faNum(clan.houses)}</p>
+                  </div>
+                  <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2">
+                    <p className="flex items-center gap-1 text-[9px] text-muted">
+                      <Swords size={10} className="text-purple1" /> برد / باخت
+                    </p>
+                    <p className="mt-0.5 text-sm font-extrabold tabular-nums text-white">
+                      {faNum(clan.wins)} / {faNum(clan.losses)}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -188,6 +224,62 @@ export default async function GangDetailPage({ params }) {
                   </li>
                 ))}
               </ul>
+            )}
+          </div>
+        </div>
+
+        <div className="hairline my-10" />
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div>
+            <SectionHeading kicker="املاک کلن" title="خانه‌های تحت مالکیت" />
+            {houses.length === 0 ? (
+              <EmptyState
+                icon={Home}
+                title="خانه‌ای ثبت نشده"
+                desc="این کلن هنوز خانه‌ای در قلمروهای شهر به نام خود ثبت نکرده است."
+              />
+            ) : (
+              <ul className="flex flex-col gap-2">
+                {houses.map((h) => (
+                  <li key={h.id} className="glass-soft flex items-center justify-between gap-3 p-3">
+                    <span className="min-w-0">
+                      <span className="block truncate text-[12px] font-bold text-white">{h.name}</span>
+                      <span className="mt-0.5 block truncate text-[10px] text-muted">
+                        {h.territory_name || 'بدون قلمرو'} {h.house_number ? `· #${h.house_number}` : ''}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-left">
+                      <span className="block text-[10px] text-muted">قدرت</span>
+                      <span className="text-[12px] font-extrabold tabular-nums" style={{ color }}>
+                        {faNum(h.power)}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div>
+            <SectionHeading kicker="تاریخچه نبرد" title="جنگ‌های اخیر" />
+            {wars.length === 0 ? (
+              <EmptyState
+                icon={Swords}
+                title="جنگی ثبت نشده"
+                desc="این کلن هنوز در هیچ نبردی شرکت نکرده است."
+                action={
+                  <Link href="/wars" className="btn btn-ghost btn-sm">
+                    همه جنگ‌ها
+                  </Link>
+                }
+              />
+            ) : (
+              <div className="grid gap-2.5">
+                {wars.slice(0, 3).map((war) => (
+                  <WarCard key={war.id} war={war} variant={war.status === 'finished' ? 'previous' : 'upcoming'} />
+                ))}
+              </div>
             )}
           </div>
         </div>

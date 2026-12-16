@@ -46,6 +46,9 @@ export default async function AdminTerritoriesPage() {
           { key: 'x', label: 'مختصات X', type: 'number' },
           { key: 'y', label: 'مختصات Y', type: 'number' },
           { key: 'size', label: 'مساحت', type: 'number' },
+          { key: 'zone', label: 'منطقه (Zone)', type: 'text' },
+          { key: 'level', label: 'سطح قلمرو (۱ تا ۵)', type: 'number' },
+          { key: 'power', label: 'قدرت قلمرو', type: 'number' },
           { key: 'note', label: 'یادداشت', type: 'textarea' },
         ]}
       />

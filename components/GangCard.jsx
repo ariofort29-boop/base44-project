@@ -12,7 +12,7 @@ export default function GangCard({ gang }) {
 
   return (
     <article
-      className="glass group relative h-full overflow-hidden transition-all duration-300 hover:-translate-y-1"
+      className="neon-live glass group relative h-full overflow-hidden transition-all duration-300 hover:-translate-y-1"
       style={{ ['--gc']: color }}
     >
       {/* رنگ اختصاصی گنگ هنگام هاور */}
