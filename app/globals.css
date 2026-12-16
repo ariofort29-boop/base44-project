@@ -558,7 +558,7 @@ body::after {
 }
 
 /* ============================================================
-   هیروی سینمایی اسکرول‌محور — تعقیب پلیس با فریم‌های شفاف
+   هیروی سینمایی اسکرول‌محور — تعقیب شبانه با فریم‌های ویدیویی
    (کلاس‌های اختصاصی oh-cine؛ به استایل‌های عمومی دست نمی‌زند)
    ============================================================ */
 .oh-cine {
@@ -576,72 +576,6 @@ body::after {
   overflow: hidden;
   background: #060c18;
   isolation: isolate;
-}
-
-.oh-cine__sky {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(60% 45% at 50% 80%, rgba(88, 140, 226, 0.22), transparent 70%),
-    radial-gradient(45% 35% at 16% 72%, rgba(255, 92, 122, 0.14), transparent 72%),
-    linear-gradient(180deg, #060c18 0%, #0b1530 55%, #060c18 100%);
-}
-
-.oh-cine__city {
-  position: absolute;
-  inset: 0;
-  background-image: url('/images/hero-city.jpg');
-  background-size: cover;
-  background-position: center 62%;
-  opacity: 0.16;
-  filter: saturate(0.7) contrast(1.05);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 88%, transparent 100%);
-}
-
-.oh-cine__glow {
-  position: absolute;
-  width: 46vw;
-  height: 46vw;
-  max-width: 620px;
-  max-height: 620px;
-  border-radius: 50%;
-  filter: blur(70px);
-  pointer-events: none;
-  z-index: 0;
-}
-.oh-cine__glow--red {
-  right: -10%;
-  top: 36%;
-  background: radial-gradient(circle, rgba(255, 60, 80, 0.55), transparent 70%);
-  animation: ohPoliceRed 5.6s ease-in-out infinite;
-}
-.oh-cine__glow--blue {
-  left: -10%;
-  top: 30%;
-  background: radial-gradient(circle, rgba(88, 140, 226, 0.6), transparent 70%);
-  animation: ohPoliceBlue 5.6s ease-in-out infinite;
-}
-
-@keyframes ohPoliceRed {
-  0%, 45%, 100% { opacity: 0.18; }
-  58%, 78% { opacity: 0.85; }
-}
-@keyframes ohPoliceBlue {
-  0%, 100% { opacity: 0.22; }
-  18%, 34% { opacity: 0.9; }
-}
-
-.oh-cine__grid {
-  position: absolute;
-  inset: 0;
-  opacity: 0.12;
-  background-image:
-    linear-gradient(rgba(117, 167, 255, 0.5) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(117, 167, 255, 0.5) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000, transparent 72%);
-  mask-image: radial-gradient(ellipse at 50% 45%, #000, transparent 72%);
 }
 
 .oh-cine__vignette {
@@ -802,16 +736,9 @@ body::after {
     font-size: 0.62rem;
     gap: 0.8rem;
   }
-  .oh-cine__glow {
-    width: 72vw;
-    height: 72vw;
-    filter: blur(58px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .oh-cine__glow--red,
-  .oh-cine__glow--blue,
   .oh-cine__hint svg {
     animation: none;
   }

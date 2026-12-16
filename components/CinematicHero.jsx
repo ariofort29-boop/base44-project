@@ -5,10 +5,11 @@ import Link from 'next/link';
 import { Play, ArrowLeft, Users, Shield, Sparkles, ChevronDown } from 'lucide-react';
 import { faNum } from '@/lib/utils';
 
-// فریم‌های شفاف استخراج‌شده از ویدیوی تعقیب (پس‌زمینه سبز حذف شده)
+// فریم‌های سبک استخراج‌شده از ویدیوی تعقیب شبانه (بدون واترمارک)
+// دسکتاپ ۳۶ فریم ۱۱۵۲px و موبایل ۳۰ فریم ۴۴۶×۷۲۰ — حدود ۱.۷MB در مجموع
 const FRAME_SETS = {
-  desktop: { base: '/hero/chase/desktop/frame-', count: 40 },
-  mobile: { base: '/hero/chase/mobile/frame-', count: 40 },
+  desktop: { base: '/hero/chase/desktop/frame-', count: 36 },
+  mobile: { base: '/hero/chase/mobile/frame-', count: 30 },
 };
 
 const pad = (n) => String(n).padStart(3, '0');
@@ -29,7 +30,7 @@ export default function CinematicHero({ stats = {}, online = false }) {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isSmall = window.matchMedia('(max-width: 767px)').matches;
     const set = isSmall ? FRAME_SETS.mobile : FRAME_SETS.desktop;
-    // دستگاه‌های کم‌حافظه فقط یک‌سوم فریم‌ها را بارگذاری می‌کنند
+    // دستگاه‌های کم‌حافظه فقط نیمی از فریم‌ها را بارگذاری می‌کنند
     const memory = navigator.deviceMemory || 8;
     const step = memory <= 4 ? 2 : 1;
     const total = Math.ceil(set.count / step);
@@ -37,6 +38,7 @@ export default function CinematicHero({ stats = {}, online = false }) {
 
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let current = -1;
+    let wanted = 0;
     let raf = 0;
 
     const srcFor = (i) => `${set.base}${pad(i * step + 1)}.webp`;
@@ -71,16 +73,12 @@ export default function CinematicHero({ stats = {}, online = false }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      const ar = img.naturalWidth / img.naturalHeight;
-      let drawW = w * (w < 768 ? 1.5 : 1.06);
-      let drawH = drawW / ar;
-      const maxH = h * (w < 768 ? 0.6 : 0.88);
-      if (drawH > maxH) {
-        drawH = maxH;
-        drawW = drawH * ar;
-      }
+      // فریم‌ها تمام‌قاب هستند و صحنه را کامل پر می‌کنند (cover)
+      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const drawW = img.naturalWidth * scale;
+      const drawH = img.naturalHeight * scale;
       const dx = (w - drawW) / 2;
-      const dy = h * (w < 768 ? 0.56 : 0.6) - drawH / 2;
+      const dy = (h - drawH) / 2;
       ctx.drawImage(img, dx, dy, drawW, drawH);
       current = i;
     };
@@ -97,6 +95,9 @@ export default function CinematicHero({ stats = {}, online = false }) {
       const p = progress();
       stage.style.setProperty('--oh-p', p.toFixed(4));
       const i = Math.round(p * (total - 1));
+      wanted = i;
+      // پیش‌بارگذاری فریم‌های نزدیک به موقعیت فعلی تا اسکرول هرگز منتظر نماند
+      for (let k = i + 1; k <= Math.min(total - 1, i + 4); k += 1) load(k);
       if (i !== current) draw(i);
     };
 
@@ -110,16 +111,13 @@ export default function CinematicHero({ stats = {}, online = false }) {
     };
 
     const load = (i) => {
-      if (images[i]) return;
+      if (i < 0 || i >= total || images[i]) return;
       const img = new Image();
       img.decoding = 'async';
       img.onload = () => {
-        if (i === 0) {
-          setReady(true);
-          sizeCanvas();
-          draw(0);
-          update();
-        }
+        if (i === 0) setReady(true);
+        // اگر کاربر تازه به این فریم رسیده باشد، بلافاصله رسم می‌شود
+        if (i === wanted) draw(i);
       };
       img.src = srcFor(i);
       images[i] = img;
@@ -170,11 +168,6 @@ export default function CinematicHero({ stats = {}, online = false }) {
   return (
     <section ref={sectionRef} className="oh-cine" aria-label="صحنه سینمایی تعقیب در شهر اومگا">
       <div ref={stageRef} className="oh-cine__stage">
-        <div className="oh-cine__sky" aria-hidden />
-        <div className="oh-cine__city" aria-hidden />
-        <div className="oh-cine__glow oh-cine__glow--red" aria-hidden />
-        <div className="oh-cine__glow oh-cine__glow--blue" aria-hidden />
-        <div className="oh-cine__grid" aria-hidden />
         <div className="oh-cine__vignette" aria-hidden />
 
         <canvas

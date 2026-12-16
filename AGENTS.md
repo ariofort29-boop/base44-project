@@ -96,20 +96,26 @@ invents a player count. Set the URL in **Admin → وضعیت سرور**.
 ## Cinematic hero (scroll-scrubbed chase)
 
 `components/CinematicHero.jsx` + the `.oh-cine*` block at the end of
-`app/globals.css`. The uploaded chase clip is chroma-keyed with ffmpeg and
-exported as transparent WebP frames in `public/hero/chase/{desktop,mobile}/`
-(40 frames each, ~5 MB / ~2.7 MB). The hero pins with `position: sticky` inside
-a tall `.oh-cine` section (220vh desktop, 190vh mobile); scroll progress picks a
-frame index, which is drawn to a `<canvas>`. No `<video>` element, so there is
-no autoplay and scrubbing is exact in both directions.
+`app/globals.css`. The uploaded night-chase clip is exported as full-frame
+(opaque) WebP stills in `public/hero/chase/{desktop,mobile}/` — 36 desktop
+frames at 1152px wide (~1.2 MB) and 30 mobile frames cropped to a 446×720
+portrait window (~480 KB). The hero pins with `position: sticky` inside a tall
+`.oh-cine` section (220vh desktop, 190vh mobile); scroll progress picks a frame
+index, which is drawn to a `<canvas>` with a `cover` fit that fills the whole
+stage. No `<video>` element, so there is no autoplay and scrubbing is exact in
+both directions. There is no chroma key and no decorative sky/city/glow layers
+behind the canvas — the footage is the background.
 
-To regenerate the frames (source clip at `/tmp/chase2.mp4`, green ≈ `#12EE16`):
+To regenerate the frames (source clip at `/tmp/hero.mp4`), note the `delogo`
+box removes the clip's bottom-right watermark; the mobile crop drops it too:
 
 ```bash
-docker run --rm -v /tmp:/w --entrypoint ffmpeg linuxserver/ffmpeg \
-  -i /w/chase2.mp4 \
-  -vf "chromakey=0x12EE16:0.30:0.10,despill=type=green:mix=0.55:expand=0.15,fps=8,scale=1200:-2:flags=lanczos" \
-  -c:v libwebp -q:v 55 -pix_fmt yuva420p -y /w/desk_%03d.webp
+docker run --rm -v /tmp:/w --entrypoint ffmpeg linuxserver/ffmpeg -i /w/hero.mp4 \
+  -vf "delogo=x=1024:y=604:w=248:h=100,scale=1152:-2:flags=lanczos,fps=7.2" \
+  -c:v libwebp -q:v 45 -pix_fmt yuv420p -y /w/desk_%03d.webp
+docker run --rm -v /tmp:/w --entrypoint ffmpeg linuxserver/ffmpeg -i /w/hero.mp4 \
+  -vf "crop=446:720:416:0,fps=6" \
+  -c:v libwebp -q:v 52 -pix_fmt yuv420p -y /w/mob_%03d.webp
 ```
 
 Keep the frame count and the `FRAME_SETS` constants in the component in sync.
