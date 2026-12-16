@@ -1,0 +1,64 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: on-failure
+    environment:
+      POSTGRES_USER: omega
+      POSTGRES_PASSWORD: omega_local_dev
+      POSTGRES_DB: omega
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ${BASE44_PROJECT_ROOT}/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ${BASE44_PROJECT_ROOT}/db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omega -d omega"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    image: node:22
+    restart: on-failure
+    working_dir: /app
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - /run/base44/app.env
+    environment:
+      - DATABASE_URL=postgres://omega:omega_local_dev@db:5432/omega
+      - NODE_ENV=development
+      - NEXT_TELEMETRY_DISABLED=1
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+      - BASE44_PREVIEW_MODE
+      - BASE44_PUBLIC_HOST_SUFFIX
+      - BASE44_SANDBOX_HOST_DOMAIN
+    ports:
+      - "3000:3000"
+    volumes:
+      - ${BASE44_PROJECT_ROOT}:/app
+      - node_modules:/app/node_modules
+      - next_cache:/app/.next
+    command:
+      - sh
+      - -ec
+      - |
+        if [ ! -f node_modules/.install-stamp ] || [ package.json -nt node_modules/.install-stamp ]; then
+          npm install --no-audit --no-fund && touch node_modules/.install-stamp
+        fi
+        exec npx next dev -H 0.0.0.0 -p 3000
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - node -e "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 8s
+      retries: 10
+      start_period: 180s
+
+volumes:
+  db_data:
+  node_modules:
+  next_cache:
