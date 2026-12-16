@@ -21,6 +21,7 @@ import {
 import ServerStatusCard from '@/components/ServerStatusCard';
 import JoinAdsSection from '@/components/JoinAdsSection';
 import CinematicHero from '@/components/CinematicHero';
+import HelicopterScene from '@/components/HelicopterScene';
 import { SectionHeading, Avatar, StatusPill } from '@/components/ui';
 import { getCurrentUser } from '@/lib/auth';
 import {
@@ -206,8 +207,9 @@ export default async function HomePage() {
       </section>
 
       {/* ================= GANGS ================= */}
-      <section className="relative border-y border-white/5 bg-white/[0.015] py-16 md:py-24">
-        <div className="wrap">
+      <section className="relative overflow-hidden border-y border-white/5 bg-white/[0.015] py-16 md:py-24">
+        <HelicopterScene />
+        <div className="wrap relative z-10">
           <SectionHeading
             kicker="قدرت‌های شهر"
             title="گنگ‌ها و قلمروها"

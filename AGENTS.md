@@ -100,7 +100,8 @@ invents a player count. Set the URL in **Admin → وضعیت سرور**.
 (opaque) WebP stills in `public/hero/chase/{desktop,mobile}/` — 36 desktop
 frames at 1152px wide (~1.2 MB) and 30 mobile frames cropped to a 446×720
 portrait window (~480 KB). The hero pins with `position: sticky` inside a tall
-`.oh-cine` section (220vh desktop, 190vh mobile); scroll progress picks a frame
+`.oh-cine` section (280vh desktop, 240vh mobile — the height is what sets the
+scrub speed); scroll progress picks a frame
 index, which is drawn to a `<canvas>` with a `cover` fit that fills the whole
 stage. No `<video>` element, so there is no autoplay and scrubbing is exact in
 both directions. There is no chroma key and no decorative sky/city/glow layers
@@ -119,6 +120,33 @@ docker run --rm -v /tmp:/w --entrypoint ffmpeg linuxserver/ffmpeg -i /w/hero.mp4
 ```
 
 Keep the frame count and the `FRAME_SETS` constants in the component in sync.
+
+## Police helicopter scene (middle section)
+
+`components/HelicopterScene.jsx` + the `.heli-scene` / `.heli-wash` block at the end
+of `app/globals.css`. It is the background of the gangs section on the homepage
+(`app/page.js`), which carries `overflow-hidden`; the section's own `wrap` sits at
+`z-10` so all content stays above the helicopter.
+
+Assets in `public/images/heli/`:
+
+- `police-helicopter.png` — master cut-out with alpha (1553×705).
+- `police-helicopter.webp` — the body the page actually loads (~116 KB).
+- `police-helicopter-rotor.png` — main rotor blades on a square canvas centred on
+  the hub, pre-blurred. It spins with CSS and must stay pinned to the hub:
+  `left 41.62%`, `top 0.43%`, `width 120.67%` of the body box.
+
+The component writes `--hp` (0–1: how far the section has travelled through the
+viewport) onto the section element from one rAF-throttled scroll listener. The
+craft position, the searchlight cone and the background sweep are all `calc()`s of
+that variable, so the motion is reversible and frame-synchronised. The helicopter
+body renders behind the content (`z-index: 0`); the volumetric cone and its light
+pool live in `.heli-wash` (`z-index: 20`, `mix-blend-mode: screen`) so the
+spotlight visibly lights the cards. No GSAP — plain scroll + rAF.
+
+The cut-out is produced with PIL: the checkerboard is removed by connected-component
+tone analysis (each patch holds both ~249 and ~224 tones), then the blades are
+separated from the fuselage with a morphological opening and re-centred on the mast.
 
 ## Preview / sandbox
 
