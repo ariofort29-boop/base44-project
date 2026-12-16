@@ -76,18 +76,29 @@ body::before {
     }
   }
 
+  /* لبه نورانی گرادیانی + هایلایت داخلی برای همه کارت‌های شیشه‌ای */
   .glass {
-    background: linear-gradient(160deg, rgba(23, 33, 52, 0.72), rgba(11, 16, 28, 0.86));
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(14px);
+    position: relative;
     border-radius: 1.25rem;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(160deg, rgba(23, 33, 52, 0.74), rgba(11, 16, 28, 0.88)) padding-box,
+      linear-gradient(150deg, rgba(24, 216, 242, 0.4), rgba(255, 255, 255, 0.06) 45%, rgba(169, 138, 255, 0.32))
+        border-box;
+    backdrop-filter: blur(14px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 22px 46px -34px rgba(0, 0, 0, 0.9);
   }
 
   .glass-soft {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(10px);
     border-radius: 1rem;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015)) padding-box,
+      linear-gradient(150deg, rgba(24, 216, 242, 0.22), rgba(255, 255, 255, 0.05) 50%, rgba(169, 138, 255, 0.18))
+        border-box;
+    backdrop-filter: blur(10px);
   }
 
   .btn {
@@ -268,11 +279,16 @@ html[data-theme='soft'] body::before {
     #0e1728;
 }
 html[data-theme='soft'] .glass {
-  background: linear-gradient(160deg, rgba(38, 52, 78, 0.8), rgba(20, 30, 50, 0.9));
-  border-color: rgba(255, 255, 255, 0.1);
+  background:
+    linear-gradient(160deg, rgba(38, 52, 78, 0.82), rgba(20, 30, 50, 0.92)) padding-box,
+    linear-gradient(150deg, rgba(24, 216, 242, 0.4), rgba(255, 255, 255, 0.08) 45%, rgba(169, 138, 255, 0.3))
+      border-box;
 }
 html[data-theme='soft'] .glass-soft {
-  background: rgba(255, 255, 255, 0.05);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03)) padding-box,
+    linear-gradient(150deg, rgba(24, 216, 242, 0.25), rgba(255, 255, 255, 0.07) 50%, rgba(169, 138, 255, 0.2))
+      border-box;
 }
 html[data-theme='soft'] .field {
   background: rgba(10, 18, 32, 0.7);
@@ -473,7 +489,40 @@ body::after {
   transition: box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
 }
 .glass:hover {
-  border-color: rgba(24, 216, 242, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 26px 60px -34px rgba(24, 216, 242, 0.45);
+}
+
+/* کارت شیشه‌ای با لبه و هاله نوری رنگی (رنگ از متغیر --c) */
+.glow-card {
+  position: relative;
+  border-radius: 1.25rem;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(120% 80% at 50% -30%, var(--c-soft, rgba(24, 216, 242, 0.14)), transparent 68%)
+      padding-box,
+    linear-gradient(165deg, rgba(21, 30, 48, 0.94), rgba(10, 15, 26, 0.96)) padding-box,
+    linear-gradient(
+        155deg,
+        var(--c, rgba(24, 216, 242, 0.45)),
+        rgba(255, 255, 255, 0.05) 45%,
+        var(--c, rgba(24, 216, 242, 0.45))
+      )
+      border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 22px 46px -32px rgba(0, 0, 0, 0.95),
+    0 0 34px -24px var(--c-glow, rgba(24, 216, 242, 0.4));
+  transition: transform 0.3s ease, box-shadow 0.35s ease;
+}
+.glow-card:hover,
+.glow-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 26px 56px -30px rgba(0, 0, 0, 0.95),
+    0 0 46px -18px var(--c-glow, rgba(24, 216, 242, 0.55));
 }
 
 @media (hover: none) {

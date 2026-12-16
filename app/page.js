@@ -20,7 +20,9 @@ import {
   MapPin,
 } from 'lucide-react';
 import ServerStatusCard from '@/components/ServerStatusCard';
+import JoinAdsSection from '@/components/JoinAdsSection';
 import { SectionHeading, Avatar, StatusPill } from '@/components/ui';
+import { getCurrentUser } from '@/lib/auth';
 import {
   getDepartments,
   getGangs,
@@ -32,7 +34,7 @@ import {
   getSettings,
   getServerStatus,
 } from '@/lib/data';
-import { faNum, formatDate, timeAgo } from '@/lib/utils';
+import { faNum, formatDate } from '@/lib/utils';
 
 const ICONS = { scale: Scale, shield: Shield, heart: HeartPulse, wrench: Wrench, car: Car };
 
@@ -43,7 +45,7 @@ export const metadata = {
 };
 
 export default async function HomePage() {
-  const [departments, gangs, players, ads, gallery, news, stats, settings, statusData] =
+  const [departments, gangs, players, ads, gallery, news, stats, settings, statusData, user] =
     await Promise.all([
       getDepartments(),
       getGangs(),
@@ -54,11 +56,11 @@ export default async function HomePage() {
       getStats(),
       getSettings(),
       getServerStatus(),
+      getCurrentUser().catch(() => null),
     ]);
 
   const topGangs = gangs.slice(0, 4);
   const topPlayers = players.slice(0, 5);
-  const latestAds = ads.slice(0, 3);
   const galleryPreview = gallery.filter((g) => g.media_type === 'image').slice(0, 6);
   const online = statusData.status?.is_online && statusData.status?.api_url;
 
@@ -226,71 +228,7 @@ export default async function HomePage() {
       </section>
 
       {/* ================= RECRUITMENT ADS ================= */}
-      <section className="relative border-y border-white/5 bg-white/[0.015] py-16 md:py-24">
-        <div className="wrap">
-          <SectionHeading
-            kicker="فرصت‌های شهر"
-            title="آگهی‌های عضویت‌گیری"
-            desc="گنگ‌ها و جاب‌های شهر نیرو جذب می‌کنند. شرایط را بخوان و درخواستت را ثبت کن."
-            action={
-              <Link href="/recruitment" className="btn btn-ghost btn-sm self-start">
-                همه آگهی‌ها <ArrowLeft size={14} />
-              </Link>
-            }
-          />
-
-          {latestAds.length === 0 ? (
-            <div className="glass p-10 text-center text-sm text-muted">
-              در حال حاضر آگهی عضویت‌گیری فعالی وجود ندارد.
-            </div>
-          ) : (
-            <div className="grid gap-4 md:grid-cols-3">
-              {latestAds.map((ad) => (
-                <article
-                  key={ad.id}
-                  className="glass group overflow-hidden transition-transform duration-300 hover:-translate-y-1"
-                >
-                  <div className="relative h-36 overflow-hidden">
-                    <img
-                      src={ad.image_url || '/images/city-street.jpg'}
-                      alt={ad.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-[#0b1120]/30 to-transparent" />
-                    <span className="absolute right-3 top-3 rounded-lg border border-white/15 bg-black/45 px-2 py-1 text-[10px] font-semibold text-white backdrop-blur">
-                      {ad.type === 'gang' ? 'گنگ' : 'جاب'}
-                    </span>
-                  </div>
-                  <div className="p-4">
-                    <h3 className="line-clamp-1 text-sm font-bold text-white">{ad.title}</h3>
-                    <p className="mt-2 line-clamp-2 text-[11px] leading-6 text-muted">{ad.description}</p>
-                    <div className="mt-3 flex items-center justify-between text-[10px] text-muted">
-                      <span className="inline-flex items-center gap-1">
-                        <Users size={11} className="text-cyan1" />
-                        {faNum(ad.filled)} / {faNum(ad.capacity)}
-                      </span>
-                      <span>{timeAgo(ad.published_at)}</span>
-                    </div>
-                    <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/8">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-l from-cyan1 to-blue1"
-                        style={{ width: `${Math.min(100, (ad.filled / Math.max(1, ad.capacity)) * 100)}%` }}
-                      />
-                    </div>
-                    <Link
-                      href={`/recruitment/${ad.id}`}
-                      className="mt-4 flex items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] py-2 text-[11px] font-semibold text-white transition-colors hover:border-cyan1/40 hover:text-cyan1"
-                    >
-                      مشاهده جزئیات <ArrowLeft size={12} />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
+      <JoinAdsSection ads={ads} user={user} />
       {/* ================= ABOUT ================= */}
       <section className="wrap py-16 md:py-24">
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
