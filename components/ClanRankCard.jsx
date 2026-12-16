@@ -3,13 +3,13 @@ import { Crown, Home, Users, MapPin, Zap, Swords, ChevronLeft, Trophy } from 'lu
 import { faNum } from '@/lib/utils';
 
 const MEDALS = {
-  1: { label: 'قهرمان', color: '#F6D34D', className: 'rank-1' },
+  1: { label: 'قهرمان', color: '#F5C34D', className: 'rank-1' },
   2: { label: 'نایب‌قهرمان', color: '#C9D4E4', className: 'rank-2' },
   3: { label: 'سوم', color: '#E39B63', className: 'rank-3' },
 };
 
 function ClanMark({ clan, size = 52 }) {
-  const color = clan.color || '#18D8F2';
+  const color = clan.color || '#75A7FF';
   if (clan.logo_url) {
     return (
       <img
@@ -40,7 +40,7 @@ function ClanMark({ clan, size = 52 }) {
 }
 
 export function ClanPodiumCard({ clan, position }) {
-  const color = clan.color || '#18D8F2';
+  const color = clan.color || '#75A7FF';
   const medal = MEDALS[position] || MEDALS[3];
 
   return (
@@ -70,10 +70,10 @@ export function ClanPodiumCard({ clan, position }) {
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-2">
-        <Metric icon={Zap} label="قدرت کل" value={faNum(clan.total_power)} color="#F6D34D" />
-        <Metric icon={Home} label="خانه‌ها" value={faNum(clan.houses)} color="#18D8F2" />
-        <Metric icon={Users} label="اعضا" value={faNum(clan.members_count)} color="#A98AFF" />
-        <Metric icon={MapPin} label="قلمروها" value={faNum(clan.territories)} color="#69A8FF" />
+        <Metric icon={Zap} label="قدرت کل" value={faNum(clan.total_power)} color="#F5C34D" />
+        <Metric icon={Home} label="خانه‌ها" value={faNum(clan.houses)} color="#75A7FF" />
+        <Metric icon={Users} label="اعضا" value={faNum(clan.members_count)} color="#8E5BD9" />
+        <Metric icon={MapPin} label="قلمروها" value={faNum(clan.territories)} color="#588CE2" />
       </div>
 
       <div className="mt-3 flex items-center justify-between border-t border-white/8 pt-3 text-[10px]">
@@ -93,7 +93,7 @@ export function ClanPodiumCard({ clan, position }) {
 }
 
 export function ClanRankRow({ clan }) {
-  const color = clan.color || '#18D8F2';
+  const color = clan.color || '#75A7FF';
   return (
     <Link
       href={`/gangs/${clan.slug}`}

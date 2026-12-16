@@ -22,9 +22,9 @@ const METRIC = {
 };
 
 const PODIUM = [
-  { rank: 1, color: '#F6D34D', orderClass: 'sm:order-2' },
-  { rank: 2, color: '#929BAB', orderClass: 'sm:order-1' },
-  { rank: 3, color: '#FF984D', orderClass: 'sm:order-3' },
+  { rank: 1, color: '#F5C34D', orderClass: 'sm:order-2' },
+  { rank: 2, color: '#929DB8', orderClass: 'sm:order-1' },
+  { rank: 3, color: '#FF9A5C', orderClass: 'sm:order-3' },
 ];
 
 export default function PlayersExplorer({
@@ -249,7 +249,7 @@ export default function PlayersExplorer({
 }
 
 function PlayerRow({ rank, player: p, metric }) {
-  const accent = p.gang_color || '#18D8F2';
+  const accent = p.gang_color || '#75A7FF';
   const chip = p.gang_name || p.department_name;
 
   return (

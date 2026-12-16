@@ -79,21 +79,21 @@ export default async function DashboardPage() {
           label="تیکت‌های باز"
           value={faNum(openTickets[0]?.c ?? 0)}
           hint="تیکت‌های در انتظار پاسخ"
-          color="#69A8FF"
+          color="#588CE2"
           icon={LifeBuoy}
         />
         <StatCard
           label="اعلان‌های خوانده‌نشده"
           value={faNum(unread[0]?.c ?? 0)}
           hint="پیام‌های جدید اومگا"
-          color="#F6D34D"
+          color="#F5C34D"
           icon={Bell}
         />
         <StatCard
           label="تاریخ عضویت"
           value={formatDate(user.created_at)}
           hint="شروع داستان تو در شهر"
-          color="#A98AFF"
+          color="#8E5BD9"
           icon={CalendarDays}
         />
       </div>

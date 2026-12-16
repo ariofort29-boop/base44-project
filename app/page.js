@@ -9,7 +9,6 @@ import {
   Car,
   Users,
   Crown,
-  Sparkles,
   Play,
   MessageCircle,
   Store,
@@ -21,6 +20,7 @@ import {
 } from 'lucide-react';
 import ServerStatusCard from '@/components/ServerStatusCard';
 import JoinAdsSection from '@/components/JoinAdsSection';
+import CinematicHero from '@/components/CinematicHero';
 import { SectionHeading, Avatar, StatusPill } from '@/components/ui';
 import { getCurrentUser } from '@/lib/auth';
 import {
@@ -67,98 +67,8 @@ export default async function HomePage() {
   return (
     <>
       {/* ================= HERO ================= */}
-      <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <img
-            src="/images/hero-city.jpg"
-            alt="نمای شبانه شهر اومگا"
-            className="h-full w-full object-cover object-center opacity-70"
-          />
-          <div className="absolute inset-0 bg-gradient-to-l from-[#070b16] via-[#070b16]/78 to-[#070b16]/15" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070b16] via-transparent to-[#070b16]/55" />
-          <div
-            className="absolute inset-0 opacity-[0.16]"
-            style={{
-              backgroundImage:
-                'linear-gradient(rgba(24,216,242,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(24,216,242,0.5) 1px, transparent 1px)',
-              backgroundSize: '64px 64px',
-              maskImage: 'radial-gradient(ellipse at 70% 40%, black, transparent 72%)',
-              WebkitMaskImage: 'radial-gradient(ellipse at 70% 40%, black, transparent 72%)',
-            }}
-          />
-          <div className="absolute -right-20 top-10 h-72 w-72 animate-pulseGlow rounded-full bg-cyan1/25 blur-[100px]" />
-          <div className="absolute -left-24 bottom-0 h-72 w-72 animate-pulseGlow rounded-full bg-purple1/25 blur-[110px]" />
-        </div>
+      <CinematicHero stats={stats} online={online} />
 
-        <div className="wrap relative flex min-h-[78vh] flex-col justify-center py-16 md:min-h-[86vh] md:py-24">
-          <div className="max-w-2xl animate-fadeUp">
-            <span className="kicker">
-              <Sparkles size={12} /> سرور رسمی فارسی GTA RolePlay
-            </span>
-
-            <h1 className="mt-5 text-[28px] font-extrabold leading-[1.45] text-white sm:text-4xl md:text-5xl md:leading-[1.35]">
-              هر شب، یک داستان تازه در{' '}
-              <span className="bg-gradient-to-l from-cyan1 via-cyan2 to-blue1 bg-clip-text text-transparent">
-                شهر اومگا
-              </span>
-            </h1>
-
-            <p className="mt-4 max-w-xl text-[13px] leading-7 text-muted md:text-base md:leading-8">
-              تجربه نقش‌آفرینی آنلاین بدون نیاز به خرید بازی، روی پلتفرم VMP. وارد شهر شو، شغل
-              انتخاب کن، به ارگان‌ها بپیوند و داستان خودت را بنویس.
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/join" className="btn btn-primary w-full sm:w-auto">
-                <Play size={16} /> شروع بازی
-              </Link>
-              <Link href="/departments" className="btn btn-ghost w-full sm:w-auto">
-                مشاهده امکانات شهر <ArrowLeft size={15} />
-              </Link>
-            </div>
-
-            <div className="mt-9 flex items-center gap-5 text-[11px] text-muted md:gap-8">
-              <div className="flex items-center gap-2">
-                <span
-                  className={`h-2 w-2 rounded-full ${online ? 'bg-cyan1 glow-dot' : 'bg-muted/50'}`}
-                />
-                {online ? 'شهر آنلاین است' : 'وضعیت اتصال: API تنظیم نشده'}
-              </div>
-              <div className="hidden items-center gap-2 sm:flex">
-                <Users size={13} className="text-cyan1" />
-                {faNum(stats.players)} بازیکن ثبت‌شده
-              </div>
-              <div className="hidden items-center gap-2 sm:flex">
-                <Shield size={13} className="text-purple1" />
-                {faNum(stats.departments)} ارگان رسمی
-              </div>
-            </div>
-          </div>
-
-          {/* floating stat card */}
-          <div className="pointer-events-none absolute bottom-10 left-4 hidden xl:block">
-            <div className="glass animate-float w-64 p-4">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] text-muted">گنگ‌های فعال</span>
-                <Crown size={14} className="text-yellow1" />
-              </div>
-              <p className="mt-1 text-2xl font-extrabold text-white">{faNum(stats.gangs)}</p>
-              <div className="mt-3 flex gap-1.5">
-                {topGangs.map((g) => (
-                  <span
-                    key={g.id}
-                    className="h-1.5 flex-1 rounded-full"
-                    style={{ background: g.color }}
-                  />
-                ))}
-              </div>
-              <p className="mt-3 text-[10px] leading-5 text-muted/80">
-                {faNum(stats.ads)} آگهی عضویت‌گیری باز در شهر
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ================= LIVE STATUS ================= */}
       <section className="wrap -mt-6 md:-mt-10">
@@ -326,7 +236,7 @@ export default async function HomePage() {
                     alt={g.name}
                     className="h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a1020] via-[#0a1020]/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b1530] via-[#0b1530]/40 to-transparent" />
                   <span
                     className="absolute inset-x-0 bottom-0 h-[3px]"
                     style={{ background: g.color }}
@@ -393,7 +303,7 @@ export default async function HomePage() {
                 {faNum(i + 1)}
               </span>
               <span className="flex min-w-0 items-center gap-2.5">
-                <Avatar name={p.character_name} src={p.avatar_url} size={34} color={p.gang_color || '#18D8F2'} />
+                <Avatar name={p.character_name} src={p.avatar_url} size={34} color={p.gang_color || '#75A7FF'} />
                 <span className="min-w-0">
                   <span className="block truncate text-[12.5px] font-semibold text-white">
                     {p.character_name}

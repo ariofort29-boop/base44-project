@@ -41,14 +41,14 @@ export default function FloatingActions() {
   };
 
   const btn =
-    'grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-[#0c1322]/90 text-white/85 backdrop-blur-xl shadow-card transition-all hover:border-cyan1/40 hover:text-cyan1 active:scale-95';
+    'grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-[#0d1835]/90 text-white/85 backdrop-blur-xl shadow-card transition-all hover:border-cyan1/40 hover:text-cyan1 active:scale-95';
 
   return (
     <>
       {quick && (
         <div className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm lg:hidden" onClick={() => setQuick(false)}>
           <div
-            className="absolute bottom-0 inset-x-0 rounded-t-3xl border-t border-white/10 bg-[#0a1020] p-5 pb-8"
+            className="absolute bottom-0 inset-x-0 rounded-t-3xl border-t border-white/10 bg-[#0b1530] p-5 pb-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
@@ -76,7 +76,7 @@ export default function FloatingActions() {
       {help && (
         <div className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm" onClick={() => setHelp(false)}>
           <div
-            className="absolute bottom-0 inset-x-0 rounded-t-3xl border-t border-cyan1/20 bg-[#0a1020] p-5 pb-8 md:bottom-24 md:inset-x-auto md:left-6 md:w-80 md:rounded-2xl md:border"
+            className="absolute bottom-0 inset-x-0 rounded-t-3xl border-t border-cyan1/20 bg-[#0b1530] p-5 pb-8 md:bottom-24 md:inset-x-auto md:left-6 md:w-80 md:rounded-2xl md:border"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">

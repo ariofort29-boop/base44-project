@@ -83,7 +83,7 @@ export default function TicketThread({ ticketId, status, messages }) {
             {messages.map((msg) => {
               // In this RTL layout, inline-start is the right edge and inline-end the left edge.
               const own = !msg.is_staff;
-              const color = own ? '#18D8F2' : '#A98AFF';
+              const color = own ? '#75A7FF' : '#8E5BD9';
               const name = msg.display_name || msg.username || (msg.is_staff ? 'کادر سرور' : 'شما');
               return (
                 <li

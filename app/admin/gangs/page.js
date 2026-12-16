@@ -23,7 +23,7 @@ export default async function AdminGangsPage() {
       <ResourceManager
         resource="gangs"
         title="فهرست گنگ‌ها"
-        description="رنگ هر گنگ به‌صورت کد هگز (مثلاً #18D8F2) وارد می‌شود."
+        description="رنگ هر گنگ به‌صورت کد هگز (مثلاً #75A7FF) وارد می‌شود."
         initialRows={rows}
         columns={[
           { key: 'id', label: 'شناسه', type: 'num' },
@@ -49,7 +49,7 @@ export default async function AdminGangsPage() {
               { value: 'recruiting', label: 'در حال جذب' },
             ],
           },
-          { key: 'color', label: 'رنگ (هگز)', type: 'text', placeholder: '#18D8F2' },
+          { key: 'color', label: 'رنگ (هگز)', type: 'text', placeholder: '#75A7FF' },
           { key: 'tag', label: 'تگ کلن', type: 'text', placeholder: 'BSN' },
           { key: 'level', label: 'سطح کلن', type: 'number' },
           { key: 'logo_url', label: 'لوگو (لینک)', type: 'url' },

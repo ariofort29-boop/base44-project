@@ -4,16 +4,25 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: '#070B16',
-        panel: '#101827',
-        cyan1: '#18D8F2',
-        cyan2: '#27CBDC',
-        muted: '#929BAB',
-        purple1: '#A98AFF',
-        blue1: '#69A8FF',
-        red1: '#FF6687',
-        orange1: '#FF984D',
-        yellow1: '#F6D34D',
+        // پالت لوکس سرمه‌ای / آبی / بنفش / طلایی
+        ink: '#060C18',
+        navy: '#0D1835',
+        panel: '#111B31',
+        elevated: '#161A2B',
+        purpleBg: '#211344',
+        plum: '#7139A6',
+        cyan1: '#75A7FF',
+        cyan2: '#588CE2',
+        muted: '#929DB8',
+        muted2: '#687895',
+        purple1: '#8E5BD9',
+        blue1: '#588CE2',
+        red1: '#FF5C7A',
+        orange1: '#FF9A5C',
+        yellow1: '#F5C34D',
+        gold: '#F5C34D',
+        goldHover: '#FFD66B',
+        line: '#202D4B',
       },
       // Extra opacity steps used by the design system for hairline borders
       // and translucent surfaces (e.g. border-white/8, bg-cyan1/12).
@@ -30,8 +39,8 @@ module.exports = {
         sans: ['Vazirmatn', 'system-ui', 'Segoe UI', 'sans-serif'],
       },
       boxShadow: {
-        glow: '0 0 24px rgba(24,216,242,0.35)',
-        glowSm: '0 0 12px rgba(24,216,242,0.25)',
+        glow: '0 0 24px rgba(117,167,255,0.35)',
+        glowSm: '0 0 12px rgba(117,167,255,0.25)',
         card: '0 18px 40px -20px rgba(0,0,0,0.9)',
       },
       keyframes: {

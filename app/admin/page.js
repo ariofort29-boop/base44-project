@@ -65,16 +65,16 @@ export default async function AdminDashboard() {
   const maxPlayers = Math.max(1, ...activity.map((a) => Number(a.players) || 0));
 
   const statCards = [
-    { label: 'کل کاربران', value: faNum(stats?.users_count), icon: Users, color: '#18D8F2' },
-    { label: 'بازیکنان', value: faNum(stats?.players_count), icon: Gamepad2, color: '#69A8FF' },
-    { label: 'گنگ‌ها', value: faNum(stats?.gangs_count), icon: Skull, color: '#A98AFF' },
-    { label: 'درخواست‌های در انتظار', value: faNum(stats?.pending_apps), icon: ClipboardList, color: '#F6D34D' },
-    { label: 'تیکت‌های باز', value: faNum(stats?.open_tickets), icon: LifeBuoy, color: '#FF984D' },
-    { label: 'تصاویر گالری', value: faNum(stats?.gallery_count), icon: Images, color: '#FF6687' },
-    { label: 'آگهی‌های فعال', value: faNum(stats?.active_ads), icon: Megaphone, color: '#18D8F2' },
-    { label: 'خانه‌های شهر', value: faNum(stats?.houses_count), icon: Home, color: '#69A8FF' },
-    { label: 'جنگ‌های پیش‌رو', value: faNum(stats?.wars_count), icon: Swords, color: '#F6D34D' },
-    { label: 'خریدهای اجباری', value: faNum(stats?.forced_count), icon: ShieldAlert, color: '#FF6687' },
+    { label: 'کل کاربران', value: faNum(stats?.users_count), icon: Users, color: '#75A7FF' },
+    { label: 'بازیکنان', value: faNum(stats?.players_count), icon: Gamepad2, color: '#588CE2' },
+    { label: 'گنگ‌ها', value: faNum(stats?.gangs_count), icon: Skull, color: '#8E5BD9' },
+    { label: 'درخواست‌های در انتظار', value: faNum(stats?.pending_apps), icon: ClipboardList, color: '#F5C34D' },
+    { label: 'تیکت‌های باز', value: faNum(stats?.open_tickets), icon: LifeBuoy, color: '#FF9A5C' },
+    { label: 'تصاویر گالری', value: faNum(stats?.gallery_count), icon: Images, color: '#FF5C7A' },
+    { label: 'آگهی‌های فعال', value: faNum(stats?.active_ads), icon: Megaphone, color: '#75A7FF' },
+    { label: 'خانه‌های شهر', value: faNum(stats?.houses_count), icon: Home, color: '#588CE2' },
+    { label: 'جنگ‌های پیش‌رو', value: faNum(stats?.wars_count), icon: Swords, color: '#F5C34D' },
+    { label: 'خریدهای اجباری', value: faNum(stats?.forced_count), icon: ShieldAlert, color: '#FF5C7A' },
   ];
 
   return (
@@ -115,8 +115,8 @@ export default async function AdminDashboard() {
                     className="w-full rounded-t-lg"
                     style={{
                       height: `${h}px`,
-                      background: 'linear-gradient(180deg, #18D8F2, rgba(105,168,255,0.35))',
-                      boxShadow: '0 -6px 24px -8px rgba(24,216,242,0.7)',
+                      background: 'linear-gradient(180deg, #75A7FF, rgba(88,140,226,0.35))',
+                      boxShadow: '0 -6px 24px -8px rgba(117,167,255,0.7)',
                     }}
                   />
                 </div>

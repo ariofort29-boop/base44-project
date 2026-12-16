@@ -1,19 +1,19 @@
 -- Omega RolePlay — starter content
 
 INSERT INTO departments (slug, name_fa, name_en, color, icon, description, is_open, sort_order) VALUES
-  ('justice', 'ارگان دادگستری', 'Justice Department', '#A98AFF', 'scale', 'دادگاه، وکالت و امور قضایی شهر', true, 1),
-  ('police', 'ارگان نظامی', 'Law Enforcement Department', '#69A8FF', 'shield', 'حفظ نظم و امنیت شهر', true, 2),
-  ('medic', 'ارگان مدیک', 'Medic Department', '#FF6687', 'heart', 'امداد، درمان و نجات شهروندان', true, 3),
-  ('mechanic', 'ارگان مکانیکی', 'Mechanic Department', '#FF984D', 'wrench', 'تعمیر و خدمات خودرو', true, 4),
-  ('taxi', 'ارگان تاکسیرانی', 'Taxi Department', '#F6D34D', 'car', 'حمل‌ونقل و جابه‌جایی در سطح شهر', true, 5)
+  ('justice', 'ارگان دادگستری', 'Justice Department', '#8E5BD9', 'scale', 'دادگاه، وکالت و امور قضایی شهر', true, 1),
+  ('police', 'ارگان نظامی', 'Law Enforcement Department', '#588CE2', 'shield', 'حفظ نظم و امنیت شهر', true, 2),
+  ('medic', 'ارگان مدیک', 'Medic Department', '#FF5C7A', 'heart', 'امداد، درمان و نجات شهروندان', true, 3),
+  ('mechanic', 'ارگان مکانیکی', 'Mechanic Department', '#FF9A5C', 'wrench', 'تعمیر و خدمات خودرو', true, 4),
+  ('taxi', 'ارگان تاکسیرانی', 'Taxi Department', '#F5C34D', 'car', 'حمل‌ونقل و جابه‌جایی در سطح شهر', true, 5)
 ON CONFLICT (slug) DO NOTHING;
 
 INSERT INTO gangs (slug, name, leader, members_count, status, color, description, image_url) VALUES
-  ('black-sun', 'بلک سان', 'Daniel_Reyes', 24, 'recruiting', '#A98AFF', 'گنگ خیابانی مسلط بر منطقه جنوبی شهر با ساختار سازمانی سخت‌گیرانه.', '/images/gang-alley.jpg'),
-  ('east-side', 'ایست ساید', 'Marco_Ventura', 18, 'active', '#69A8FF', 'کنترل بنادر و مسیرهای قاچاق در شرق شهر.', '/images/city-street.jpg'),
-  ('red-line', 'رد لاین', 'Sara_Kovacs', 31, 'active', '#FF6687', 'بزرگ‌ترین شبکه توزیع در مرکز شهر با نفوذ گسترده.', '/images/gallery-event.jpg'),
+  ('black-sun', 'بلک سان', 'Daniel_Reyes', 24, 'recruiting', '#8E5BD9', 'گنگ خیابانی مسلط بر منطقه جنوبی شهر با ساختار سازمانی سخت‌گیرانه.', '/images/gang-alley.jpg'),
+  ('east-side', 'ایست ساید', 'Marco_Ventura', 18, 'active', '#588CE2', 'کنترل بنادر و مسیرهای قاچاق در شرق شهر.', '/images/city-street.jpg'),
+  ('red-line', 'رد لاین', 'Sara_Kovacs', 31, 'active', '#FF5C7A', 'بزرگ‌ترین شبکه توزیع در مرکز شهر با نفوذ گسترده.', '/images/gallery-event.jpg'),
   ('ghost-unit', 'گوست یونیت', 'Omid_Rashid', 12, 'inactive', '#929BAB', 'گروهی کوچک و مخفی که بیشتر در سایه فعالیت می‌کند.', '/images/garage-mechanic.jpg'),
-  ('omega-kings', 'اومگا کینگز', 'Ali_Shahbazi', 27, 'recruiting', '#F6D34D', 'گنگ قدیمی شهر با پایگاه ثابت و اعتبار تاریخی.', '/images/hero-city.jpg'),
+  ('omega-kings', 'اومگا کینگز', 'Ali_Shahbazi', 27, 'recruiting', '#F5C34D', 'گنگ قدیمی شهر با پایگاه ثابت و اعتبار تاریخی.', '/images/hero-city.jpg'),
   ('neon-wolves', 'نئون وولوز', 'Reza_Moradi', 21, 'active', '#18D8F2', 'گنگ جوان و پرانرژی که روی مسابقات خیابانی سرمایه‌گذاری می‌کند.', '/images/taxi-night.jpg')
 ON CONFLICT (slug) DO NOTHING;
 
@@ -214,9 +214,9 @@ WHERE NOT EXISTS (SELECT 1 FROM forced_purchases);
 
 INSERT INTO map_layers (name, kind, color, is_visible, sort_order) VALUES
   ('کلن‌ها', 'clan', '#18D8F2', true, 1),
-  ('همه خانه‌ها', 'house', '#A98AFF', true, 2),
-  ('قلمروها', 'territory', '#69A8FF', true, 3),
-  ('سطح قلمرو', 'level', '#F6D34D', false, 4)
+  ('همه خانه‌ها', 'house', '#8E5BD9', true, 2),
+  ('قلمروها', 'territory', '#588CE2', true, 3),
+  ('سطح قلمرو', 'level', '#F5C34D', false, 4)
 ON CONFLICT DO NOTHING;
 
 INSERT INTO map_markers (layer_id, label, icon, color, x, y, gang_id, territory_id, note)

@@ -10,7 +10,7 @@ export const metadata = {
 const SECTIONS = [
   {
     icon: ShieldCheck,
-    color: '#18D8F2',
+    color: '#75A7FF',
     title: 'قوانین عمومی',
     rules: [
       'احترام به تمام بازیکنان و مدیران الزامی است؛ توهین، تبعیض و آزار در هر شکل باعث بن می‌شود.',
@@ -22,7 +22,7 @@ const SECTIONS = [
   },
   {
     icon: BookOpen,
-    color: '#A98AFF',
+    color: '#8E5BD9',
     title: 'قوانین رول‌پلی',
     rules: [
       'شخصیت خود را جدا از زندگی واقعی نگه دارید؛ صحبت درباره مسائل بیرون از بازی (متاگیمینگ) ممنوع است.',
@@ -34,7 +34,7 @@ const SECTIONS = [
   },
   {
     icon: Gavel,
-    color: '#69A8FF',
+    color: '#588CE2',
     title: 'قوانین ارگان‌ها',
     rules: [
       'هر عضو ارگان باید در محدوده اختیارات خود عمل کند.',
@@ -46,7 +46,7 @@ const SECTIONS = [
   },
   {
     icon: Car,
-    color: '#FF984D',
+    color: '#FF9A5C',
     title: 'قوانین رانندگی و خیابان',
     rules: [
       'رانندگی پرخطر و تصادف عمدی با بازیکنان دیگر ممنوع است.',
@@ -57,7 +57,7 @@ const SECTIONS = [
   },
   {
     icon: Users,
-    color: '#FF6687',
+    color: '#FF5C7A',
     title: 'قوانین گنگ‌ها',
     rules: [
       'جنگ گنگ‌ها فقط با هماهنگی و اعلام قبلی انجام می‌شود.',

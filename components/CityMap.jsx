@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { faNum, cn } from '@/lib/utils';
 
-const LEVEL_COLORS = ['#929BAB', '#69A8FF', '#18D8F2', '#A98AFF', '#F6D34D'];
+const LEVEL_COLORS = ['#929DB8', '#588CE2', '#75A7FF', '#8E5BD9', '#F5C34D'];
 
 function num(v, fallback = 0) {
   const n = Number(v);
@@ -219,7 +219,7 @@ export default function CityMap({ data }) {
               territories.map((t) => {
                 const color = layerOn.level
                   ? LEVEL_COLORS[Math.min(4, Math.max(0, num(t.level, 1) - 1))]
-                  : t.color || t.gang_color || '#18D8F2';
+                  : t.color || t.gang_color || '#75A7FF';
                 const isSelected = selected?.type === 'territory' && selected.id === t.id;
                 const diameter = Math.max(10, num(t.size, 12) * 1.35);
                 return (
@@ -263,7 +263,7 @@ export default function CityMap({ data }) {
             {layerOn.house &&
               houses.map((h) => {
                 const pos = housePos(h);
-                const color = h.gang_color || '#A98AFF';
+                const color = h.gang_color || '#8E5BD9';
                 const isSelected = selected?.type === 'house' && selected.id === h.id;
                 return (
                   <button
@@ -290,7 +290,7 @@ export default function CityMap({ data }) {
             {/* نشانگرهای کلن */}
             {layerOn.clan &&
               markers.map((m) => {
-                const color = m.color || '#18D8F2';
+                const color = m.color || '#75A7FF';
                 const isSelected = selected?.type === 'marker' && selected.id === m.id;
                 return (
                   <button
@@ -421,14 +421,14 @@ export default function CityMap({ data }) {
             <div
               className="rounded-2xl border p-3"
               style={{
-                borderColor: `${detailTerritory?.color || '#18D8F2'}40`,
-                background: `${detailTerritory?.color || '#18D8F2'}0f`,
+                borderColor: `${detailTerritory?.color || '#75A7FF'}40`,
+                background: `${detailTerritory?.color || '#75A7FF'}0f`,
               }}
             >
               <p className="text-[10px] text-muted">کلن مالک</p>
               <div className="mt-1 flex items-center justify-between gap-2">
                 <span className="flex items-center gap-2 text-sm font-bold text-white">
-                  <Crown size={14} style={{ color: detailTerritory?.gang_color || '#F6D34D' }} />
+                  <Crown size={14} style={{ color: detailTerritory?.gang_color || '#F5C34D' }} />
                   {detailTerritory?.gang_name || 'بدون مالک'}
                 </span>
                 {detailTerritory?.gang_slug && (
@@ -443,14 +443,14 @@ export default function CityMap({ data }) {
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-              <MiniStat label="قدرت قلمرو" value={faNum(detailTerritory?.power)} icon={Zap} color="#F6D34D" />
-              <MiniStat label="سطح" value={faNum(detailTerritory?.level)} icon={Layers} color="#A98AFF" />
-              <MiniStat label="تعداد خانه" value={faNum(territoryHouses.length)} icon={Home} color="#18D8F2" />
+              <MiniStat label="قدرت قلمرو" value={faNum(detailTerritory?.power)} icon={Zap} color="#F5C34D" />
+              <MiniStat label="سطح" value={faNum(detailTerritory?.level)} icon={Layers} color="#8E5BD9" />
+              <MiniStat label="تعداد خانه" value={faNum(territoryHouses.length)} icon={Home} color="#75A7FF" />
               <MiniStat
                 label="قدرت خانه‌ها"
                 value={faNum(territoryHouses.reduce((s, h) => s + num(h.power), 0))}
                 icon={Swords}
-                color="#69A8FF"
+                color="#588CE2"
               />
             </div>
 
@@ -533,7 +533,7 @@ function MiniStat({ label, value, icon: Icon, color }) {
   );
 }
 
-function Chip({ label, active, color = '#18D8F2', onClick }) {
+function Chip({ label, active, color = '#75A7FF', onClick }) {
   return (
     <button
       type="button"
@@ -564,7 +564,7 @@ function SatelliteBackdrop() {
       <div
         aria-hidden
         className="absolute inset-0"
-        style={{ background: 'radial-gradient(120% 90% at 50% 0%, #0f1a2c 0%, #070b16 70%)' }}
+        style={{ background: 'radial-gradient(120% 90% at 50% 0%, #0d1835 0%, #060c18 70%)' }}
       />
       <div
         aria-hidden
@@ -580,8 +580,8 @@ function SatelliteBackdrop() {
         aria-hidden
         className="absolute bottom-0 left-0 right-0 h-[16%]"
         style={{
-          background: 'linear-gradient(180deg, rgba(105,168,255,0.04), rgba(105,168,255,0.18))',
-          borderTop: '1px solid rgba(105,168,255,0.25)',
+          background: 'linear-gradient(180deg, rgba(88,140,226,0.04), rgba(88,140,226,0.18))',
+          borderTop: '1px solid rgba(88,140,226,0.25)',
         }}
       />
       {/* جاده‌ها */}
@@ -599,7 +599,7 @@ function SatelliteBackdrop() {
         className="map-ambient pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(36rem 20rem at 76% 14%, rgba(24,216,242,0.16), transparent 62%), radial-gradient(30rem 18rem at 14% 84%, rgba(169,138,255,0.14), transparent 64%)',
+            'radial-gradient(36rem 20rem at 76% 14%, rgba(117,167,255,0.16), transparent 62%), radial-gradient(30rem 18rem at 14% 84%, rgba(142,91,217,0.14), transparent 64%)',
         }}
       />
     </>

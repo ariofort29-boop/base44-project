@@ -4,7 +4,7 @@ import { StatusPill } from '@/components/ui';
 import { faNum, formatDateTime } from '@/lib/utils';
 
 function ClanSide({ name, tag, color, logo, align = 'right' }) {
-  const c = color || '#18D8F2';
+  const c = color || '#75A7FF';
   return (
     <div className={`flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center ${align === 'left' ? 'order-3' : ''}`}>
       {logo ? (
@@ -33,7 +33,7 @@ export default function WarCard({ war, variant = 'previous' }) {
   const winnerIsAttacker = war.winner_gang_id === war.attacker_gang_id;
 
   return (
-    <article className="neon-live glass war-card relative overflow-hidden p-4" style={{ ['--wc']: war.winner_color || war.attacker_color || '#18D8F2' }}>
+    <article className="neon-live glass war-card relative overflow-hidden p-4" style={{ ['--wc']: war.winner_color || war.attacker_color || '#75A7FF' }}>
       <div className="flex items-center justify-between gap-2">
         <StatusPill status={war.status} />
         <span className="inline-flex items-center gap-1 text-[10px] text-muted">
@@ -66,9 +66,9 @@ export default function WarCard({ war, variant = 'previous' }) {
                 <span
                   className="mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-extrabold"
                   style={{
-                    color: war.winner_color || '#F6D34D',
-                    background: `${war.winner_color || '#F6D34D'}1f`,
-                    border: `1px solid ${war.winner_color || '#F6D34D'}55`,
+                    color: war.winner_color || '#F5C34D',
+                    background: `${war.winner_color || '#F5C34D'}1f`,
+                    border: `1px solid ${war.winner_color || '#F5C34D'}55`,
                   }}
                 >
                   <Trophy size={9} /> {winnerIsAttacker ? 'مهاجم برد' : 'مدافع برد'}
@@ -111,7 +111,7 @@ export default function WarCard({ war, variant = 'previous' }) {
         )}
         {finished && war.winner_name && (
           <span className="inline-flex items-center gap-1">
-            <Crown size={11} style={{ color: war.winner_color || '#F6D34D' }} />
+            <Crown size={11} style={{ color: war.winner_color || '#F5C34D' }} />
             برنده: {war.winner_name}
           </span>
         )}

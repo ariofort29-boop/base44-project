@@ -42,7 +42,7 @@ export default async function AdminTerritoriesPage() {
           { key: 'name', label: 'نام قلمرو', type: 'text' },
           { key: 'area_label', label: 'محله', type: 'text' },
           { key: 'gang_id', label: 'گنگ مالک', type: 'select', options: gangOptions },
-          { key: 'color', label: 'رنگ (هگز)', type: 'text', placeholder: '#18D8F2' },
+          { key: 'color', label: 'رنگ (هگز)', type: 'text', placeholder: '#75A7FF' },
           { key: 'x', label: 'مختصات X', type: 'number' },
           { key: 'y', label: 'مختصات Y', type: 'number' },
           { key: 'size', label: 'مساحت', type: 'number' },

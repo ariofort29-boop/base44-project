@@ -93,6 +93,27 @@ invents a player count. Set the URL in **Admin → وضعیت سرور**.
   bottom of `globals.css`.
 - Images are generated assets in `public/images/` (plain `<img>`, not `next/image`).
 
+## Cinematic hero (scroll-scrubbed chase)
+
+`components/CinematicHero.jsx` + the `.oh-cine*` block at the end of
+`app/globals.css`. The uploaded chase clip is chroma-keyed with ffmpeg and
+exported as transparent WebP frames in `public/hero/chase/{desktop,mobile}/`
+(40 frames each, ~5 MB / ~2.7 MB). The hero pins with `position: sticky` inside
+a tall `.oh-cine` section (220vh desktop, 190vh mobile); scroll progress picks a
+frame index, which is drawn to a `<canvas>`. No `<video>` element, so there is
+no autoplay and scrubbing is exact in both directions.
+
+To regenerate the frames (source clip at `/tmp/chase2.mp4`, green ≈ `#12EE16`):
+
+```bash
+docker run --rm -v /tmp:/w --entrypoint ffmpeg linuxserver/ffmpeg \
+  -i /w/chase2.mp4 \
+  -vf "chromakey=0x12EE16:0.30:0.10,despill=type=green:mix=0.55:expand=0.15,fps=8,scale=1200:-2:flags=lanczos" \
+  -c:v libwebp -q:v 55 -pix_fmt yuva420p -y /w/desk_%03d.webp
+```
+
+Keep the frame count and the `FRAME_SETS` constants in the component in sync.
+
 ## Preview / sandbox
 
 `next.config.mjs` appends `3000-<BASE44_PUBLIC_HOST_SUFFIX>` to

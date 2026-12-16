@@ -51,7 +51,7 @@ export default function SiteHeader({ user }) {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-white/10 bg-[#070b16]/85 backdrop-blur-xl'
+          ? 'border-b border-white/10 bg-[#060c18]/85 backdrop-blur-xl'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
@@ -105,7 +105,7 @@ export default function SiteHeader({ user }) {
               {menuOpen && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setMenuOpen(false)} />
-                  <div className="absolute left-0 top-[calc(100%+8px)] z-20 w-52 overflow-hidden rounded-xl border border-white/10 bg-[#0c1322] p-1.5 shadow-card">
+                  <div className="absolute left-0 top-[calc(100%+8px)] z-20 w-52 overflow-hidden rounded-xl border border-white/10 bg-[#0d1835] p-1.5 shadow-card">
                     <Link
                       href="/dashboard"
                       className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-white/90 hover:bg-white/5"
@@ -149,7 +149,7 @@ export default function SiteHeader({ user }) {
 
       {/* Mobile sheet */}
       <div
-        className={`fixed inset-x-0 top-[68px] z-40 origin-top overflow-hidden border-t border-white/10 bg-[#070b16]/97 backdrop-blur-2xl transition-all duration-300 lg:hidden ${
+        className={`fixed inset-x-0 top-[68px] z-40 origin-top overflow-hidden border-t border-white/10 bg-[#060c18]/97 backdrop-blur-2xl transition-all duration-300 lg:hidden ${
           open ? 'max-h-[calc(100dvh-68px)] opacity-100' : 'pointer-events-none max-h-0 opacity-0'
         }`}
       >

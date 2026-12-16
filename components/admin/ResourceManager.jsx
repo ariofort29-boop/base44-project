@@ -86,7 +86,7 @@ function FieldInput({ field, value, onChange, disabled }) {
           checked={!!value}
           onChange={(e) => onChange(field.key, e.target.checked)}
           disabled={disabled}
-          className="h-4 w-4 accent-[#18D8F2]"
+          className="h-4 w-4 accent-[#75A7FF]"
         />
         <span className="text-xs text-white/85">{field.hint || 'فعال باشد'}</span>
       </label>
@@ -381,7 +381,7 @@ export default function ResourceManager({
       {/* مودال ایجاد / ویرایش */}
       {editing && (
         <div className="fixed inset-0 z-[80] flex items-end justify-center overflow-y-auto p-0 sm:items-center sm:p-6">
-          <div className="fixed inset-0 bg-[#04070f]/75 backdrop-blur-sm" onClick={closeModal} />
+          <div className="fixed inset-0 bg-[#050a14]/75 backdrop-blur-sm" onClick={closeModal} />
           <form
             onSubmit={submitForm}
             className="glass relative z-10 w-full max-w-2xl rounded-b-none p-5 sm:rounded-2xl md:p-6"
@@ -438,7 +438,7 @@ export default function ResourceManager({
       {/* مودال تأیید حذف */}
       {deleting && (
         <div className="fixed inset-0 z-[80] grid place-items-center p-4">
-          <div className="fixed inset-0 bg-[#04070f]/75 backdrop-blur-sm" onClick={() => !deleteBusy && setDeleting(null)} />
+          <div className="fixed inset-0 bg-[#050a14]/75 backdrop-blur-sm" onClick={() => !deleteBusy && setDeleting(null)} />
           <div className="glass relative z-10 w-full max-w-sm p-5">
             <div className="grid h-12 w-12 place-items-center rounded-2xl border border-red1/30 bg-red1/10 text-red1">
               <Trash2 size={20} />

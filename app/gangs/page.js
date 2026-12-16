@@ -51,10 +51,10 @@ export default async function GangsPage({ searchParams }) {
 
       <section className="wrap py-8 md:py-12">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          <StatCard label="کلن‌های ثبت‌شده" value={faNum(overview?.clans)} icon={Swords} color="#A98AFF" />
-          <StatCard label="قلمروها" value={faNum(overview?.territories)} icon={LayoutGrid} color="#69A8FF" />
-          <StatCard label="خانه‌ها" value={faNum(overview?.houses)} icon={Home} color="#18D8F2" />
-          <StatCard label="مجموع قدرت" value={faNum(overview?.house_power)} icon={Zap} color="#F6D34D" />
+          <StatCard label="کلن‌های ثبت‌شده" value={faNum(overview?.clans)} icon={Swords} color="#8E5BD9" />
+          <StatCard label="قلمروها" value={faNum(overview?.territories)} icon={LayoutGrid} color="#588CE2" />
+          <StatCard label="خانه‌ها" value={faNum(overview?.houses)} icon={Home} color="#75A7FF" />
+          <StatCard label="مجموع قدرت" value={faNum(overview?.house_power)} icon={Zap} color="#F5C34D" />
         </div>
 
         <div className="mt-10">

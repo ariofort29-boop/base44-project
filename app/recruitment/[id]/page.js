@@ -80,7 +80,7 @@ export default async function RecruitmentAdPage({ params }) {
             />
             <span
               aria-hidden
-              className="absolute inset-0 bg-gradient-to-t from-[#070B16] via-[#070B16]/30 to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-[#060C18] via-[#060C18]/30 to-transparent"
             />
             <div className="absolute inset-x-0 bottom-0 p-4 md:p-6">
               <div className="flex flex-wrap items-center gap-2">

@@ -41,7 +41,7 @@ export default async function GangDetailPage({ params }) {
     getClanWars(gang.id, 6),
   ]);
 
-  const color = gang.color || '#18D8F2';
+  const color = gang.color || '#75A7FF';
 
   return (
     <>

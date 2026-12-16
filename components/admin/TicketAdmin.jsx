@@ -15,9 +15,9 @@ import {
 } from 'lucide-react';
 
 const PRIORITY_LABELS = {
-  low: { label: 'کم', color: '#929BAB' },
-  normal: { label: 'معمولی', color: '#69A8FF' },
-  high: { label: 'مهم', color: '#FF6687' },
+  low: { label: 'کم', color: '#929DB8' },
+  normal: { label: 'معمولی', color: '#588CE2' },
+  high: { label: 'مهم', color: '#FF5C7A' },
 };
 
 const CATEGORY_LABELS = {
@@ -29,9 +29,9 @@ const CATEGORY_LABELS = {
 };
 
 const STATUS_BUTTONS = [
-  { value: 'open', label: 'باز', color: '#18D8F2' },
-  { value: 'reviewing', label: 'در حال بررسی', color: '#69A8FF' },
-  { value: 'closed', label: 'بسته', color: '#929BAB' },
+  { value: 'open', label: 'باز', color: '#75A7FF' },
+  { value: 'reviewing', label: 'در حال بررسی', color: '#588CE2' },
+  { value: 'closed', label: 'بسته', color: '#929DB8' },
 ];
 
 function StatusChip({ status, label, color }) {
@@ -233,7 +233,7 @@ function TicketRow({ ticket }) {
                 style={
                   s.value === status
                     ? { color: s.color, borderColor: `${s.color}50`, background: `${s.color}14` }
-                    : { color: '#929BAB', borderColor: 'rgba(255,255,255,0.1)' }
+                    : { color: '#929DB8', borderColor: 'rgba(255,255,255,0.1)' }
                 }
               >
                 {s.label}

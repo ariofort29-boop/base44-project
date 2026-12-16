@@ -69,10 +69,10 @@ export default async function TicketDetailPage({ params }) {
 
 function TicketStatusBadge({ status }) {
   const meta = {
-    open: { label: 'باز', color: '#18D8F2' },
-    reviewing: { label: 'در حال بررسی', color: '#69A8FF' },
-    closed: { label: 'بسته', color: '#929BAB' },
-  }[status] || { label: status, color: '#929BAB' };
+    open: { label: 'باز', color: '#75A7FF' },
+    reviewing: { label: 'در حال بررسی', color: '#588CE2' },
+    closed: { label: 'بسته', color: '#929DB8' },
+  }[status] || { label: status, color: '#929DB8' };
 
   return (
     <span

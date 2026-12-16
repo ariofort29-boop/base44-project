@@ -42,8 +42,8 @@ export default async function WarDetailPage({ params }) {
             aria-hidden
             className="absolute inset-0 opacity-70"
             style={{
-              background: `radial-gradient(40rem 20rem at 80% 0%, ${war.attacker_color || '#18D8F2'}22, transparent 65%),
-                           radial-gradient(40rem 20rem at 15% 100%, ${war.defender_color || '#A98AFF'}22, transparent 65%)`,
+              background: `radial-gradient(40rem 20rem at 80% 0%, ${war.attacker_color || '#75A7FF'}22, transparent 65%),
+                           radial-gradient(40rem 20rem at 15% 100%, ${war.defender_color || '#8E5BD9'}22, transparent 65%)`,
             }}
           />
         </div>
@@ -88,9 +88,9 @@ export default async function WarDetailPage({ params }) {
               <span
                 className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[12px] font-extrabold"
                 style={{
-                  color: war.winner_color || '#F6D34D',
-                  borderColor: `${war.winner_color || '#F6D34D'}55`,
-                  background: `${war.winner_color || '#F6D34D'}18`,
+                  color: war.winner_color || '#F5C34D',
+                  borderColor: `${war.winner_color || '#F5C34D'}55`,
+                  background: `${war.winner_color || '#F5C34D'}18`,
                 }}
               >
                 <Trophy size={14} /> برنده نبرد: {war.winner_name}

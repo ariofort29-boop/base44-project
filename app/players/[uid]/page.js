@@ -34,7 +34,7 @@ export default async function PlayerProfilePage({ params }) {
       ])
     : null;
 
-  const accent = player.gang_color || '#18D8F2';
+  const accent = player.gang_color || '#75A7FF';
   const levelPct = Math.max(4, Math.min(100, Math.round((Number(player.level) / 50) * 100)));
 
   return (
@@ -117,7 +117,7 @@ export default async function PlayerProfilePage({ params }) {
               className="h-full rounded-full transition-all"
               style={{
                 width: `${levelPct}%`,
-                background: `linear-gradient(90deg, ${accent}, #A98AFF)`,
+                background: `linear-gradient(90deg, ${accent}, #8E5BD9)`,
                 boxShadow: `0 0 14px -2px ${accent}99`,
               }}
             />
@@ -133,22 +133,22 @@ export default async function PlayerProfilePage({ params }) {
           value={faNum(player.hours_played)}
           hint="مجموع ساعات حضور در شهر"
           icon={Clock}
-          color="#69A8FF"
+          color="#588CE2"
         />
-        <StatCard label="ثروت" value={`${faNum(player.wealth)} $`} icon={Coins} color="#F6D34D" />
+        <StatCard label="ثروت" value={`${faNum(player.wealth)} $`} icon={Coins} color="#F5C34D" />
         <StatCard
           label="ایونت‌ها"
           value={faNum(player.events_joined)}
           hint="ایونت‌های شرکت‌کرده"
           icon={CalendarDays}
-          color="#FF984D"
+          color="#FF9A5C"
         />
         <StatCard
           label="عضویت از تاریخ"
           value={formatDate(player.created_at)}
           hint="شروع فعالیت در اومگا"
           icon={ShieldCheck}
-          color="#A98AFF"
+          color="#8E5BD9"
         />
       </div>
 
@@ -161,7 +161,7 @@ export default async function PlayerProfilePage({ params }) {
           <Link
             href={`/gangs/${gang.slug}`}
             className="btn btn-primary btn-sm"
-            style={{ background: `linear-gradient(135deg, ${accent}, #A98AFF 120%)` }}
+            style={{ background: `linear-gradient(135deg, ${accent}, #8E5BD9 120%)` }}
           >
             <Users size={14} /> صفحه گنگ {gang.name}
           </Link>

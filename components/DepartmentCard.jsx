@@ -12,14 +12,14 @@ const ICONS = {
 };
 
 function rgba(hex, alpha) {
-  const h = (hex || '#18D8F2').replace('#', '');
+  const h = (hex || '#75A7FF').replace('#', '');
   const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
   const n = parseInt(full, 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
 }
 
 export default function DepartmentCard({ department, onApply }) {
-  const color = department.color || '#18D8F2';
+  const color = department.color || '#75A7FF';
   const Icon = ICONS[department.icon] || Shield;
 
   return (
@@ -63,16 +63,16 @@ export default function DepartmentCard({ department, onApply }) {
           style={
             department.is_open
               ? {
-                  color: '#18D8F2',
-                  borderColor: 'rgba(24,216,242,0.25)',
-                  background: 'rgba(24,216,242,0.1)',
+                  color: '#75A7FF',
+                  borderColor: 'rgba(117,167,255,0.25)',
+                  background: 'rgba(117,167,255,0.1)',
                 }
               : undefined
           }
         >
           <span
             className="h-1.5 w-1.5 rounded-full"
-            style={{ background: department.is_open ? '#18D8F2' : '#929BAB' }}
+            style={{ background: department.is_open ? '#75A7FF' : '#929DB8' }}
           />
           {department.is_open ? 'در حال جذب' : 'بسته'}
         </span>

@@ -8,7 +8,7 @@ import { faNum } from '@/lib/utils';
 
 export default function GangCard({ gang }) {
   const [imgOk, setImgOk] = useState(Boolean(gang.image_url));
-  const color = gang.color || '#18D8F2';
+  const color = gang.color || '#75A7FF';
 
   return (
     <article
@@ -27,7 +27,7 @@ export default function GangCard({ gang }) {
         <div
           aria-hidden
           className="absolute inset-0"
-          style={{ background: `linear-gradient(150deg, ${color}59, #070B16 78%)` }}
+          style={{ background: `linear-gradient(150deg, ${color}59, #060C18 78%)` }}
         />
         {imgOk && (
           <img

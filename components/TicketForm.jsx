@@ -123,7 +123,7 @@ export default function TicketForm({ user }) {
               onChange={(e) => setForm({ ...form, category: e.target.value })}
             >
               {CATEGORIES.map((c) => (
-                <option key={c.value} value={c.value} className="bg-[#0c1322]">
+                <option key={c.value} value={c.value} className="bg-[#0d1835]">
                   {c.label}
                 </option>
               ))}
@@ -137,9 +137,9 @@ export default function TicketForm({ user }) {
               value={form.priority}
               onChange={(e) => setForm({ ...form, priority: e.target.value })}
             >
-              <option value="low" className="bg-[#0c1322]">کم</option>
-              <option value="normal" className="bg-[#0c1322]">عادی</option>
-              <option value="high" className="bg-[#0c1322]">فوری</option>
+              <option value="low" className="bg-[#0d1835]">کم</option>
+              <option value="normal" className="bg-[#0d1835]">عادی</option>
+              <option value="high" className="bg-[#0d1835]">فوری</option>
             </select>
           </div>
         </div>

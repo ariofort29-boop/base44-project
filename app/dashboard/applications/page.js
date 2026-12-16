@@ -14,15 +14,15 @@ const KIND_LABELS = {
 };
 
 const KIND_COLORS = {
-  department: '#18D8F2',
-  gang: '#A98AFF',
-  job: '#FF984D',
+  department: '#75A7FF',
+  gang: '#8E5BD9',
+  job: '#FF9A5C',
 };
 
 const TIMELINE = [
-  { label: 'در انتظار', color: '#F6D34D' },
-  { label: 'در حال بررسی', color: '#69A8FF' },
-  { label: 'پاسخ نهایی', color: '#18D8F2' },
+  { label: 'در انتظار', color: '#F5C34D' },
+  { label: 'در حال بررسی', color: '#588CE2' },
+  { label: 'پاسخ نهایی', color: '#75A7FF' },
 ];
 
 export default async function ApplicationsPage() {

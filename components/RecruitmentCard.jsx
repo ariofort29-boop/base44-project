@@ -39,7 +39,7 @@ export default function RecruitmentCard({ ad, onApply }) {
         />
         <span
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-[#070B16] via-[#070B16]/35 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-[#060C18] via-[#060C18]/35 to-transparent"
         />
         <span
           className={`absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold backdrop-blur-md ${

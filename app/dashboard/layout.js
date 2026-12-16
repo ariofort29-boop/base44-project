@@ -15,9 +15,9 @@ const ROLE_LABELS = {
 };
 
 const ROLE_COLORS = {
-  user: '#18D8F2',
-  staff: '#A98AFF',
-  admin: '#FF984D',
+  user: '#75A7FF',
+  staff: '#8E5BD9',
+  admin: '#FF9A5C',
 };
 
 export default async function DashboardLayout({ children }) {

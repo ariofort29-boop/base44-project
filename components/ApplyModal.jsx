@@ -167,7 +167,7 @@ export default function ApplyModal({
             </div>
           ) : done ? (
             <div className="text-center">
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-cyan1/30 bg-cyan1/10 shadow-[0_0_28px_-6px_rgba(24,216,242,0.55)]">
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-cyan1/30 bg-cyan1/10 shadow-[0_0_28px_-6px_rgba(117,167,255,0.55)]">
                 <CheckCircle2 size={30} className="text-cyan1" />
               </div>
               <p className="mt-4 text-base font-extrabold text-white">درخواست شما ثبت شد</p>

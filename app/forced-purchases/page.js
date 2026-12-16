@@ -43,9 +43,9 @@ export default async function ForcedPurchasesPage({ searchParams }) {
 
       <section className="wrap py-8 md:py-12">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          <StatCard label="کل معاملات" value={faNum(stats?.total)} icon={ShieldAlert} color="#FF6687" />
-          <StatCard label="حجم کل معاملات" value={faNum(stats?.volume)} icon={Coins} color="#F6D34D" />
-          <StatCard label="در انتظار تأیید" value={faNum(stats?.pending)} icon={CalendarClock} color="#69A8FF" />
+          <StatCard label="کل معاملات" value={faNum(stats?.total)} icon={ShieldAlert} color="#FF5C7A" />
+          <StatCard label="حجم کل معاملات" value={faNum(stats?.volume)} icon={Coins} color="#F5C34D" />
+          <StatCard label="در انتظار تأیید" value={faNum(stats?.pending)} icon={CalendarClock} color="#588CE2" />
         </div>
 
         <div className="mt-10">
@@ -73,7 +73,7 @@ export default async function ForcedPurchasesPage({ searchParams }) {
                     href={href}
                     className={`shrink-0 rounded-xl px-4 py-2 text-[12px] font-semibold transition-all ${
                       status === t.key
-                        ? 'bg-cyan1/15 text-cyan1 shadow-[inset_0_0_0_1px_rgba(24,216,242,0.35)]'
+                        ? 'bg-cyan1/15 text-cyan1 shadow-[inset_0_0_0_1px_rgba(117,167,255,0.35)]'
                         : 'text-muted hover:bg-white/5 hover:text-white'
                     }`}
                   >
@@ -126,14 +126,14 @@ export default async function ForcedPurchasesPage({ searchParams }) {
                   <div className="mt-3.5 flex items-center gap-2 rounded-xl border border-white/8 bg-white/[0.02] p-2.5">
                     <div className="min-w-0 flex-1 text-center">
                       <p className="text-[9px] text-muted">مالک قبلی</p>
-                      <p className="mt-0.5 truncate text-[12px] font-bold" style={{ color: f.previous_color || '#929BAB' }}>
+                      <p className="mt-0.5 truncate text-[12px] font-bold" style={{ color: f.previous_color || '#929DB8' }}>
                         {f.previous_gang_name || f.previous_owner_name || '—'}
                       </p>
                     </div>
                     <ArrowLeft size={14} className="shrink-0 text-cyan1/70" />
                     <div className="min-w-0 flex-1 text-center">
                       <p className="text-[9px] text-muted">مالک جدید</p>
-                      <p className="mt-0.5 truncate text-[12px] font-bold" style={{ color: f.new_color || '#18D8F2' }}>
+                      <p className="mt-0.5 truncate text-[12px] font-bold" style={{ color: f.new_color || '#75A7FF' }}>
                         {f.new_gang_name || '—'}
                       </p>
                     </div>

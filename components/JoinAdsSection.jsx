@@ -39,10 +39,10 @@ const TYPES = [
 const NO_DEPARTMENTS = [];
 
 function rgba(hex, alpha) {
-  const h = (hex || '#18D8F2').replace('#', '');
+  const h = (hex || '#75A7FF').replace('#', '');
   const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
   const n = parseInt(full, 16);
-  if (Number.isNaN(n)) return `rgba(24, 216, 242, ${alpha})`;
+  if (Number.isNaN(n)) return `rgba(117, 167, 255, ${alpha})`;
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
 }
 
@@ -72,7 +72,7 @@ export default function JoinAdsSection({ ads = [], user = null }) {
 
   return (
     <section className="relative border-y border-white/5 bg-white/[0.015] py-16 md:py-24">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(24,216,242,0.12),transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(117,167,255,0.12),transparent_70%)]" />
       <div className="wrap relative">
         <SectionHeading
           center
@@ -95,7 +95,7 @@ export default function JoinAdsSection({ ads = [], user = null }) {
                 href={tab.href}
                 className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2.5 text-[12px] font-semibold transition-all ${
                   tab.active
-                    ? 'bg-gradient-to-b from-cyan1/25 to-cyan1/5 text-cyan1 shadow-[inset_0_0_0_1px_rgba(24,216,242,0.4),0_10px_26px_-16px_rgba(24,216,242,0.9)]'
+                    ? 'bg-gradient-to-b from-cyan1/25 to-cyan1/5 text-cyan1 shadow-[inset_0_0_0_1px_rgba(117,167,255,0.4),0_10px_26px_-16px_rgba(117,167,255,0.9)]'
                     : 'text-muted hover:bg-white/5 hover:text-white'
                 }`}
               >
@@ -119,7 +119,7 @@ export default function JoinAdsSection({ ads = [], user = null }) {
                 onClick={() => setType(isActive ? '' : f.key)}
                 className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 text-[12px] font-semibold transition-all ${
                   isActive
-                    ? 'border-cyan1/45 bg-cyan1/12 text-cyan1 shadow-[0_10px_26px_-18px_rgba(24,216,242,0.9)]'
+                    ? 'border-cyan1/45 bg-cyan1/12 text-cyan1 shadow-[0_10px_26px_-18px_rgba(117,167,255,0.9)]'
                     : 'border-white/10 bg-white/[0.03] text-muted hover:border-white/20 hover:text-white'
                 }`}
               >
@@ -156,7 +156,7 @@ export default function JoinAdsSection({ ads = [], user = null }) {
           <div className="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:grid-cols-3 md:gap-4">
             {filtered.map((ad) => {
               const isGang = ad.type === 'gang';
-              const color = (isGang ? ad.gang_color : ad.department_color) || '#18D8F2';
+              const color = (isGang ? ad.gang_color : ad.department_color) || '#75A7FF';
               const Icon = isGang ? Swords : DEPT_ICONS[ad.department_icon] || Shield;
               const title = (isGang ? ad.gang_name : ad.department_name) || ad.title;
               const subtitle = isGang

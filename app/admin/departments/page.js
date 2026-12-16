@@ -38,7 +38,7 @@ export default async function AdminDepartmentsPage() {
           { key: 'slug', label: 'اسلاگ', type: 'text', placeholder: 'police' },
           { key: 'name_fa', label: 'نام فارسی', type: 'text' },
           { key: 'name_en', label: 'نام انگلیسی', type: 'text' },
-          { key: 'color', label: 'رنگ (هگز)', type: 'text', placeholder: '#18D8F2' },
+          { key: 'color', label: 'رنگ (هگز)', type: 'text', placeholder: '#75A7FF' },
           { key: 'icon', label: 'آیکون', type: 'text', placeholder: 'shield' },
           { key: 'sort_order', label: 'چیدمان', type: 'number' },
           { key: 'is_open', label: 'در حال پذیرش', type: 'checkbox', hint: 'عضوگیری این ارگان باز است' },

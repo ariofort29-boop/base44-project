@@ -20,7 +20,7 @@ export default function CommunityTabs({ active }) {
             href={tab.href}
             className={`flex-1 whitespace-nowrap rounded-xl px-4 py-2.5 text-center text-[12px] font-semibold transition-all md:text-[13px] ${
               isActive
-                ? 'bg-gradient-to-b from-cyan1/20 to-cyan1/5 text-cyan1 shadow-[inset_0_0_0_1px_rgba(24,216,242,0.35)]'
+                ? 'bg-gradient-to-b from-cyan1/20 to-cyan1/5 text-cyan1 shadow-[inset_0_0_0_1px_rgba(117,167,255,0.35)]'
                 : 'text-muted hover:bg-white/5 hover:text-white'
             }`}
           >

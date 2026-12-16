@@ -114,7 +114,7 @@ export default function AdminNav({ user }) {
   return (
     <>
       {/* نوار بالای موبایل */}
-      <div className="sticky top-[68px] z-40 border-b border-white/[0.08] bg-[#070b16]/90 backdrop-blur-xl md:hidden">
+      <div className="sticky top-[68px] z-40 border-b border-white/[0.08] bg-[#060c18]/90 backdrop-blur-xl md:hidden">
         <div className="flex h-14 items-center justify-between gap-3 px-4">
           <div className="flex items-center gap-2.5">
             <Logo size={32} />
@@ -136,7 +136,7 @@ export default function AdminNav({ user }) {
       </div>
 
       {/* سایدبار ثابت دسکتاپ (سمت راست) */}
-      <aside className="fixed bottom-0 right-0 top-[76px] z-40 hidden w-64 flex-col border-s border-white/[0.08] bg-[#0a1120]/95 px-4 pb-4 pt-6 backdrop-blur-2xl md:flex">
+      <aside className="fixed bottom-0 right-0 top-[76px] z-40 hidden w-64 flex-col border-s border-white/[0.08] bg-[#0b1530]/95 px-4 pb-4 pt-6 backdrop-blur-2xl md:flex">
         <Link href="/admin" className="flex items-center gap-3 px-1">
           <Logo size={42} />
           <span className="flex flex-col leading-none">
@@ -155,8 +155,8 @@ export default function AdminNav({ user }) {
       {/* کشوی موبایل */}
       {open && (
         <div className="fixed inset-0 z-[70] md:hidden">
-          <div className="absolute inset-0 bg-[#04070f]/70 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <div className="absolute inset-y-0 right-0 flex w-[85%] max-w-xs flex-col border-s border-white/10 bg-[#0a1120] px-4 pb-4 pt-5 shadow-2xl">
+          <div className="absolute inset-0 bg-[#050a14]/70 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <div className="absolute inset-y-0 right-0 flex w-[85%] max-w-xs flex-col border-s border-white/10 bg-[#0b1530] px-4 pb-4 pt-5 shadow-2xl">
             <div className="flex items-center justify-between px-1">
               <div className="flex items-center gap-2.5">
                 <Logo size={36} />

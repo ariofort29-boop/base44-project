@@ -58,7 +58,7 @@ export default async function AdminMapPage() {
               { value: 'level', label: 'سطح قلمرو' },
             ],
           },
-          { key: 'color', label: 'رنگ (هگز)', type: 'text', placeholder: '#18D8F2' },
+          { key: 'color', label: 'رنگ (هگز)', type: 'text', placeholder: '#75A7FF' },
           { key: 'is_visible', label: 'نمایش پیش‌فرض', type: 'checkbox', hint: 'در ابتدا روشن باشد' },
           { key: 'sort_order', label: 'ترتیب', type: 'number' },
         ]}
@@ -84,7 +84,7 @@ export default async function AdminMapPage() {
           { key: 'gang_id', label: 'کلن مرتبط', type: 'select', options: gangOptions },
           { key: 'territory_id', label: 'قلمرو مرتبط', type: 'select', options: territoryOptions },
           { key: 'icon', label: 'آیکن', type: 'text', placeholder: 'skull' },
-          { key: 'color', label: 'رنگ (هگز)', type: 'text', placeholder: '#18D8F2' },
+          { key: 'color', label: 'رنگ (هگز)', type: 'text', placeholder: '#75A7FF' },
           { key: 'x', label: 'مختصات X (درصد)', type: 'number' },
           { key: 'y', label: 'مختصات Y (درصد)', type: 'number' },
           { key: 'note', label: 'یادداشت', type: 'textarea' },

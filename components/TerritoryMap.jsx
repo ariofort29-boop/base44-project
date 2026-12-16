@@ -57,7 +57,7 @@ export default function TerritoryMap({ gangs = [], territories = [] }) {
         {/* سطح نقشه */}
         <div
           className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/10 shadow-card md:aspect-[16/9]"
-          style={{ background: 'linear-gradient(160deg, #0d1524 0%, #070B16 70%)' }}
+          style={{ background: 'linear-gradient(160deg, #0b1530 0%, #060C18 70%)' }}
         >
           {/* شبکه ظریف */}
           <div
@@ -75,15 +75,15 @@ export default function TerritoryMap({ gangs = [], territories = [] }) {
             aria-hidden
             className="absolute bottom-0 left-0 right-0 h-[14%]"
             style={{
-              background: 'linear-gradient(180deg, rgba(105,168,255,0.05), rgba(105,168,255,0.16))',
-              borderTop: '1px solid rgba(105,168,255,0.22)',
+              background: 'linear-gradient(180deg, rgba(88,140,226,0.05), rgba(88,140,226,0.16))',
+              borderTop: '1px solid rgba(88,140,226,0.22)',
             }}
           />
           <div
             aria-hidden
             className="absolute bottom-0 left-0 h-[8%] w-[38%]"
             style={{
-              background: 'linear-gradient(90deg, rgba(24,216,242,0.14), rgba(24,216,242,0))',
+              background: 'linear-gradient(90deg, rgba(117,167,255,0.14), rgba(117,167,255,0))',
             }}
           />
 
@@ -116,7 +116,7 @@ export default function TerritoryMap({ gangs = [], territories = [] }) {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(38rem 20rem at 78% 12%, rgba(24,216,242,0.12), transparent 60%), radial-gradient(30rem 18rem at 12% 88%, rgba(169,138,255,0.10), transparent 62%)',
+                'radial-gradient(38rem 20rem at 78% 12%, rgba(117,167,255,0.12), transparent 60%), radial-gradient(30rem 18rem at 12% 88%, rgba(142,91,217,0.10), transparent 62%)',
             }}
           />
 
@@ -128,7 +128,7 @@ export default function TerritoryMap({ gangs = [], territories = [] }) {
           {/* قلمروها */}
           {territories.map((t) => {
             const gang = gangById.get(t.gang_id) || null;
-            const color = t.color || gang?.color || '#18D8F2';
+            const color = t.color || gang?.color || '#75A7FF';
             const isSelected = selectedId === t.id;
             const dimmed = activeGang !== 'all' && t.gang_id !== activeGang;
             const diameter = Math.max(9, num(t.size, 12) * 1.25);
@@ -194,7 +194,7 @@ export default function TerritoryMap({ gangs = [], territories = [] }) {
         {selected ? (
           <div
             className="glass animate-fadeUp relative p-4"
-            style={{ borderColor: `${selected.color || selectedGang?.color || '#18D8F2'}55` }}
+            style={{ borderColor: `${selected.color || selectedGang?.color || '#75A7FF'}55` }}
           >
             <button
               type="button"
@@ -293,7 +293,7 @@ export default function TerritoryMap({ gangs = [], territories = [] }) {
   );
 }
 
-function FilterChip({ label, color = '#18D8F2', active, onClick }) {
+function FilterChip({ label, color = '#75A7FF', active, onClick }) {
   return (
     <button
       type="button"

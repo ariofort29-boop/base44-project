@@ -39,10 +39,10 @@ export default async function WarsPage({ searchParams }) {
 
       <section className="wrap py-8 md:py-12">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          <StatCard label="جنگ‌های آینده" value={faNum(stats?.upcoming)} icon={CalendarClock} color="#F6D34D" />
-          <StatCard label="جنگ‌های برگزارشده" value={faNum(stats?.finished)} icon={Trophy} color="#18D8F2" />
-          <StatCard label="خانه‌های شهر" value={faNum(stats?.houses)} icon={Swords} color="#A98AFF" />
-          <StatCard label="خریدهای اجباری" value={faNum(stats?.forced)} icon={ShieldAlert} color="#FF6687" />
+          <StatCard label="جنگ‌های آینده" value={faNum(stats?.upcoming)} icon={CalendarClock} color="#F5C34D" />
+          <StatCard label="جنگ‌های برگزارشده" value={faNum(stats?.finished)} icon={Trophy} color="#75A7FF" />
+          <StatCard label="خانه‌های شهر" value={faNum(stats?.houses)} icon={Swords} color="#8E5BD9" />
+          <StatCard label="خریدهای اجباری" value={faNum(stats?.forced)} icon={ShieldAlert} color="#FF5C7A" />
         </div>
 
         <div className="mt-10">
@@ -64,7 +64,7 @@ export default async function WarsPage({ searchParams }) {
                   href={href}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-[12px] font-semibold transition-all ${
                     tab === key
-                      ? 'bg-cyan1/15 text-cyan1 shadow-[inset_0_0_0_1px_rgba(24,216,242,0.35)]'
+                      ? 'bg-cyan1/15 text-cyan1 shadow-[inset_0_0_0_1px_rgba(117,167,255,0.35)]'
                       : 'text-muted hover:bg-white/5 hover:text-white'
                   }`}
                 >

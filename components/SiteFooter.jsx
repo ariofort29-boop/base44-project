@@ -12,10 +12,10 @@ const PAGE_LINKS = [
 ];
 
 const SOCIALS = [
-  { key: 'telegram_url', label: 'تلگرام', icon: Send, color: '#69A8FF', fallback: 'https://t.me/omega' },
-  { key: 'instagram_url', label: 'اینستاگرام', icon: Instagram, color: '#FF6687', fallback: 'https://instagram.com/omega' },
-  { key: 'twitch_url', label: 'توییچ', icon: Twitch, color: '#A98AFF', fallback: 'https://twitch.tv/omega' },
-  { key: 'discord_url', label: 'دیسکورد', icon: MessageCircle, color: '#18D8F2', fallback: 'https://discord.gg/omega' },
+  { key: 'telegram_url', label: 'تلگرام', icon: Send, color: '#588CE2', fallback: 'https://t.me/omega' },
+  { key: 'instagram_url', label: 'اینستاگرام', icon: Instagram, color: '#FF5C7A', fallback: 'https://instagram.com/omega' },
+  { key: 'twitch_url', label: 'توییچ', icon: Twitch, color: '#8E5BD9', fallback: 'https://twitch.tv/omega' },
+  { key: 'discord_url', label: 'دیسکورد', icon: MessageCircle, color: '#75A7FF', fallback: 'https://discord.gg/omega' },
 ];
 
 export default function SiteFooter({ settings = {} }) {

@@ -68,7 +68,7 @@ export function EmptyState({ icon: Icon, title, desc, action }) {
   );
 }
 
-export function Avatar({ name, src, size = 44, color = '#18D8F2' }) {
+export function Avatar({ name, src, size = 44, color = '#75A7FF' }) {
   if (src) {
     return (
       <img
@@ -97,7 +97,7 @@ export function Avatar({ name, src, size = 44, color = '#18D8F2' }) {
   );
 }
 
-export function StatCard({ label, value, hint, color = '#18D8F2', icon: Icon }) {
+export function StatCard({ label, value, hint, color = '#75A7FF', icon: Icon }) {
   return (
     <div className="neon-live glass p-4">
       <div className="flex items-center justify-between">

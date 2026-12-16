@@ -32,7 +32,7 @@ export default async function LoginPage({ searchParams }) {
           />
           <div
             aria-hidden
-            className="absolute inset-0 bg-gradient-to-b from-[#070b16]/75 via-[#070b16]/88 to-[#070b16]"
+            className="absolute inset-0 bg-gradient-to-b from-[#060c18]/75 via-[#060c18]/88 to-[#060c18]"
           />
 
           <div className="relative flex h-full flex-col">
